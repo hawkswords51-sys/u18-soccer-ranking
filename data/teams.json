@@ -3391,12 +3391,12 @@
         "name": "桐光学園高校2nd",
         "league": "神奈川県K1",
         "points": 22,
-        "played": 15,
+        "played": 16,
         "won": 6,
         "drawn": 4,
-        "lost": 5,
-        "goalsFor": 18,
-        "goalsAgainst": 19,
+        "lost": 6,
+        "goalsFor": 20,
+        "goalsAgainst": 23,
         "leagueRank": 4,
         "rank": 10,
         "prefectureRank": 10,
@@ -3405,10 +3405,27 @@
         ]
       },
       {
+        "name": "桐蔭学園高校2nd",
+        "league": "神奈川県K1",
+        "points": 22,
+        "played": 16,
+        "won": 5,
+        "drawn": 7,
+        "lost": 4,
+        "goalsFor": 15,
+        "goalsAgainst": 18,
+        "leagueRank": 5,
+        "rank": 11,
+        "prefectureRank": 11,
+        "aliases": [
+          "桐蔭学園B"
+        ]
+      },
+      {
         "id": "k010",
         "name": "横浜創英高校",
         "league": "神奈川県K1",
-        "rank": 11,
+        "rank": 12,
         "points": 19,
         "played": 15,
         "won": 5,
@@ -3417,8 +3434,8 @@
         "goalsFor": 18,
         "goalsAgainst": 21,
         "goalDiff": -3,
-        "prefectureRank": 11,
-        "leagueRank": 5,
+        "prefectureRank": 12,
+        "leagueRank": 6,
         "aliases": [
           "横浜創英A"
         ]
@@ -3427,7 +3444,7 @@
         "id": "k011",
         "name": "湘南工科大学附属高校",
         "league": "神奈川県K1",
-        "rank": 12,
+        "rank": 13,
         "points": 19,
         "played": 14,
         "won": 6,
@@ -3436,30 +3453,13 @@
         "goalsFor": 26,
         "goalsAgainst": 30,
         "goalDiff": -4,
-        "prefectureRank": 12,
-        "leagueRank": 6,
+        "prefectureRank": 13,
+        "leagueRank": 7,
         "aliases": [
           "湘南工科大附A",
           "湘南工科大附高校",
           "湘南工科大附Ａ",
           "湘南工大附"
-        ]
-      },
-      {
-        "name": "桐蔭学園高校2nd",
-        "league": "神奈川県K1",
-        "points": 19,
-        "played": 15,
-        "won": 4,
-        "drawn": 7,
-        "lost": 4,
-        "goalsFor": 11,
-        "goalsAgainst": 16,
-        "leagueRank": 7,
-        "rank": 13,
-        "prefectureRank": 13,
-        "aliases": [
-          "桐蔭学園B"
         ]
       },
       {
@@ -11319,8 +11319,8 @@
     ]
   },
   "_meta": {
-    "lastUpdated": "2026-11-29 01:04",
+    "lastUpdated": "2026-11-29 06:18",
     "year": 2026,
-    "updatedCount": 0
+    "updatedCount": 38
   }
 }
