@@ -299,19 +299,25 @@ class World:
             if m.get("status") != "played":
                 for t in (m.get("home"), m.get("away")):
                     remaining[t] = remaining.get(t, 0) + 1
-        picked, blocked, tie_partner = [], [], None
+        picked, blocked, tie_partners = [], [], []
         for r in st:
             status, notes = self.judge(pref, r["team"], region)
             if len(picked) >= n_slots:
-                if status == "ok":           # 枠のすぐ下で最初に出場できるチーム（同勝点の表示に使う）
-                    tie_partner = r
+                # 枠の下で出場できるチームのうち、枠の最後のチームと同勝点のものを全部集める（同勝点の表示に使う）
+                # [2026-11-29] 以前は枠のすぐ下の1チームだけ見ていた（愛知・香川は3チームが同勝点で、3チーム目が出なかった）。
+                #   繰り下げ対象（blocked）は入れない。勝点が下がったところで打ち切る。
+                if status == "ok":
+                    if picked and pts_of(r) == picked[-1]["pts"]:
+                        tie_partners.append(r)
+                        continue
                     break
                 continue
             row = {"team": r["team"], "rank": int(r["rank"]), "pts": pts_of(r),
                    "remaining": remaining.get(r["team"], 0), "notes": notes, "cond": status == "blocked_cond"}
             (picked if status == "ok" else blocked).append(row)
-        if picked and tie_partner and pts_of(tie_partner) == picked[-1]["pts"]:
-            picked[-1]["notes"].insert(0, f"（{tie_partner['team']}と同勝点・公式順位による）")
+        if picked and tie_partners:
+            names = "・".join(t["team"] for t in tie_partners)
+            picked[-1]["notes"].insert(0, f"（{names}と同勝点・公式順位による）")
         # 条件つきの繰り下げがあれば、押し出されうる側（枠の最後から）にも印を付ける（2026-11-24）
         for j, b in enumerate(x for x in blocked if x["cond"]):
             if j < len(picked):
