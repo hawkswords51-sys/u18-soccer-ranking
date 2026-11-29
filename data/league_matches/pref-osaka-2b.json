@@ -66,10 +66,10 @@
     {
       "rank": 3,
       "team": "近大附属B",
-      "points": 24,
-      "played": 13,
+      "points": 25,
+      "played": 14,
       "won": 7,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 3,
       "gf": 30,
       "ga": 16,
@@ -101,39 +101,39 @@
     },
     {
       "rank": 6,
-      "team": "履正社C",
-      "points": 13,
-      "played": 13,
-      "won": 4,
+      "team": "賢明学院",
+      "points": 16,
+      "played": 14,
+      "won": 5,
       "drawn": 1,
+      "lost": 8,
+      "gf": 18,
+      "ga": 28,
+      "gd": -10
+    },
+    {
+      "rank": 7,
+      "team": "履正社C",
+      "points": 14,
+      "played": 14,
+      "won": 4,
+      "drawn": 2,
       "lost": 8,
       "gf": 31,
       "ga": 32,
       "gd": -1
     },
     {
-      "rank": 7,
-      "team": "賢明学院",
-      "points": 13,
-      "played": 13,
-      "won": 4,
-      "drawn": 1,
-      "lost": 8,
-      "gf": 14,
-      "ga": 27,
-      "gd": -13
-    },
-    {
       "rank": 8,
       "team": "大塚",
       "points": 4,
-      "played": 13,
+      "played": 14,
       "won": 1,
       "drawn": 1,
-      "lost": 11,
-      "gf": 6,
-      "ga": 51,
-      "gd": -45
+      "lost": 12,
+      "gf": 7,
+      "ga": 55,
+      "gd": -48
     }
   ],
   "matches": [
@@ -366,10 +366,10 @@
       "md": 14,
       "date": "2026-11-29",
       "home": "近大附属B",
-      "hs": null,
-      "as": null,
+      "hs": 0,
+      "as": 0,
       "away": "履正社C",
-      "status": "scheduled"
+      "status": "played"
     },
     {
       "md": 2,
@@ -636,10 +636,10 @@
       "md": 14,
       "date": "2026-11-29",
       "home": "大塚",
-      "hs": null,
-      "as": null,
+      "hs": 1,
+      "as": 4,
       "away": "賢明学院",
-      "status": "scheduled"
+      "status": "played"
     }
   ],
   "source_standings": [
@@ -652,7 +652,7 @@
     },
     {
       "team": "近大附属B",
-      "pts": 24,
+      "pts": 25,
       "gf": 30,
       "ga": 16,
       "rank": 3
@@ -673,17 +673,17 @@
     },
     {
       "team": "履正社C",
-      "pts": 13,
+      "pts": 14,
       "gf": 31,
       "ga": 32,
-      "rank": 6
+      "rank": 7
     },
     {
       "team": "賢明学院",
-      "pts": 13,
-      "gf": 14,
-      "ga": 27,
-      "rank": 7
+      "pts": 16,
+      "gf": 18,
+      "ga": 28,
+      "rank": 6
     },
     {
       "team": "大体大浪商",
@@ -695,8 +695,8 @@
     {
       "team": "大塚",
       "pts": 4,
-      "gf": 6,
-      "ga": 51,
+      "gf": 7,
+      "ga": 55,
       "rank": 8
     }
   ]

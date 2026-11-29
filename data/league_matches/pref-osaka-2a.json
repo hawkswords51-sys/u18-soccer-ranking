@@ -54,14 +54,14 @@
     {
       "rank": 2,
       "team": "ガンバ大阪B",
-      "points": 27,
-      "played": 13,
-      "won": 8,
+      "points": 30,
+      "played": 14,
+      "won": 9,
       "drawn": 3,
       "lost": 2,
-      "gf": 36,
-      "ga": 13,
-      "gd": 23
+      "gf": 39,
+      "ga": 14,
+      "gd": 25
     },
     {
       "rank": 3,
@@ -90,13 +90,13 @@
     {
       "rank": 5,
       "team": "興國C",
-      "points": 15,
-      "played": 13,
+      "points": 16,
+      "played": 14,
       "won": 5,
-      "drawn": 0,
+      "drawn": 1,
       "lost": 8,
-      "gf": 19,
-      "ga": 29,
+      "gf": 20,
+      "ga": 30,
       "gd": -10
     },
     {
@@ -114,26 +114,26 @@
     {
       "rank": 7,
       "team": "関大北陽B",
-      "points": 12,
-      "played": 12,
+      "points": 13,
+      "played": 13,
       "won": 3,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 6,
-      "gf": 15,
-      "ga": 24,
+      "gf": 16,
+      "ga": 25,
       "gd": -9
     },
     {
       "rank": 8,
       "team": "摂津B",
       "points": 8,
-      "played": 12,
+      "played": 13,
       "won": 2,
       "drawn": 2,
-      "lost": 8,
-      "gf": 9,
-      "ga": 20,
-      "gd": -11
+      "lost": 9,
+      "gf": 10,
+      "ga": 23,
+      "gd": -13
     }
   ],
   "matches": [
@@ -375,10 +375,10 @@
       "md": 14,
       "date": "2026-11-29",
       "home": "関大北陽B",
-      "hs": null,
-      "as": null,
+      "hs": 1,
+      "as": 1,
       "away": "興國C",
-      "status": "scheduled"
+      "status": "played"
     },
     {
       "md": 5,
@@ -600,10 +600,10 @@
       "md": 14,
       "date": "2026-11-29",
       "home": "摂津B",
-      "hs": null,
-      "as": null,
+      "hs": 1,
+      "as": 3,
       "away": "ガンバ大阪B",
-      "status": "scheduled"
+      "status": "played"
     },
     {
       "md": 12,
@@ -659,16 +659,16 @@
     },
     {
       "team": "ガンバ大阪B",
-      "pts": 27,
-      "gf": 36,
-      "ga": 13,
+      "pts": 30,
+      "gf": 39,
+      "ga": 14,
       "rank": 2
     },
     {
       "team": "興國C",
-      "pts": 15,
-      "gf": 19,
-      "ga": 29,
+      "pts": 16,
+      "gf": 20,
+      "ga": 30,
       "rank": 5
     },
     {
@@ -687,16 +687,16 @@
     },
     {
       "team": "関大北陽B",
-      "pts": 12,
-      "gf": 15,
-      "ga": 24,
+      "pts": 13,
+      "gf": 16,
+      "ga": 25,
       "rank": 7
     },
     {
       "team": "摂津B",
       "pts": 8,
-      "gf": 9,
-      "ga": 20,
+      "gf": 10,
+      "ga": 23,
       "rank": 8
     }
   ]
