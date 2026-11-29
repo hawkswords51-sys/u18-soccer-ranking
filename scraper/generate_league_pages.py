@@ -1614,6 +1614,9 @@ def generate_league_page(league_name, slug, label, category, description, season
             ' <a href="/leagues/premier-final/" '
             'style="color:var(--accent-color,#2563eb); font-weight:600; text-decoration:underline;">'
             '🏆 歴代ファイナル結果はこちら</a>'
+            ' ・ <a href="/leagues/promotion-relegation/" '
+            'style="color:var(--accent-color,#2563eb); font-weight:600; text-decoration:underline;">'
+            '昇格・降格まとめ（去年と今年の入れ替わり）</a>'
         )
     keywords = (
         f"{label},{label}順位,{label}順位表,{label}{year_label},"
@@ -2210,6 +2213,7 @@ __PRINCE_CARDS__
       <section class="lp-section">
         <h2>関連リンク</h2>
         <ul class="lp-related-links">
+          <li><a href="/leagues/promotion-relegation/">昇格・降格まとめ（プレミア・プリンスの入れ替わりとプレーオフ結果）</a></li>
           <li><a href="/">全国の高校サッカー順位表トップ</a></li>
           <li><a href="/#search">チーム名で検索</a></li>
           <li><a href="/about.html">運営者情報</a></li>

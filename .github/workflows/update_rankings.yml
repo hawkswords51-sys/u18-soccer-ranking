@@ -73,6 +73,8 @@ on:
       - 'data/premier_final_history.yml'
       # [2026-10-12] 参入戦ページのプリンス参入戦 暫定表の手持ち情報（公式発表後の「確定」の上書きを push だけで反映する）
       - 'data/prince_playoff_outlook.yml'
+      # [2026-11-29] 昇格・降格まとめページ（/leagues/promotion-relegation/）の元データ
+      - 'data/promotion_history.yml'
       - 'blog-source/**'
       # ⚠️ 2026-09-16追加。**表示を作るコードを直しても、push ではページが再生成されなかった。**
       #    同じ日に2回踏んだ（山梨のH/A表示・戦績表から308試合が消えていた修正。どちらも手動Runが必要だった）。
@@ -516,6 +518,23 @@ jobs:
             python scraper/generate_pro_signings_page.py
           else
             echo "scraper/generate_pro_signings_page.py がまだありません。スキップ。"
+          fi
+
+      # ★ 2026-11-29: 昇格・降格まとめページ（data/promotion_history.yml → /leagues/promotion-relegation/）
+      #   リーグページの手順が sitemap を作り直すので、それより後に置く。
+      #   自己点検（順位表のチームとの一致・移動の対・スコアと勝者）が合わないとページを書き換えずに
+      #   終了コード1で止まる。補助のページなので後ろの手順は巻き添えにしない（continue-on-error）。
+      - name: 昇格・降格まとめページを再生成
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        continue-on-error: true
+        run: |
+          if [ -f scraper/generate_promotion_history_page.py ]; then
+            python scraper/generate_promotion_history_page.py || {
+              echo "::warning::昇格・降格まとめの自己点検が合いません（ページは前の版のまま・後続の手順は続行）"
+              exit 1
+            }
+          else
+            echo "scraper/generate_promotion_history_page.py がまだありません。スキップ。"
           fi
 
       # ★ Phase 9-D: ブログ記事ページを生成 (Markdown -> HTML)

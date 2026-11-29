@@ -1,0 +1,475 @@
+# data/promotion_history.yml
+# ============================================================
+# 昇格・降格の記録（去年のリーグ → 今年のリーグ）
+# 1シーズンの入れ替わりを1つの season にまとめる。新しい年を先頭に足していく。
+#
+# ■ leagues[].prev  … 前年の最終順位の順。to が無ければ残留。
+#     to: 行き先のリーグ名（"県リーグ" は都道府県・FAリーグ）
+#     how: playoff_win（プレーオフに勝って昇格）/ playoff（プレーオフ出場・昇格ならず）
+# ■ leagues[].joined … 今年そのリーグに新しく入ったチーム。from: どこから来たか
+#     （prev に to で書いたチームと対になる。県リーグから来たチームは from_pref: 県名）
+# ■ チーム名は今年のデータ（data/league_matches/*.json の official_standings）の表記に合わせる。
+#   今年のリーグにいないチーム（県へ降格など）は読みやすい表記でよい。
+#
+# ■ 出典（2025→2026）
+#   前年の最終順位・昇降格の印：data/league_history_full.yml の 2025 年
+#   今年の所属：data/league_matches/*.json（2026-11-29 時点の official_standings）
+#   プレーオフ：JFA「高円宮杯 JFA U-18サッカープレミアリーグ 2025 プレーオフ 日程・結果」
+#     https://www.jfa.jp/match/takamado_jfa_u18_premier2025_playoff/schedule_result/ （2026-11-29 確認・全12試合）
+# ============================================================
+seasons:
+  - id: "2025-2026"
+    label: "2025年 → 2026年"
+    playoff:
+      name: "高円宮杯 JFA U-18サッカープレミアリーグ 2025 プレーオフ"
+      dates: "2025年12月12日（金）・14日（日）／広島"
+      source: "https://www.jfa.jp/match/takamado_jfa_u18_premier2025_playoff/schedule_result/"
+      blocks:
+        - block: A
+          r1:
+            - { home: "帝京", home_slot: "関東1", score: "2-3", away: "東山", away_slot: "関西2", winner: away }
+            - { home: "尚志", home_slot: "東北1", score: "4-0", away: "岡山学芸館", away_slot: "中国2", winner: home }
+          final: { home: "東山", home_slot: "関西2", score: "2-1", away: "尚志", away_slot: "東北1", winner: home }
+        - block: B
+          r1:
+            - { home: "日章学園", home_slot: "九州1", score: "0-1", away: "RB大宮アルディージャU18", away_slot: "関東3", winner: away }
+            - { home: "札幌大谷", home_slot: "北海道", score: "3-4", away: "ジュビロ磐田U-18", away_slot: "東海2", winner: away }
+          final: { home: "RB大宮アルディージャU18", home_slot: "関東3", score: "1-5", away: "ジュビロ磐田U-18", away_slot: "東海2", winner: away }
+        - block: C
+          r1:
+            - { home: "清水エスパルスユース", home_slot: "東海1", score: "0-0", pk: "1-3", away: "愛媛FC U-18", away_slot: "四国", winner: away }
+            - { home: "阪南大高", home_slot: "関西1", score: "0-1", away: "ベガルタ仙台ユース", away_slot: "東北2", winner: away }
+          final: { home: "愛媛FC U-18", home_slot: "四国", score: "1-2", away: "ベガルタ仙台ユース", away_slot: "東北2", winner: away }
+        - block: D
+          r1:
+            - { home: "米子北", home_slot: "中国1", score: "2-0", away: "鹿児島城西", away_slot: "九州2", winner: home }
+            - { home: "アルビレックス新潟U-18", home_slot: "北信越", score: "1-0", away: "桐生第一", away_slot: "関東2", winner: home }
+          final: { home: "米子北", home_slot: "中国1", score: "2-1", away: "アルビレックス新潟U-18", away_slot: "北信越", winner: home }
+    # ── 各地域のプリンス参入戦（2025年11〜12月）の結果 ──
+    # winner: home / away。et: true＝延長で決着。pk: "左-右"（home-away の順）。
+    # promoted: この参入戦で昇格したチーム（leagues[].joined の from_pref と対になる）
+    prince_playoffs:
+      - region: 北海道
+        none: "参入戦はなく、北海道FAリーグの順位で昇格（帯広北＝1位、北照＝3位。2位の札幌大谷2ndは昇格できないため繰り上げ）"
+      - region: 東北
+        dates: "2025年12月19日〜23日／宮城県"
+        source_name: "JFA（東北サッカー協会）スケジュール・試合結果"
+        source: "https://www.jfa.jp/match_47fa/102_tohoku/2025_u18prince_playoff/thfa/schedule.html"
+        promoted: ["東北学院", "帝京安積", "盛岡商"]
+        rounds:
+          - name: "1回戦（12/19）"
+            matches:
+              - { home: "福島ユナイテッド", home_slot: "福島2位", score: "0-0", pk: "3-5", away: "盛岡商", away_slot: "岩手1位", winner: away }
+              - { home: "秋田商", home_slot: "秋田2位", score: "0-0", pk: "5-6", away: "東北学院", away_slot: "宮城2位", winner: away }
+              - { home: "花巻東", home_slot: "岩手2位", score: "1-2", away: "明桜", away_slot: "秋田1位", winner: away }
+              - { home: "山形明正", home_slot: "山形2位", score: "1-0", away: "八戸学院光星", away_slot: "青森2位", winner: home }
+          - name: "2回戦（12/20）"
+            matches:
+              - { home: "八戸学院野辺地西", home_slot: "青森1位", score: "1-2", away: "盛岡商", away_slot: "岩手1位", winner: away }
+              - { home: "東北学院", home_slot: "宮城2位", score: "1-1", pk: "4-2", away: "山形中央", away_slot: "山形1位", winner: home }
+              - { home: "帝京安積", home_slot: "福島1位", score: "1-0", away: "明桜", away_slot: "秋田1位", winner: home }
+              - { home: "山形明正", home_slot: "山形2位", score: "2-1", away: "ベガルタ仙台2nd", away_slot: "宮城1位", winner: home }
+          - name: "参入決定戦（12/22）"
+            decides: true
+            matches:
+              - { home: "盛岡商", home_slot: "岩手1位", score: "1-1", pk: "3-4", away: "東北学院", away_slot: "宮城2位", winner: away }
+              - { home: "帝京安積", home_slot: "福島1位", score: "3-1", away: "山形明正", away_slot: "山形2位", winner: home }
+          - name: "参入決定戦（12/23・3チーム目）"
+            decides: true
+            matches:
+              - { home: "盛岡商", home_slot: "岩手1位", score: "4-2", away: "山形明正", away_slot: "山形2位", winner: home }
+      - region: 関東
+        dates: "2025年12月20日・22日／鹿嶋市卜伝の郷運動公園"
+        source_name: "高校サッカードットコム 大会日程・結果（代表①②は関東サッカー協会の試合結果PDFで確認）"
+        source: "https://koko-soccer.com/score/4235"
+        promoted: ["日大藤沢", "FC町田ゼルビアユース"]
+        rounds:
+          - name: "1回戦（12/20）"
+            matches:
+              - { home: "第一学院", home_slot: "茨城", score: "1-4", away: "日大藤沢", away_slot: "神奈川", winner: away }
+              - { home: "佐野日大", home_slot: "栃木", score: "1-0", away: "専大松戸", away_slot: "千葉", winner: home }
+              - { home: "FC町田ゼルビアユース", home_slot: "東京", score: "2-0", away: "帝京第三", away_slot: "山梨", winner: home }
+              - { home: "常磐", home_slot: "群馬", score: "0-1", away: "東京成徳大深谷", away_slot: "埼玉", winner: away }
+          - name: "参入決定戦（12/22）"
+            decides: true
+            matches:
+              - { home: "日大藤沢", home_slot: "神奈川", score: "2-1", et: true, away: "佐野日大", away_slot: "栃木", winner: home }
+              - { home: "FC町田ゼルビアユース", home_slot: "東京", score: "4-2", away: "東京成徳大深谷", away_slot: "埼玉", winner: home }
+      - region: 北信越
+        dates: "2025年11月23日・24日／日東シンコースタジアム丸岡人工芝"
+        source_name: "高校サッカードットコム 大会日程・結果（決定戦は同サイトの記事とAC長野パルセイロ公式で確認）"
+        source: "https://koko-soccer.com/score/4233"
+        promoted: ["日本文理2nd", "AC長野パルセイロU-18"]
+        rounds:
+          - name: "1回戦（11/23）"
+            matches:
+              - { home: "啓新", home_slot: "福井", score: "0-1", away: "都市大塩尻", away_slot: "長野", winner: away }
+              - { home: "高岡第一", home_slot: "富山", score: "0-2", away: "日本文理2nd", away_slot: "新潟", winner: away }
+              - { home: "AC長野パルセイロU-18", home_slot: "長野", score: "0-0", pk: "5-4", away: "上越2nd", away_slot: "新潟", winner: home }
+              - { home: "ツエーゲン金沢U-18 2nd", home_slot: "石川", score: "0-1", away: "富山第一2nd", away_slot: "富山", winner: away }
+          - name: "参入決定戦（11/24）"
+            decides: true
+            matches:
+              - { home: "都市大塩尻", home_slot: "長野", score: "1-3", away: "日本文理2nd", away_slot: "新潟", winner: away }
+              - { home: "AC長野パルセイロU-18", home_slot: "長野", score: "2-1", away: "富山第一2nd", away_slot: "富山", winner: home }
+      - region: 東海
+        dates: "2025年12月13日・14日／豊田市運動公園・CSアセット港サッカー場"
+        source_name: "東海サッカー協会 プレーオフ2025 結果（PDF）／高校サッカードットコム"
+        source: "https://koko-soccer.com/score/4237"
+        promoted: ["三重", "愛工大名電"]
+        note: "3位決定戦（12/21）は行われませんでした。"
+        rounds:
+          - name: "1回戦（12/13）"
+            matches:
+              - { home: "美濃加茂", home_slot: "岐阜1位", score: "0-1", away: "磐田東", away_slot: "静岡2位", winner: away }
+              - { home: "名古屋", home_slot: "愛知2位", score: "1-2", et: true, away: "三重", away_slot: "三重1位", winner: away }
+              - { home: "常葉大橘", home_slot: "静岡1位", score: "1-2", away: "四日市中央工", away_slot: "三重2位", winner: away }
+              - { home: "FC岐阜U-18", home_slot: "岐阜2位", score: "0-0", pk: "3-5", away: "愛工大名電", away_slot: "愛知1位", winner: away }
+          - name: "昇格決定戦（12/14）"
+            decides: true
+            matches:
+              - { home: "磐田東", home_slot: "静岡2位", score: "0-2", away: "三重", away_slot: "三重1位", winner: away }
+              - { home: "四日市中央工", home_slot: "三重2位", score: "3-4", et: true, away: "愛工大名電", away_slot: "愛知1位", winner: away }
+      - region: 関西
+        dates: "2025年12月20日・21日／J-GREEN堺"
+        source_name: "高校サッカードットコム 大会日程・結果（組み合わせ・代表の枠は関西サッカー協会の組み合わせ表で確認）"
+        source: "https://koko-soccer.com/score/4236"
+        promoted: ["京都橘(B)", "近江(B)", "関大北陽"]
+        rounds:
+          - name: "1回戦（12/20）"
+            matches:
+              - { home: "大阪学院大高", home_slot: "大阪1", score: "4-2", away: "神戸科学技術", away_slot: "兵庫2", winner: home }
+              - { home: "初芝橋本", home_slot: "和歌山2", score: "1-4", away: "京都橘(B)", away_slot: "京都1", winner: away }
+              - { home: "芦屋学園", home_slot: "兵庫1", score: "1-1", pk: "5-4", away: "山辺", away_slot: "奈良2", winner: home }
+              - { home: "福知山成美", home_slot: "京都2", score: "1-1", pk: "9-10", away: "近江(B)", away_slot: "滋賀1", winner: away }
+              - { home: "奈良クラブユース", home_slot: "奈良1", score: "1-3", away: "関大北陽", away_slot: "大阪2", winner: away }
+              - { home: "立命館守山", home_slot: "滋賀2", score: "2-3", away: "近大和歌山", away_slot: "和歌山1", winner: away }
+          - name: "参入決定戦（12/21）"
+            decides: true
+            matches:
+              - { home: "大阪学院大高", home_slot: "大阪1", score: "1-3", away: "京都橘(B)", away_slot: "京都1", winner: away }
+              - { home: "芦屋学園", home_slot: "兵庫1", score: "0-3", away: "近江(B)", away_slot: "滋賀1", winner: away }
+              - { home: "関大北陽", home_slot: "大阪2", score: "3-1", away: "近大和歌山", away_slot: "和歌山1", winner: home }
+      - region: 中国
+        dates: "2025年12月20日・21日・23日／広島県（サンフレッチェビレッジ広島第一球技場ほか）"
+        source_name: "高校サッカードットコム 大会日程・結果（組み合わせ・代表の枠は中国プレーオフの公式トーナメント表で確認）"
+        source: "https://koko-soccer.com/score/4238"
+        promoted: ["レノファ山口FC U-18", "就実", "大社"]
+        rounds:
+          - name: "1回戦（12/20）"
+            matches:
+              - { home: "大社", home_slot: "島根1", score: "2-2", pk: "5-4", away: "ファジアーノ岡山U-18セカンド", away_slot: "岡山2", winner: home }
+              - { home: "如水館", home_slot: "広島2", score: "1-2", away: "レノファ山口FC U-18", away_slot: "山口1", winner: away }
+              - { home: "広島新庄", home_slot: "広島1", score: "2-3", away: "米子北セカンド", away_slot: "鳥取1", winner: away }
+              - { home: "益田東", home_slot: "島根2", score: "0-3", away: "就実", away_slot: "岡山1", winner: away }
+          - name: "参入決定戦（12/21）"
+            decides: true
+            matches:
+              - { home: "大社", home_slot: "島根1", score: "0-1", away: "レノファ山口FC U-18", away_slot: "山口1", winner: away }
+              - { home: "米子北セカンド", home_slot: "鳥取1", score: "1-3", away: "就実", away_slot: "岡山1", winner: away }
+          - name: "参入決定戦（12/23・3チーム目）"
+            decides: true
+            matches:
+              - { home: "大社", home_slot: "島根1", score: "2-1", away: "米子北セカンド", away_slot: "鳥取1", winner: home }
+      - region: 四国
+        dates: "2025年12月20日／高知県・日高村総合運動公園"
+        source_name: "プリンスリーグ四国 公式（2025年の記録）"
+        source: "https://pl-shikoku.com/scoresheet2025.html"
+        promoted: ["徳島商", "新田"]
+        rounds:
+          - name: "参入戦（12/20）"
+            decides: true
+            matches:
+              - { home: "高知中央", home_slot: "高知", score: "1-2", away: "徳島商", away_slot: "徳島", winner: away }
+              - { home: "高松商", home_slot: "香川", score: "1-1", pk: "3-5", away: "新田", away_slot: "愛媛", winner: away }
+      - region: 九州
+        dates: "2025年12月20日・21日／長崎県・島原市営平成町多目的広場"
+        source_name: "高校サッカードットコム 大会日程・結果（組み合わせはプリンスリーグ九州 公式のお知らせで確認）"
+        source: "https://koko-soccer.com/score/4239"
+        promoted: ["大津3rd", "日章学園2nd"]
+        rounds:
+          - name: "1回戦（12/20）"
+            matches:
+              - { home: "大分鶴崎", home_slot: "大分", score: "1-1", pk: "4-5", away: "ギラヴァンツ北九州U-18", away_slot: "福岡", winner: away }
+              - { home: "龍谷", home_slot: "佐賀", score: "0-4", away: "大津3rd", away_slot: "熊本", winner: away }
+              - { home: "鹿児島ユナイテッドFC U-18", home_slot: "鹿児島", score: "2-2", pk: "5-6", away: "日章学園2nd", away_slot: "宮崎", winner: away }
+              - { home: "那覇西", home_slot: "沖縄", score: "0-6", away: "創成館", away_slot: "長崎", winner: away }
+          - name: "参入決定戦（12/21）"
+            decides: true
+            matches:
+              - { home: "ギラヴァンツ北九州U-18", home_slot: "福岡", score: "0-3", away: "大津3rd", away_slot: "熊本", winner: away }
+              - { home: "日章学園2nd", home_slot: "宮崎", score: "2-1", away: "創成館", away_slot: "長崎", winner: home }
+    leagues:
+      - slug: premier-east
+        name: プレミアEAST
+        tier: premier
+        prev:
+          - { team: "鹿島アントラーズユース" }
+          - { team: "前橋育英" }
+          - { team: "FC東京U-18" }
+          - { team: "青森山田" }
+          - { team: "流通経済大柏" }
+          - { team: "川崎フロンターレU-18" }
+          - { team: "横浜FCユース" }
+          - { team: "東京ヴェルディユース" }
+          - { team: "柏レイソルU-18" }
+          - { team: "昌平" }
+          - { team: "浦和レッズユース", to: "プリンス関東1部" }
+          - { team: "市立船橋", to: "プリンス関東1部" }
+        joined:
+          - { team: "ベガルタ仙台ユース", from: "プリンス東北", how: playoff_win }
+          - { team: "帝京長岡", from: "プレミアWEST", how: realign }
+      - slug: premier-west
+        name: プレミアWEST
+        tier: premier
+        prev:
+          - { team: "ヴィッセル神戸U-18" }
+          - { team: "サガン鳥栖U-18" }
+          - { team: "サンフレッチェ広島F.Cユース" }
+          - { team: "ガンバ大阪ユース" }
+          - { team: "神村学園" }
+          - { team: "名古屋グランパスU-18" }
+          - { team: "大津" }
+          - { team: "アビスパ福岡 U-18" }
+          - { team: "帝京長岡", to: "プレミアEAST", how: realign }
+          - { team: "ファジアーノ岡山U-18" }
+          - { team: "静岡学園", to: "プリンス東海" }
+          - { team: "東福岡", to: "プリンス九州1部" }
+        joined:
+          - { team: "ジュビロ磐田U-18", from: "プリンス東海", how: playoff_win }
+          - { team: "東山", from: "プリンス関西1部", how: playoff_win }
+          - { team: "米子北", from: "プリンス中国", how: playoff_win }
+      - slug: prince-hokkaido
+        name: プリンス北海道
+        region: 北海道
+        prev:
+          - { team: "札幌大谷", how: playoff }
+          - { team: "北海道コンサドーレ札幌U-18" }
+          - { team: "北海" }
+          - { team: "旭川実" }
+          - { team: "北海道大谷室蘭" }
+          - { team: "札幌光星" }
+          - { team: "札幌創成", to: "県リーグ" }
+          - { team: "札幌第一", to: "県リーグ" }
+        joined:
+          - { team: "帯広北", from_pref: "北海道" }
+          - { team: "北照", from_pref: "北海道" }
+      - slug: prince-tohoku
+        name: プリンス東北
+        region: 東北
+        prev:
+          - { team: "尚志", how: playoff }
+          - { team: "ベガルタ仙台ユース", to: "プレミアEAST", how: playoff_win }
+          - { team: "青森山田セカンド" }
+          - { team: "聖和学園" }
+          - { team: "ブラウブリッツ秋田U-18" }
+          - { team: "学法石川" }
+          - { team: "専大北上" }
+          - { team: "モンテディオ山形ユース" }
+          - { team: "仙台育英", to: "県リーグ" }
+          - { team: "遠野", to: "県リーグ" }
+        joined:
+          - { team: "東北学院", from_pref: "宮城" }
+          - { team: "帝京安積", from_pref: "福島" }
+          - { team: "盛岡商", from_pref: "岩手" }
+      - slug: prince-kanto-1
+        name: プリンス関東1部
+        region: 関東
+        prev:
+          - { team: "帝京", how: playoff }
+          - { team: "桐生第一", how: playoff }
+          - { team: "RB大宮アルディージャU18", how: playoff }
+          - { team: "ジェフユナイテッド千葉U-18" }
+          - { team: "桐蔭学園" }
+          - { team: "山梨学院高等学校" }
+          - { team: "鹿島学園", to: "プリンス関東2部" }
+          - { team: "横浜F・マリノスユース", to: "プリンス関東2部" }
+          - { team: "矢板中央", to: "プリンス関東2部" }
+          - { team: "栃木SC U-18", to: "プリンス関東2部" }
+        joined:
+          - { team: "浦和レッズユース", from: "プレミアEAST" }
+          - { team: "市立船橋", from: "プレミアEAST" }
+          - { team: "ヴァンフォーレ甲府U-18", from: "プリンス関東2部" }
+          - { team: "流通経済大柏(B)", from: "プリンス関東2部" }
+      - slug: prince-kanto-2
+        name: プリンス関東2部
+        region: 関東
+        prev:
+          - { team: "ヴァンフォーレ甲府U-18", to: "プリンス関東1部" }
+          - { team: "流通経済大柏(B)", to: "プリンス関東1部" }
+          - { team: "日体大柏" }
+          - { team: "鹿島アントラーズユースB" }
+          - { team: "西武台" }
+          - { team: "桐光学園" }
+          - { team: "三菱養和", to: "県リーグ" }
+          - { team: "前橋育英B", to: "県リーグ" }
+          - { team: "健大高崎", to: "県リーグ" }
+          - { team: "國學院久我山", to: "県リーグ" }
+        joined:
+          - { team: "鹿島学園", from: "プリンス関東1部" }
+          - { team: "横浜F・マリノスユース", from: "プリンス関東1部" }
+          - { team: "矢板中央", from: "プリンス関東1部" }
+          - { team: "栃木SC U-18", from: "プリンス関東1部" }
+          - { team: "FC町田ゼルビアユース", from_pref: "東京" }
+          - { team: "日大藤沢", from_pref: "神奈川" }
+      - slug: prince-hokushinetsu-1
+        name: プリンス北信越1部
+        region: 北信越
+        prev:
+          - { team: "アルビレックス新潟U-18", how: playoff }
+          - { team: "松本国際" }
+          - { team: "星稜" }
+          - { team: "鵬学園" }
+          - { team: "カターレ富山U-18" }
+          - { team: "日本文理" }
+          - { team: "帝京長岡2nd" }
+          - { team: "松本山雅FC U-18" }
+          - { team: "ツエーゲン金沢U-18", to: "プリンス北信越2部" }
+          - { team: "新潟明訓", to: "プリンス北信越2部" }
+        joined:
+          - { team: "富山第一", from: "プリンス北信越2部" }
+          - { team: "上越", from: "プリンス北信越2部" }
+      - slug: prince-hokushinetsu-2
+        name: プリンス北信越2部
+        region: 北信越
+        prev:
+          - { team: "富山第一", to: "プリンス北信越1部" }
+          - { team: "上越", to: "プリンス北信越1部" }
+          - { team: "丸岡" }
+          - { team: "金沢学院大附" }
+          - { team: "北越" }
+          - { team: "開志学園JSC" }
+          - { team: "帝京長岡3rd", to: "県リーグ" }
+          - { team: "星稜2nd", to: "県リーグ" }
+        joined:
+          - { team: "ツエーゲン金沢U-18", from: "プリンス北信越1部" }
+          - { team: "新潟明訓", from: "プリンス北信越1部" }
+          - { team: "日本文理2nd", from_pref: "新潟" }
+          - { team: "AC長野パルセイロU-18", from_pref: "長野" }
+      - slug: prince-tokai
+        name: プリンス東海
+        region: 東海
+        prev:
+          - { team: "清水エスパルスユース", how: playoff }
+          - { team: "ジュビロ磐田U-18", to: "プレミアWEST", how: playoff_win }
+          - { team: "浜松開誠館" }
+          - { team: "藤枝東" }
+          - { team: "東海大翔洋" }
+          - { team: "藤枝明誠" }
+          - { team: "帝京大学可児" }
+          - { team: "富士市立" }
+          - { team: "静岡学園2nd", to: "県リーグ" }
+          - { team: "名古屋グランパスU-18B", to: "県リーグ" }
+        joined:
+          - { team: "静岡学園", from: "プレミアWEST" }
+          - { team: "三重", from_pref: "三重" }
+          - { team: "愛工大名電", from_pref: "愛知" }
+      - slug: prince-kansai-1
+        name: プリンス関西1部
+        region: 関西
+        prev:
+          - { team: "阪南大高", how: playoff }
+          - { team: "東山", to: "プレミアWEST", how: playoff_win }
+          - { team: "履正社" }
+          - { team: "神戸弘陵" }
+          - { team: "京都サンガF.C." }
+          - { team: "興國" }
+          - { team: "セレッソ大阪U-18" }
+          - { team: "近江" }
+          - { team: "京都橘" }
+          - { team: "東海大仰星", to: "プリンス関西2部" }
+        joined:
+          - { team: "産大附属", from: "プリンス関西2部" }
+          - { team: "三田学園", from: "プリンス関西2部" }
+      - slug: prince-kansai-2
+        name: プリンス関西2部
+        region: 関西
+        prev:
+          - { team: "産大附属", to: "プリンス関西1部" }
+          - { team: "三田学園", to: "プリンス関西1部" }
+          - { team: "滝川第二" }
+          - { team: "大阪桐蔭" }
+          - { team: "金光大阪" }
+          - { team: "関西学院" }
+          - { team: "ヴィッセル神戸U-18(B)" }
+          - { team: "京都共栄" }
+          - { team: "近大附属", to: "県リーグ" }
+          - { team: "興國B", to: "県リーグ" }
+        joined:
+          - { team: "東海大仰星", from: "プリンス関西1部" }
+          - { team: "京都橘(B)", from_pref: "京都" }
+          - { team: "関大北陽", from_pref: "大阪" }
+          - { team: "近江(B)", from_pref: "滋賀" }
+      - slug: prince-chugoku
+        name: プリンス中国
+        region: 中国
+        prev:
+          - { team: "米子北", to: "プレミアWEST", how: playoff_win }
+          - { team: "岡山学芸館", how: playoff }
+          - { team: "作陽学園" }
+          - { team: "高川学園" }
+          - { team: "瀬戸内" }
+          - { team: "立正大淞南" }
+          - { team: "玉野光南" }
+          - { team: "広島皆実" }
+          - { team: "サンフレッチェ広島F.Cユースセカンド", to: "県リーグ" }
+          - { team: "創志学園", to: "県リーグ" }
+        joined:
+          - { team: "レノファ山口FC U-18", from_pref: "山口" }
+          - { team: "就実", from_pref: "岡山" }
+          - { team: "大社", from_pref: "島根" }
+      - slug: prince-shikoku
+        name: プリンス四国
+        region: 四国
+        prev:
+          - { team: "愛媛FC U-18", how: playoff }
+          - { team: "徳島ヴォルティスユース" }
+          - { team: "大手前高松" }
+          - { team: "高知" }
+          - { team: "徳島市立" }
+          - { team: "FC今治U-18" }
+          - { team: "今治東中等教育学校" }
+          - { team: "カマタマーレ讃岐U-18" }
+          - { team: "寒川", to: "県リーグ" }
+          - { team: "香川西", to: "県リーグ" }
+        joined:
+          - { team: "徳島商", from_pref: "徳島" }
+          - { team: "新田", from_pref: "愛媛" }
+      - slug: prince-kyushu-1
+        name: プリンス九州1部
+        region: 九州
+        prev:
+          - { team: "日章学園", how: playoff }
+          - { team: "鹿児島城西", how: playoff }
+          - { team: "V・ファーレン長崎U-18" }
+          - { team: "飯塚" }
+          - { team: "国見" }
+          - { team: "大津2nd" }
+          - { team: "ロアッソ熊本U-18" }
+          - { team: "大分トリニータU-18", to: "プリンス九州2部" }
+          - { team: "東海大福岡", to: "プリンス九州2部" }
+          - { team: "長崎総科大附", to: "プリンス九州2部" }
+        joined:
+          - { team: "東福岡", from: "プレミアWEST" }
+          - { team: "東海大熊本星翔", from: "プリンス九州2部" }
+          - { team: "FC琉球U-18", from: "プリンス九州2部" }
+      - slug: prince-kyushu-2
+        name: プリンス九州2部
+        region: 九州
+        prev:
+          - { team: "東海大熊本星翔", to: "プリンス九州1部" }
+          - { team: "FC琉球U-18", to: "プリンス九州1部" }
+          - { team: "鵬翔" }
+          - { team: "サガン鳥栖U-18 2nd" }
+          - { team: "佐賀東" }
+          - { team: "九州国際大付" }
+          - { team: "鹿児島" }
+          - { team: "柳ヶ浦", to: "県リーグ" }
+          - { team: "熊本国府", to: "県リーグ" }
+          - { team: "宮崎日大", to: "県リーグ" }
+        joined:
+          - { team: "大分トリニータU-18", from: "プリンス九州1部" }
+          - { team: "東海大福岡", from: "プリンス九州1部" }
+          - { team: "長崎総科大附", from: "プリンス九州1部" }
+          - { team: "日章学園2nd", from_pref: "宮崎" }
+          - { team: "大津3rd", from_pref: "熊本" }
