@@ -16,6 +16,16 @@
 #   今年の所属：data/league_matches/*.json（2026-11-29 時点の official_standings）
 #   プレーオフ：JFA「高円宮杯 JFA U-18サッカープレミアリーグ 2025 プレーオフ 日程・結果」
 #     https://www.jfa.jp/match/takamado_jfa_u18_premier2025_playoff/schedule_result/ （2026-11-29 確認・全12試合）
+#
+# ■ 出典（2024-2025〜2021-2022・2026-11-29 追加）
+#   leagues：data/league_history_full.yml の 2021〜2025 年（公式照合済みのリーグ全史）を名寄せして突き合わせ
+#   県リーグから上がったチームの県名（from_pref）は Cowork の表による（data/teams.json と照合）
+#   プレミア参入戦：JFA公式「日程・結果」（2026-11-29 確認・各年12試合）
+#     https://www.jfa.jp/match/takamado_jfa_u18_premier2024_playoff/schedule_result/
+#     https://www.jfa.jp/match/takamado_jfa_u18_premier2023_playoff/schedule_result/
+#     https://www.jfa.jp/match/takamado_jfa_u18_premier2022_playoff/schedule_result/
+#     https://www.jfa.jp/match/takamado_jfa_u18_premier2021_playoff/schedule_result/
+#   新しいキー：playoff.summary / r1_label / final_label / note、leagues[].note、to: 活動終了
 # ============================================================
 seasons:
   # 2026年→2027年（進行中）の season（Cowork 下書き・2026-11-29 に先頭へ追加）
@@ -529,3 +539,1166 @@ seasons:
           - { team: "長崎総科大附", from: "プリンス九州1部" }
           - { team: "日章学園2nd", from_pref: "宮崎" }
           - { team: "大津3rd", from_pref: "熊本" }
+  # ── ここから過去の年（2024-2025〜2021-2022）。Cowork 作成・2026-11-29 追加 ──
+  # leagues は data/league_history_full.yml の各年を名寄せして突き合わせたもの。
+  # 各地域のプリンス参入戦（prince_playoffs）はまだ入っていない（取れた地域から足す）。
+  - id: 2024-2025
+    label: 2024年 → 2025年
+    playoff:
+      name: 高円宮杯 JFA U-18サッカープレミアリーグ 2024 プレーオフ
+      dates: 2024年12月6日（金）・8日（日）／広島
+      source: https://www.jfa.jp/match/takamado_jfa_u18_premier2024_playoff/schedule_result/
+      summary: 16チームを4ブロックに分け、各ブロックを勝ち抜いた4チームが昇格しました。
+      r1_label: 1回戦（12/6）
+      final_label: 決勝戦（12/8）
+      blocks:
+      - block: A
+        r1:
+        - {home: 東京ヴェルディユース, home_slot: 関東1, score: 2-1, away: 日章学園, away_slot: 九州2, winner: home}
+        - {home: 北海道コンサドーレ札幌U-18, home_slot: 北海道, score: 0-1, away: カターレ富山U-18, away_slot: 北信越, winner: away}
+        final: {home: 東京ヴェルディユース, home_slot: 関東1, score: 2-1, away: カターレ富山U-18, away_slot: 北信越, winner: home}
+      - block: B
+        r1:
+        - {home: 清水エスパルスユース, home_slot: 東海1, score: 0-2, away: 浦和レッズユース, away_slot: 関東3, winner: away}
+        - {home: ベガルタ仙台ユース, home_slot: 東北1, score: 1-5, away: 京都サンガF.C. U-18, away_slot: 関西2, winner: away}
+        final: {home: 浦和レッズユース, home_slot: 関東3, score: 1-1, pk: 4-3, away: 京都サンガF.C. U-18, away_slot: 関西2, winner: home}
+      - block: C
+        r1:
+        - {home: アビスパ福岡U-18, home_slot: 九州1, score: 3-1, away: 聖和学園, away_slot: 東北2, winner: home}
+        - {home: 岡山学芸館, home_slot: 中国1, score: 1-1, pk: 4-2, away: ジュビロ磐田U-18, away_slot: 東海2, winner: home}
+        final: {home: アビスパ福岡U-18, home_slot: 九州1, score: 3-2, away: 岡山学芸館, away_slot: 中国1, winner: home}
+      - block: D
+        r1:
+        - {home: ガンバ大阪ユース, home_slot: 関西1, score: 2-1, away: 高川学園, away_slot: 中国2, winner: home}
+        - {home: 愛媛FC U-18, home_slot: 四国, score: 1-2, away: 横浜F・マリノスユース, away_slot: 関東2, winner: away}
+        final: {home: ガンバ大阪ユース, home_slot: 関西1, score: 2-0, away: 横浜F・マリノスユース, away_slot: 関東2, winner: home}
+    leagues:
+    - slug: premier-east
+      name: プレミアEAST
+      tier: premier
+      prev:
+      - {team: 横浜FCユース}
+      - {team: 鹿島アントラーズユース}
+      - {team: 柏レイソルU-18}
+      - {team: 流通経済大柏}
+      - {team: 川崎フロンターレU-18}
+      - {team: 前橋育英}
+      - {team: 昌平}
+      - {team: 青森山田}
+      - {team: 市立船橋}
+      - {team: FC東京U-18}
+      - {team: 尚志, to: プリンス東北}
+      - {team: 大宮アルディージャU18, to: プリンス関東1部}
+      joined:
+      - {team: 東京ヴェルディユース, from: プリンス関東1部, how: playoff_win}
+      - {team: 浦和レッズユース, from: プリンス関東1部, how: playoff_win}
+    - slug: premier-west
+      name: プレミアWEST
+      tier: premier
+      prev:
+      - {team: 大津}
+      - {team: ヴィッセル神戸U-18}
+      - {team: サンフレッチェ広島F.Cユース}
+      - {team: 名古屋グランパスU-18}
+      - {team: 神村学園}
+      - {team: サガン鳥栖U-18}
+      - {team: 帝京長岡}
+      - {team: 東福岡}
+      - {team: 静岡学園}
+      - {team: ファジアーノ岡山U-18}
+      - {team: 米子北, to: プリンス中国}
+      - {team: 鹿児島城西, to: プリンス九州1部}
+      joined:
+      - {team: ガンバ大阪ユース, from: プリンス関西1部, how: playoff_win}
+      - {team: アビスパ福岡U-18, from: プリンス九州1部, how: playoff_win}
+    - slug: prince-hokkaido
+      name: プリンス北海道
+      region: 北海道
+      prev:
+      - {team: 北海道コンサドーレ札幌U-18, how: playoff}
+      - {team: 札幌大谷}
+      - {team: 札幌創成}
+      - {team: 北海}
+      - {team: 北海道大谷室蘭}
+      - {team: 旭川実}
+      - {team: 駒大苫小牧, to: 県リーグ}
+      - {team: 北照, to: 県リーグ}
+      joined:
+      - {team: 札幌光星, from_pref: 北海道}
+      - {team: 札幌第一, from_pref: 北海道}
+    - slug: prince-tohoku
+      name: プリンス東北
+      region: 東北
+      prev:
+      - {team: 青森山田2nd}
+      - {team: ベガルタ仙台ユース, how: playoff}
+      - {team: 聖和学園, how: playoff}
+      - {team: 尚志2nd, to: 県リーグ}
+      - {team: 専大北上}
+      - {team: モンテディオ山形ユース}
+      - {team: ブラウブリッツ秋田U-18}
+      - {team: 仙台育英}
+      - {team: 帝京安積, to: 県リーグ}
+      - {team: 聖光学院, to: 県リーグ}
+      joined:
+      - {team: 尚志, from: プレミアEAST}
+      - {team: 学法石川, from_pref: 福島}
+      - {team: 遠野, from_pref: 岩手}
+    - slug: prince-kanto-1
+      name: プリンス関東1部
+      region: 関東
+      prev:
+      - {team: 東京ヴェルディユース, to: プレミアEAST, how: playoff_win}
+      - {team: 横浜F・マリノスユース, how: playoff}
+      - {team: 浦和レッズユース, to: プレミアEAST, how: playoff_win}
+      - {team: 矢板中央}
+      - {team: 桐蔭学園}
+      - {team: 帝京}
+      - {team: 鹿島学園}
+      - {team: 桐生第一}
+      - {team: 栃木SC U-18}
+      - {team: 健大高崎, to: プリンス関東2部}
+      joined:
+      - {team: 大宮アルディージャU18, from: プレミアEAST}
+      - {team: ジェフユナイテッド千葉U-18, from: プリンス関東2部}
+      - {team: 山梨学院, from: プリンス関東2部}
+    - slug: prince-kanto-2
+      name: プリンス関東2部
+      region: 関東
+      prev:
+      - {team: ジェフユナイテッド千葉U-18, to: プリンス関東1部}
+      - {team: 山梨学院, to: プリンス関東1部}
+      - {team: ヴァンフォーレ甲府U-18}
+      - {team: 桐光学園}
+      - {team: 前橋育英B}
+      - {team: 流通経済大柏B}
+      - {team: 三菱養和}
+      - {team: 國學院久我山}
+      - {team: 西武台}
+      - {team: 前橋商, to: 県リーグ}
+      joined:
+      - {team: 日体大柏, from_pref: 千葉}
+      - {team: 鹿島アントラーズユースB, from_pref: 茨城}
+      - {team: 健大高崎, from: プリンス関東1部}
+    - slug: prince-hokushinetsu-1
+      name: プリンス北信越1部
+      region: 北信越
+      prev:
+      - {team: カターレ富山U-18, how: playoff}
+      - {team: 新潟明訓}
+      - {team: 日本文理}
+      - {team: ツエーゲン金沢U-18}
+      - {team: 星稜}
+      - {team: アルビレックス新潟U-18}
+      - {team: 鵬学園}
+      - {team: 帝京長岡2nd}
+      - {team: 富山第一, to: プリンス北信越2部}
+      - {team: 北越, to: プリンス北信越2部}
+      joined:
+      - {team: 松本国際, from: プリンス北信越2部}
+      - {team: 松本山雅FC U-18, from: プリンス北信越2部}
+    - slug: prince-hokushinetsu-2
+      name: プリンス北信越2部
+      region: 北信越
+      prev:
+      - {team: 松本山雅FC U-18, to: プリンス北信越1部}
+      - {team: 松本国際, to: プリンス北信越1部}
+      - {team: 帝京長岡3rd}
+      - {team: 上越}
+      - {team: 星稜2nd}
+      - {team: 丸岡}
+      - {team: 遊学館, to: 県リーグ}
+      - {team: 富山第一2nd, to: 県リーグ}
+      joined:
+      - {team: 富山第一, from: プリンス北信越1部}
+      - {team: 金沢学院大附, from_pref: 石川}
+      - {team: 北越, from: プリンス北信越1部}
+      - {team: 開志学園JSC, from_pref: 新潟}
+    - slug: prince-tokai
+      name: プリンス東海
+      region: 東海
+      prev:
+      - {team: 清水エスパルスユース, how: playoff}
+      - {team: ジュビロ磐田U-18, how: playoff}
+      - {team: 藤枝東}
+      - {team: 藤枝明誠}
+      - {team: 浜松開誠館}
+      - {team: 静岡学園2nd}
+      - {team: 名古屋グランパスU-18B}
+      - {team: 富士市立}
+      - {team: 浜名, to: 県リーグ}
+      - {team: 四日市中央工, to: 県リーグ}
+      joined:
+      - {team: 東海大翔洋, from_pref: 静岡}
+      - {team: 帝京大可児, from_pref: 岐阜}
+    - slug: prince-kansai-1
+      name: プリンス関西1部
+      region: 関西
+      prev:
+      - {team: ガンバ大阪ユース, to: プレミアWEST, how: playoff_win}
+      - {team: 京都サンガF.C. U-18, how: playoff}
+      - {team: 興國}
+      - {team: 阪南大高}
+      - {team: 神戸弘陵}
+      - {team: 東海大仰星}
+      - {team: 近江}
+      - {team: 履正社}
+      - {team: 京都橘}
+      - {team: 京都共栄, to: プリンス関西2部}
+      joined:
+      - {team: 東山, from: プリンス関西2部}
+      - {team: セレッソ大阪U-18, from: プリンス関西2部}
+    - slug: prince-kansai-2
+      name: プリンス関西2部
+      region: 関西
+      prev:
+      - {team: 東山, to: プリンス関西1部}
+      - {team: セレッソ大阪U-18, to: プリンス関西1部}
+      - {team: 滝川第二}
+      - {team: 金光大阪}
+      - {team: 近大附属}
+      - {team: 産大附属}
+      - {team: 大阪桐蔭}
+      - {team: ヴィッセル神戸U-18(B)}
+      - {team: 近江(B), to: 県リーグ}
+      - {team: 初芝橋本, to: 県リーグ}
+      joined:
+      - {team: 三田学園, from_pref: 兵庫}
+      - {team: 関西学院, from_pref: 兵庫}
+      - {team: 京都共栄, from: プリンス関西1部}
+      - {team: 興國B, from_pref: 大阪}
+    - slug: prince-chugoku
+      name: プリンス中国
+      region: 中国
+      prev:
+      - {team: 岡山学芸館, how: playoff}
+      - {team: 高川学園, how: playoff}
+      - {team: 立正大淞南}
+      - {team: 瀬戸内}
+      - {team: サンフレッチェ広島F.Cユースセカンド}
+      - {team: 玉野光南}
+      - {team: 広島皆実}
+      - {team: 大社, to: 県リーグ}
+      - {team: 就実, to: 県リーグ}
+      - {team: レノファ山口FC U-18, to: 県リーグ}
+      joined:
+      - {team: 米子北, from: プレミアWEST}
+      - {team: 作陽学園, from_pref: 岡山}
+      - {team: 創志学園, from_pref: 岡山}
+    - slug: prince-shikoku
+      name: プリンス四国
+      region: 四国
+      prev:
+      - {team: 愛媛FC U-18, how: playoff}
+      - {team: 徳島市立}
+      - {team: 徳島ヴォルティスユース}
+      - {team: 寒川}
+      - {team: 大手前高松}
+      - {team: 香川西}
+      - {team: カマタマーレ讃岐U-18}
+      - {team: FC今治U-18}
+      - {team: 帝京第五, to: 県リーグ}
+      - {team: 徳島北, to: 県リーグ}
+      joined:
+      - {team: 高知, from_pref: 高知}
+      - {team: 今治東中等教育学校, from_pref: 愛媛}
+    - slug: prince-kyushu-1
+      name: プリンス九州1部
+      region: 九州
+      prev:
+      - {team: アビスパ福岡U-18, to: プレミアWEST, how: playoff_win}
+      - {team: 日章学園, how: playoff}
+      - {team: 大分トリニータU-18}
+      - {team: 長崎総科大附}
+      - {team: 飯塚}
+      - {team: ロアッソ熊本U-18}
+      - {team: V・ファーレン長崎U-18}
+      - {team: 大津2nd}
+      - {team: 九州国際大付, to: プリンス九州2部}
+      - {team: サガン鳥栖U-18 2nd, to: プリンス九州2部}
+      joined:
+      - {team: 鹿児島城西, from: プレミアWEST}
+      - {team: 国見, from: プリンス九州2部}
+      - {team: 東海大福岡, from: プリンス九州2部}
+    - slug: prince-kyushu-2
+      name: プリンス九州2部
+      region: 九州
+      prev:
+      - {team: 国見, to: プリンス九州1部}
+      - {team: 東海大福岡, to: プリンス九州1部}
+      - {team: 佐賀東}
+      - {team: 宮崎日大}
+      - {team: 鹿児島}
+      - {team: FC琉球U-18}
+      - {team: 熊本国府}
+      - {team: 鵬翔}
+      - {team: 筑陽学園, to: 県リーグ}
+      - {team: 大分, to: 県リーグ}
+      joined:
+      - {team: 東海大熊本星翔, from_pref: 熊本}
+      - {team: サガン鳥栖U-18 2nd, from: プリンス九州1部}
+      - {team: 九州国際大付, from: プリンス九州1部}
+      - {team: 柳ヶ浦, from_pref: 大分}
+  - id: 2023-2024
+    label: 2023年 → 2024年
+    playoff:
+      name: 高円宮杯 JFA U-18サッカープレミアリーグ 2023 プレーオフ
+      dates: 2023年12月8日（金）・10日（日）／広島
+      source: https://www.jfa.jp/match/takamado_jfa_u18_premier2023_playoff/schedule_result/
+      summary: 16チームを4ブロックに分け、各ブロックを勝ち抜いた4チームが昇格しました。
+      r1_label: 1回戦（12/8）
+      final_label: 2回戦（12/10）
+      blocks:
+      - block: A
+        r1:
+        - {home: ファジアーノ岡山U-18, home_slot: 中国1, score: 3-1, away: 北海道コンサドーレ札幌U-18, away_slot: 北海道2, winner: home}
+        - {home: 京都サンガF.C. U-18, home_slot: 関西1, score: 4-3, away: 日章学園, away_slot: 九州2, winner: home}
+        final: {home: ファジアーノ岡山U-18, home_slot: 中国1, score: 1-0, away: 京都サンガF.C. U-18, away_slot: 関西1, winner: home}
+      - block: B
+        r1:
+        - {home: ベガルタ仙台ユース, home_slot: 東北, score: 3-1, away: 清水エスパルスユース, away_slot: 東海, winner: home}
+        - {home: 鹿島アントラーズユース, home_slot: 関東1, score: 5-1, away: 瀬戸内, away_slot: 中国3, winner: home}
+        final: {home: ベガルタ仙台ユース, home_slot: 東北, score: 0-7, away: 鹿島アントラーズユース, away_slot: 関東1, winner: away}
+      - block: C
+        r1:
+        - {home: 鹿児島城西, home_slot: 九州1, score: 2-1, away: アルビレックス新潟U-18, away_slot: 北信越2, winner: home}
+        - {home: 北海, home_slot: 北海道1, score: 1-2, away: 近江, away_slot: 関西2, winner: away}
+        final: {home: 鹿児島城西, home_slot: 九州1, score: 1-0, away: 近江, away_slot: 関西2, winner: home}
+      - block: D
+        r1:
+        - {home: 帝京長岡, home_slot: 北信越1, score: 2-1, away: 岡山学芸館, away_slot: 中国2, winner: home}
+        - {home: 徳島ヴォルティスユース, home_slot: 四国, score: 5-5, pk: 2-4, away: 浦和レッズユース, away_slot: 関東2, winner: away}
+        final: {home: 帝京長岡, home_slot: 北信越1, score: 2-1, away: 浦和レッズユース, away_slot: 関東2, winner: home}
+    leagues:
+    - slug: premier-east
+      name: プレミアEAST
+      tier: premier
+      prev:
+      - {team: 青森山田}
+      - {team: 尚志}
+      - {team: 川崎フロンターレU-18}
+      - {team: 柏レイソルU-18}
+      - {team: 市立船橋}
+      - {team: 流通経済大柏}
+      - {team: 昌平}
+      - {team: 前橋育英}
+      - {team: 大宮アルディージャU18}
+      - {team: FC東京U-18}
+      - {team: 横浜F・マリノスユース, to: プリンス関東1部}
+      - {team: 旭川実, to: プリンス北海道}
+      joined:
+      - {team: 横浜FCユース, from: プレミアWEST, how: realign}
+      - {team: 鹿島アントラーズユース, from: プリンス関東1部, how: playoff_win}
+    - slug: premier-west
+      name: プレミアWEST
+      tier: premier
+      prev:
+      - {team: サンフレッチェ広島F.Cユース}
+      - {team: ヴィッセル神戸U-18}
+      - {team: 静岡学園}
+      - {team: 大津}
+      - {team: 横浜FCユース, to: プレミアEAST, how: realign}
+      - {team: 東福岡}
+      - {team: 米子北}
+      - {team: 名古屋グランパスU-18}
+      - {team: サガン鳥栖U-18}
+      - {team: 神村学園}
+      - {team: ジュビロ磐田U-18, to: プリンス東海}
+      - {team: 履正社, to: プリンス関西1部}
+      joined:
+      - {team: 帝京長岡, from: プリンス北信越1部, how: playoff_win}
+      - {team: ファジアーノ岡山U-18, from: プリンス中国, how: playoff_win}
+      - {team: 鹿児島城西, from: プリンス九州1部, how: playoff_win}
+    - slug: prince-hokkaido
+      name: プリンス北海道
+      region: 北海道
+      prev:
+      - {team: 北海, how: playoff}
+      - {team: 北海道コンサドーレ札幌U-18, how: playoff}
+      - {team: 札幌大谷}
+      - {team: 駒大苫小牧}
+      - {team: 北海道大谷室蘭}
+      - {team: 札幌創成}
+      - {team: 旭川実2nd, to: 県リーグ}
+      - {team: 帯広北, to: 県リーグ}
+      joined:
+      - {team: 旭川実, from: プレミアEAST}
+      - {team: 北照, from_pref: 北海道}
+    - slug: prince-tohoku
+      name: プリンス東北
+      region: 東北
+      prev:
+      - {team: 青森山田2nd}
+      - {team: ベガルタ仙台ユース, how: playoff}
+      - {team: モンテディオ山形ユース}
+      - {team: 尚志2nd}
+      - {team: 聖和学園}
+      - {team: 帝京安積}
+      - {team: ブラウブリッツ秋田U-18}
+      - {team: 専大北上}
+      - {team: 東北学院, to: 県リーグ}
+      - {team: 盛岡商, to: 県リーグ}
+      joined:
+      - {team: 仙台育英, from_pref: 宮城}
+      - {team: 聖光学院, from_pref: 福島}
+    - slug: prince-kanto-1
+      name: プリンス関東1部
+      region: 関東
+      prev:
+      - {team: 鹿島アントラーズユース, to: プレミアEAST, how: playoff_win}
+      - {team: 浦和レッズユース, how: playoff}
+      - {team: 東京ヴェルディユース}
+      - {team: 帝京}
+      - {team: 健大高崎}
+      - {team: 桐生第一}
+      - {team: 矢板中央}
+      - {team: 鹿島学園}
+      - {team: ヴァンフォーレ甲府U-18, to: プリンス関東2部}
+      - {team: 三菱養和, to: プリンス関東2部}
+      joined:
+      - {team: 横浜F・マリノスユース, from: プレミアEAST}
+      - {team: 桐蔭学園, from: プリンス関東2部}
+      - {team: 栃木SC U-18, from: プリンス関東2部}
+    - slug: prince-kanto-2
+      name: プリンス関東2部
+      region: 関東
+      prev:
+      - {team: 栃木SC U-18, to: プリンス関東1部}
+      - {team: 桐蔭学園, to: プリンス関東1部}
+      - {team: 桐光学園}
+      - {team: 西武台}
+      - {team: 山梨学院}
+      - {team: 國學院久我山}
+      - {team: 前橋育英B}
+      - {team: 流通経済大柏B}
+      - {team: 水戸ホーリーホックユース, to: 県リーグ}
+      - {team: 矢板中央B, to: 県リーグ}
+      joined:
+      - {team: ジェフユナイテッド千葉U-18, from_pref: 千葉}
+      - {team: ヴァンフォーレ甲府U-18, from: プリンス関東1部}
+      - {team: 三菱養和, from: プリンス関東1部}
+      - {team: 前橋商, from_pref: 群馬}
+    - slug: prince-hokushinetsu-1
+      name: プリンス北信越1部
+      region: 北信越
+      prev:
+      - {team: 帝京長岡, to: プレミアWEST, how: playoff_win}
+      - {team: アルビレックス新潟U-18, how: playoff}
+      - {team: 日本文理}
+      - {team: 星稜}
+      - {team: 鵬学園}
+      - {team: ツエーゲン金沢U-18}
+      - {team: 富山第一}
+      - {team: 北越}
+      - {team: カターレ富山U-18}
+      - {team: 松本山雅FC U-18, to: プリンス北信越2部}
+      joined:
+      - {team: 新潟明訓, from: プリンス北信越2部}
+      - {team: 帝京長岡2nd, from: プリンス北信越2部}
+    - slug: prince-hokushinetsu-2
+      name: プリンス北信越2部
+      region: 北信越
+      prev:
+      - {team: 新潟明訓, to: プリンス北信越1部}
+      - {team: 帝京長岡2nd, to: プリンス北信越1部}
+      - {team: 丸岡}
+      - {team: 松本国際}
+      - {team: 遊学館}
+      - {team: 富山第一2nd}
+      - {team: 星稜2nd}
+      - {team: 龍谷富山, to: 県リーグ}
+      joined:
+      - {team: 松本山雅FC U-18, from: プリンス北信越1部}
+      - {team: 帝京長岡3rd, from_pref: 新潟}
+      - {team: 上越, from_pref: 新潟}
+    - slug: prince-tokai
+      name: プリンス東海
+      region: 東海
+      prev:
+      - {team: JFAアカデミー福島U-18, to: 活動終了}
+      - {team: 清水エスパルスユース, how: playoff}
+      - {team: 藤枝明誠}
+      - {team: 藤枝東}
+      - {team: 静岡学園2nd}
+      - {team: 浜松開誠館}
+      - {team: 富士市立}
+      - {team: 名古屋グランパスU-18B}
+      - {team: 刈谷, to: 県リーグ}
+      - {team: 海星, to: 県リーグ}
+      joined:
+      - {team: ジュビロ磐田U-18, from: プレミアWEST}
+      - {team: 浜名, from_pref: 静岡}
+      - {team: 四日市中央工, from_pref: 三重}
+      note: 優勝したJFAアカデミー福島U-18は、この年度で男子の活動を終了
+    - slug: prince-kansai-1
+      name: プリンス関西1部
+      region: 関西
+      prev:
+      - {team: 京都サンガF.C. U-18, how: playoff}
+      - {team: 近江, how: playoff}
+      - {team: 阪南大高}
+      - {team: 京都橘}
+      - {team: 東海大仰星}
+      - {team: ガンバ大阪ユース}
+      - {team: 興國}
+      - {team: セレッソ大阪U-18, to: プリンス関西2部}
+      - {team: 近大附属, to: プリンス関西2部}
+      - {team: 東山, to: プリンス関西2部}
+      joined:
+      - {team: 神戸弘陵, from: プリンス関西2部}
+      - {team: 履正社, from: プレミアWEST}
+      - {team: 京都共栄, from: プリンス関西2部}
+    - slug: prince-kansai-2
+      name: プリンス関西2部
+      region: 関西
+      prev:
+      - {team: 神戸弘陵, to: プリンス関西1部}
+      - {team: 京都共栄, to: プリンス関西1部}
+      - {team: 大阪桐蔭}
+      - {team: 金光大阪}
+      - {team: 近江(B)}
+      - {team: 産大附属}
+      - {team: 大阪学院, to: 県リーグ}
+      - {team: 報徳学園, to: 県リーグ}
+      - {team: 三田学園, to: 県リーグ}
+      - {team: 桃山学院, to: 県リーグ}
+      joined:
+      - {team: 東山, from: プリンス関西1部}
+      - {team: セレッソ大阪U-18, from: プリンス関西1部}
+      - {team: 滝川第二, from_pref: 兵庫}
+      - {team: 近大附属, from: プリンス関西1部}
+      - {team: ヴィッセル神戸U-18(B), from_pref: 兵庫}
+      - {team: 初芝橋本, from_pref: 和歌山}
+    - slug: prince-chugoku
+      name: プリンス中国
+      region: 中国
+      prev:
+      - {team: ファジアーノ岡山U-18, to: プレミアWEST, how: playoff_win}
+      - {team: 岡山学芸館, how: playoff}
+      - {team: サンフレッチェ広島F.Cユースセカンド}
+      - {team: 瀬戸内, how: playoff}
+      - {team: レノファ山口FC U-18}
+      - {team: 立正大淞南}
+      - {team: 就実}
+      - {team: 玉野光南}
+      - {team: 作陽学園, to: 県リーグ}
+      - {team: 米子北セカンド, to: 県リーグ}
+      joined:
+      - {team: 高川学園, from_pref: 山口}
+      - {team: 広島皆実, from_pref: 広島}
+      - {team: 大社, from_pref: 島根}
+    - slug: prince-shikoku
+      name: プリンス四国
+      region: 四国
+      prev:
+      - {team: 徳島ヴォルティスユース, how: playoff}
+      - {team: 徳島市立}
+      - {team: 愛媛FC U-18}
+      - {team: FC今治U-18}
+      - {team: 大手前高松}
+      - {team: カマタマーレ讃岐U-18}
+      - {team: 香川西}
+      - {team: 徳島北}
+      - {team: 今治東中等教育学校, to: 県リーグ}
+      - {team: 高知中央, to: 県リーグ}
+      joined:
+      - {team: 寒川, from_pref: 香川}
+      - {team: 帝京第五, from_pref: 愛媛}
+    - slug: prince-kyushu-1
+      name: プリンス九州1部
+      region: 九州
+      prev:
+      - {team: 鹿児島城西, to: プレミアWEST, how: playoff_win}
+      - {team: 日章学園, how: playoff}
+      - {team: V・ファーレン長崎U-18}
+      - {team: アビスパ福岡U-18}
+      - {team: 大分トリニータU-18}
+      - {team: 長崎総科大附}
+      - {team: 大津2nd}
+      - {team: サガン鳥栖U-18 2nd}
+      - {team: 九州国際大付}
+      - {team: 筑陽学園, to: プリンス九州2部}
+      joined:
+      - {team: 飯塚, from: プリンス九州2部}
+      - {team: ロアッソ熊本U-18, from: プリンス九州2部}
+    - slug: prince-kyushu-2
+      name: プリンス九州2部
+      region: 九州
+      prev:
+      - {team: ロアッソ熊本U-18, to: プリンス九州1部}
+      - {team: 飯塚, to: プリンス九州1部}
+      - {team: 宮崎日大}
+      - {team: 鹿児島}
+      - {team: FC琉球U-18}
+      - {team: 佐賀東}
+      - {team: 大分}
+      joined:
+      - {team: 国見, from_pref: 長崎}
+      - {team: 東海大福岡, from_pref: 福岡}
+      - {team: 熊本国府, from_pref: 熊本}
+      - {team: 鵬翔, from_pref: 宮崎}
+      - {team: 筑陽学園, from: プリンス九州1部}
+      note: チーム数が7から10に変わった年
+  - id: 2022-2023
+    label: 2022年 → 2023年
+    playoff:
+      name: 高円宮杯 JFA U-18サッカープレミアリーグ 2022 プレーオフ
+      dates: 2022年12月9日（金）・11日（日）／広島
+      source: https://www.jfa.jp/match/takamado_jfa_u18_premier2022_playoff/schedule_result/
+      summary: 18チームを6ブロックに分け、各ブロックを勝ち抜いた6チームが翌年のプレミアリーグに入りました。
+      r1_label: 1回戦（12/9）
+      final_label: 2回戦（12/11）
+      note: この年はプレミアリーグの各10位（EAST＝市立船橋、WEST＝セレッソ大阪U-18）も参入戦に出場しました。市立船橋は勝ってプレミアに残り、セレッソ大阪U-18は敗れて降格しました。
+      blocks:
+      - block: A
+        r1:
+        - {home: 愛媛FC U-18, home_slot: 四国1, score: 1-0, away: V・ファーレン長崎U-18, away_slot: 九州2, winner: home}
+        final: {home: 市立船橋, home_slot: プレミアEAST, score: 2-0, away: 愛媛FC U-18, away_slot: 四国1, winner: home}
+      - block: B
+        r1:
+        - {home: 日本文理, home_slot: 北信越2, score: 0-1, away: 京都サンガF.C. U-18, away_slot: 関西2, winner: away}
+        final: {home: 旭川実, home_slot: 北海道1, score: 0-0, pk: 5-4, away: 京都サンガF.C. U-18, away_slot: 関西2, winner: home}
+      - block: C
+        r1:
+        - {home: 浜松開誠館, home_slot: 東海1, score: 2-1, away: 札幌大谷, away_slot: 北海道2, winner: home}
+        final: {home: 昌平, home_slot: 関東1, score: 2-0, away: 浜松開誠館, away_slot: 東海1, winner: home}
+      - block: D
+        r1:
+        - {home: 尚志, home_slot: 東北1, score: 2-0, away: 岡山学芸館, away_slot: 中国2, winner: home}
+        final: {home: 帝京長岡, home_slot: 北信越1, score: 1-2, away: 尚志, away_slot: 東北1, winner: away}
+      - block: E
+        r1:
+        - {home: 興國, home_slot: 関西1, score: 1-2, away: 帝京, away_slot: 関東2, winner: away}
+        final: {home: 米子北, home_slot: 中国1, score: 2-1, away: 帝京, away_slot: 関東2, winner: home}
+      - block: F
+        r1:
+        - {home: 神村学園, home_slot: 九州1, score: 4-3, away: ツエーゲン金沢U-18, away_slot: 北信越3, winner: home}
+        final: {home: セレッソ大阪U-18, home_slot: プレミアWEST, score: 1-2, away: 神村学園, away_slot: 九州1, winner: away}
+    leagues:
+    - slug: premier-east
+      name: プレミアEAST
+      tier: premier
+      prev:
+      - {team: 川崎フロンターレU-18}
+      - {team: 横浜F・マリノスユース}
+      - {team: 大宮アルディージャU18}
+      - {team: 青森山田}
+      - {team: FC東京U-18}
+      - {team: 前橋育英}
+      - {team: 横浜FCユース, to: プレミアWEST, how: realign}
+      - {team: 流通経済大柏}
+      - {team: 柏レイソルU-18}
+      - {team: 市立船橋}
+      - {team: JFAアカデミー福島U-18, to: プリンス東海}
+      - {team: 桐生第一, to: プリンス関東1部}
+      joined:
+      - {team: 尚志, from: プリンス東北, how: playoff_win}
+      - {team: 昌平, from: プリンス関東1部, how: playoff_win}
+      - {team: 旭川実, from: プリンス北海道, how: playoff_win}
+    - slug: premier-west
+      name: プレミアWEST
+      tier: premier
+      prev:
+      - {team: サガン鳥栖U-18}
+      - {team: ヴィッセル神戸U-18}
+      - {team: ジュビロ磐田U-18}
+      - {team: 静岡学園}
+      - {team: 名古屋グランパスU-18}
+      - {team: 大津}
+      - {team: サンフレッチェ広島F.Cユース}
+      - {team: 履正社}
+      - {team: 東福岡}
+      - {team: セレッソ大阪U-18, to: プリンス関西1部}
+      - {team: 清水エスパルスユース, to: プリンス東海}
+      - {team: ガンバ大阪ユース, to: プリンス関西1部}
+      joined:
+      - {team: 横浜FCユース, from: プレミアEAST, how: realign}
+      - {team: 米子北, from: プリンス中国, how: playoff_win}
+      - {team: 神村学園, from: プリンス九州1部, how: playoff_win}
+    - slug: prince-hokkaido
+      name: プリンス北海道
+      region: 北海道
+      prev:
+      - {team: 旭川実, to: プレミアEAST, how: playoff_win}
+      - {team: 札幌大谷, how: playoff}
+      - {team: 北海道コンサドーレ札幌U-18}
+      - {team: 札幌創成}
+      - {team: 北海道大谷室蘭}
+      - {team: 北海}
+      - {team: 札幌光星, to: 県リーグ}
+      - {team: 札幌第一, to: 県リーグ}
+      joined:
+      - {team: 駒大苫小牧, from_pref: 北海道}
+      - {team: 旭川実2nd, from_pref: 北海道}
+      - {team: 帯広北, from_pref: 北海道}
+    - slug: prince-tohoku
+      name: プリンス東北
+      region: 東北
+      prev:
+      - {team: 青森山田2nd}
+      - {team: 尚志, to: プレミアEAST, how: playoff_win}
+      - {team: ベガルタ仙台ユース}
+      - {team: 聖和学園}
+      - {team: モンテディオ山形ユース}
+      - {team: ブラウブリッツ秋田U-18}
+      - {team: 帝京安積}
+      - {team: 盛岡商}
+      - {team: 仙台育英, to: 県リーグ}
+      - {team: 明桜, to: 県リーグ}
+      joined:
+      - {team: 尚志2nd, from_pref: 福島}
+      - {team: 専大北上, from_pref: 岩手}
+      - {team: 東北学院, from_pref: 宮城}
+    - slug: prince-kanto-1
+      name: プリンス関東1部
+      region: 関東
+      prev:
+      - {team: 昌平, to: プレミアEAST, how: playoff_win}
+      - {team: 帝京, how: playoff}
+      - {team: 東京ヴェルディユース}
+      - {team: 鹿島アントラーズユース}
+      - {team: 三菱養和}
+      - {team: 浦和レッズユース}
+      - {team: 矢板中央}
+      - {team: 鹿島学園}
+      - {team: 流通経済大柏B, to: プリンス関東2部}
+      - {team: 西武台, to: プリンス関東2部}
+      joined:
+      - {team: 健大高崎, from: プリンス関東2部}
+      - {team: 桐生第一, from: プレミアEAST}
+      - {team: ヴァンフォーレ甲府U-18, from: プリンス関東2部}
+    - slug: prince-kanto-2
+      name: プリンス関東2部
+      region: 関東
+      prev:
+      - {team: ヴァンフォーレ甲府U-18, to: プリンス関東1部}
+      - {team: 健大高崎, to: プリンス関東1部}
+      - {team: 山梨学院}
+      - {team: 桐蔭学園}
+      - {team: 矢板中央B}
+      - {team: 関東第一, to: 県リーグ}
+      joined:
+      - {team: 栃木SC U-18, from_pref: 栃木}
+      - {team: 桐光学園, from_pref: 神奈川}
+      - {team: 西武台, from: プリンス関東1部}
+      - {team: 國學院久我山, from_pref: 東京}
+      - {team: 前橋育英B, from_pref: 群馬}
+      - {team: 流通経済大柏B, from: プリンス関東1部}
+      - {team: 水戸ホーリーホックユース, from_pref: 茨城}
+      note: チーム数が6から10に変わった年
+    - slug: prince-hokushinetsu-1
+      name: プリンス北信越1部
+      region: 北信越
+      prev:
+      - {team: 帝京長岡, how: playoff}
+      - {team: 日本文理, how: playoff}
+      - {team: ツエーゲン金沢U-18, how: playoff}
+      - {team: 富山第一}
+      - {team: 松本山雅FC U-18}
+      - {team: 星稜}
+      - {team: カターレ富山U-18}
+      - {team: アルビレックス新潟U-18}
+      - {team: 遊学館, to: プリンス北信越2部}
+      - {team: 新潟明訓, to: プリンス北信越2部}
+      joined:
+      - {team: 鵬学園, from_pref: 石川}
+      - {team: 北越, from_pref: 新潟}
+    - slug: prince-hokushinetsu-2
+      name: プリンス北信越2部
+      region: 北信越
+      note: 2023年に新設（8チーム）
+      prev: []
+      joined:
+      - {team: 新潟明訓, from: プリンス北信越1部}
+      - {team: 帝京長岡2nd, from_pref: 新潟}
+      - {team: 丸岡, from_pref: 福井}
+      - {team: 松本国際, from_pref: 長野}
+      - {team: 遊学館, from: プリンス北信越1部}
+      - {team: 富山第一2nd, from_pref: 富山}
+      - {team: 星稜2nd, from_pref: 石川}
+      - {team: 龍谷富山, from_pref: 富山}
+    - slug: prince-tokai
+      name: プリンス東海
+      region: 東海
+      prev:
+      - {team: 浜松開誠館, how: playoff}
+      - {team: 藤枝明誠}
+      - {team: 藤枝東}
+      - {team: 富士市立}
+      - {team: 静岡学園2nd}
+      - {team: 名古屋グランパスU-18B}
+      - {team: 帝京大可児, to: 県リーグ}
+      - {team: 清水桜が丘, to: 県リーグ}
+      - {team: 常葉大橘, to: 県リーグ}
+      - {team: 中京, to: 県リーグ}
+      joined:
+      - {team: JFAアカデミー福島U-18, from: プレミアEAST}
+      - {team: 清水エスパルスユース, from: プレミアWEST}
+      - {team: 刈谷, from_pref: 愛知}
+      - {team: 海星, from_pref: 三重}
+    - slug: prince-kansai-1
+      name: プリンス関西1部
+      region: 関西
+      prev:
+      - {team: 興國, how: playoff}
+      - {team: 京都サンガF.C. U-18, how: playoff}
+      - {team: 東海大仰星}
+      - {team: 京都橘}
+      - {team: 近江}
+      - {team: 阪南大高}
+      - {team: 大阪学院, to: プリンス関西2部}
+      - {team: 大阪桐蔭, to: プリンス関西2部}
+      - {team: 報徳学園, to: プリンス関西2部}
+      - {team: 産大附属, to: プリンス関西2部}
+      joined:
+      - {team: ガンバ大阪ユース, from: プレミアWEST}
+      - {team: セレッソ大阪U-18, from: プレミアWEST}
+      - {team: 近大附属, from: プリンス関西2部}
+      - {team: 東山, from: プリンス関西2部}
+    - slug: prince-kansai-2
+      name: プリンス関西2部
+      region: 関西
+      prev:
+      - {team: 近大附属, to: プリンス関西1部}
+      - {team: 東山, to: プリンス関西1部}
+      - {team: 金光大阪}
+      - {team: 神戸弘陵}
+      - {team: 三田学園}
+      - {team: 和歌山北, to: 県リーグ}
+      - {team: 近大和歌山, to: 県リーグ}
+      - {team: 初芝橋本, to: 県リーグ}
+      - {team: 奈良育英, to: 県リーグ}
+      - {team: 綾羽, to: 県リーグ}
+      joined:
+      - {team: 京都共栄, from_pref: 京都}
+      - {team: 大阪桐蔭, from: プリンス関西1部}
+      - {team: 近江(B), from_pref: 滋賀}
+      - {team: 産大附属, from: プリンス関西1部}
+      - {team: 大阪学院, from: プリンス関西1部}
+      - {team: 報徳学園, from: プリンス関西1部}
+      - {team: 桃山学院, from_pref: 大阪}
+    - slug: prince-chugoku
+      name: プリンス中国
+      region: 中国
+      prev:
+      - {team: 米子北, to: プレミアWEST, how: playoff_win}
+      - {team: 岡山学芸館, how: playoff}
+      - {team: 立正大淞南}
+      - {team: 瀬戸内}
+      - {team: 作陽学園}
+      - {team: 就実}
+      - {team: ファジアーノ岡山U-18}
+      - {team: サンフレッチェ広島F.Cユースセカンド}
+      - {team: 大社, to: 県リーグ}
+      - {team: 広島皆実, to: 県リーグ}
+      joined:
+      - {team: レノファ山口FC U-18, from_pref: 山口}
+      - {team: 玉野光南, from_pref: 岡山}
+      - {team: 米子北セカンド, from_pref: 鳥取}
+    - slug: prince-shikoku
+      name: プリンス四国
+      region: 四国
+      prev:
+      - {team: 愛媛FC U-18, how: playoff}
+      - {team: 徳島市立}
+      - {team: 徳島ヴォルティスユース}
+      - {team: 今治東中等教育学校}
+      - {team: カマタマーレ讃岐U-18}
+      - {team: 香川西}
+      - {team: 大手前高松}
+      - {team: 徳島北}
+      - {team: 高知, to: 県リーグ}
+      - {team: 新田, to: 県リーグ}
+      joined:
+      - {team: FC今治U-18, from_pref: 愛媛}
+      - {team: 高知中央, from_pref: 高知}
+    - slug: prince-kyushu-1
+      name: プリンス九州1部
+      region: 九州
+      prev:
+      - {team: 神村学園, to: プレミアWEST, how: playoff_win}
+      - {team: V・ファーレン長崎U-18, how: playoff}
+      - {team: 大分トリニータU-18}
+      - {team: アビスパ福岡U-18}
+      - {team: 九州国際大付}
+      - {team: 大津2nd}
+      - {team: 日章学園}
+      - {team: サガン鳥栖U-18 2nd}
+      - {team: 筑陽学園}
+      - {team: 鹿児島, to: プリンス九州2部}
+      joined:
+      - {team: 鹿児島城西, from_pref: 鹿児島}
+      - {team: 長崎総科大附, from_pref: 長崎}
+    - slug: prince-kyushu-2
+      name: プリンス九州2部
+      region: 九州
+      note: 2023年に2部制が復活（7チーム）
+      prev: []
+      joined:
+      - {team: ロアッソ熊本U-18, from_pref: 熊本}
+      - {team: 飯塚, from_pref: 福岡}
+      - {team: 宮崎日大, from_pref: 宮崎}
+      - {team: 鹿児島, from: プリンス九州1部}
+      - {team: FC琉球U-18, from_pref: 沖縄}
+      - {team: 佐賀東, from_pref: 佐賀}
+      - {team: 大分, from_pref: 大分}
+  - id: 2021-2022
+    label: 2021年 → 2022年
+    playoff:
+      name: 高円宮杯 JFA U-18サッカープレミアリーグ 2021 プレーオフ
+      dates: 2021年12月10日（金）・12日（日）／広島
+      source: https://www.jfa.jp/match/takamado_jfa_u18_premier2021_playoff/schedule_result/
+      summary: 18チームを6ブロックに分け、各ブロックを勝ち抜いた6チームが昇格しました。
+      r1_label: 1回戦（12/10）
+      final_label: 2回戦（12/12）
+      note: 翌2022年からプレミアリーグがEAST・WESTとも10チームから12チームに増えたため、昇格が6チームになりました。
+      blocks:
+      - block: A
+        r1:
+        - {home: 米子北, home_slot: 中国, score: 1-3, away: 桐生第一, away_slot: 関東3, winner: away}
+        final: {home: 帝京長岡, home_slot: 北信越1, score: 3-4, away: 桐生第一, away_slot: 関東3, winner: away}
+      - block: B
+        r1:
+        - {home: 北海道コンサドーレ札幌U-18, home_slot: 北海道1, score: 1-3, away: 阪南大高, away_slot: 関西2, winner: away}
+        final: {home: 川崎フロンターレU-18, home_slot: 関東1, score: 3-0, away: 阪南大高, away_slot: 関西2, winner: home}
+      - block: C
+        r1:
+        - {home: 愛媛FC U-18, home_slot: 四国2, score: 2-0, away: 旭川実, away_slot: 北海道2, winner: home}
+        final: {home: 静岡学園, home_slot: 東海1, score: 3-2, away: 愛媛FC U-18, away_slot: 四国2, winner: home}
+      - block: D
+        r1:
+        - {home: 前橋育英, home_slot: 関東2, score: 4-0, away: 仙台育英, away_slot: 東北2, winner: home}
+        final: {home: V・ファーレン長崎U-18, home_slot: 九州1, score: 0-2, away: 前橋育英, away_slot: 関東2, winner: away}
+      - block: E
+        r1:
+        - {home: JFAアカデミー福島U-18, home_slot: 東海2, score: 1-0, away: 神村学園, away_slot: 九州2, winner: home}
+        final: {home: 尚志, home_slot: 東北1, score: 0-0, pk: 4-5, away: JFAアカデミー福島U-18, away_slot: 東海2, winner: away}
+      - block: F
+        r1:
+        - {home: 履正社, home_slot: 関西1, score: 1-0, away: ツエーゲン金沢U-18, away_slot: 北信越2, winner: home}
+        final: {home: カマタマーレ讃岐U-18, home_slot: 四国1, score: 0-5, away: 履正社, away_slot: 関西1, winner: away}
+    leagues:
+    - slug: premier-east
+      name: プレミアEAST
+      tier: premier
+      prev:
+      - {team: 青森山田}
+      - {team: 清水エスパルスユース, to: プレミアWEST, how: realign}
+      - {team: 横浜F・マリノスユース}
+      - {team: 大宮アルディージャU18}
+      - {team: 柏レイソルU-18}
+      - {team: FC東京U-18}
+      - {team: 横浜FCユース}
+      - {team: 流通経済大柏}
+      - {team: 市立船橋}
+      - {team: 浦和レッズユース, to: プリンス関東1部}
+      joined:
+      - {team: 川崎フロンターレU-18, from: プリンス関東1部, how: playoff_win}
+      - {team: 前橋育英, from: プリンス関東1部, how: playoff_win}
+      - {team: JFAアカデミー福島U-18, from: プリンス東海, how: playoff_win}
+      - {team: 桐生第一, from: プリンス関東1部, how: playoff_win}
+      note: チーム数が10から12に変わった年
+    - slug: premier-west
+      name: プレミアWEST
+      tier: premier
+      prev:
+      - {team: サンフレッチェ広島F.Cユース}
+      - {team: 名古屋グランパスU-18}
+      - {team: ガンバ大阪ユース}
+      - {team: 大津}
+      - {team: サガン鳥栖U-18}
+      - {team: セレッソ大阪U-18}
+      - {team: ヴィッセル神戸U-18}
+      - {team: ジュビロ磐田U-18}
+      - {team: 東福岡}
+      - {team: 京都サンガF.C. U-18, to: プリンス関西1部}
+      joined:
+      - {team: 静岡学園, from: プリンス東海, how: playoff_win}
+      - {team: 履正社, from: プリンス関西1部, how: playoff_win}
+      - {team: 清水エスパルスユース, from: プレミアEAST, how: realign}
+      note: チーム数が10から12に変わった年
+    - slug: prince-hokkaido
+      name: プリンス北海道
+      region: 北海道
+      prev:
+      - {team: 北海道コンサドーレ札幌U-18, how: playoff}
+      - {team: 旭川実, how: playoff}
+      - {team: 北海道大谷室蘭}
+      - {team: 札幌大谷}
+      - {team: 札幌創成}
+      - {team: 札幌第一}
+      - {team: 東海大札幌, to: 県リーグ}
+      - {team: 駒大苫小牧, to: 県リーグ}
+      joined:
+      - {team: 北海, from_pref: 北海道}
+      - {team: 札幌光星, from_pref: 北海道}
+    - slug: prince-tohoku
+      name: プリンス東北
+      region: 東北
+      prev:
+      - {team: 尚志, how: playoff}
+      - {team: 青森山田2nd}
+      - {team: 仙台育英, how: playoff}
+      - {team: 聖和学園}
+      - {team: ベガルタ仙台ユース}
+      - {team: 帝京安積}
+      - {team: モンテディオ山形ユース}
+      - {team: 盛岡商}
+      - {team: 聖光学院, to: 県リーグ}
+      - {team: 遠野, to: 県リーグ}
+      joined:
+      - {team: ブラウブリッツ秋田U-18, from_pref: 秋田}
+      - {team: 明桜, from_pref: 秋田}
+    - slug: prince-kanto-1
+      name: プリンス関東1部
+      region: 関東
+      prev:
+      - {team: 川崎フロンターレU-18, to: プレミアEAST, how: playoff_win}
+      - {team: 前橋育英, to: プレミアEAST, how: playoff_win}
+      - {team: 桐生第一, to: プレミアEAST, how: playoff_win}
+      - {team: 鹿島アントラーズユース}
+      - {team: 昌平}
+      - {team: 三菱養和}
+      - {team: 矢板中央}
+      - {team: 東京ヴェルディユース}
+      - {team: 帝京}
+      - {team: 山梨学院, to: プリンス関東2部}
+      joined:
+      - {team: 浦和レッズユース, from: プレミアEAST}
+      - {team: 鹿島学園, from_pref: 茨城}
+      - {team: 流通経済大柏B, from_pref: 千葉}
+      - {team: 西武台, from_pref: 埼玉}
+    - slug: prince-kanto-2
+      name: プリンス関東2部
+      region: 関東
+      note: 2022年に新設（6チーム）
+      prev: []
+      joined:
+      - {team: ヴァンフォーレ甲府U-18, from_pref: 山梨}
+      - {team: 健大高崎, from_pref: 群馬}
+      - {team: 山梨学院, from: プリンス関東1部}
+      - {team: 桐蔭学園, from_pref: 神奈川}
+      - {team: 矢板中央B, from_pref: 栃木}
+      - {team: 関東第一, from_pref: 東京}
+    - slug: prince-hokushinetsu-1
+      name: プリンス北信越1部
+      region: 北信越
+      prev:
+      - {team: 帝京長岡, how: playoff}
+      - {team: ツエーゲン金沢U-18, how: playoff}
+      - {team: 松本山雅FC U-18}
+      - {team: カターレ富山U-18}
+      - {team: 富山第一}
+      - {team: 新潟明訓}
+      - {team: 星稜}
+      - {team: アルビレックス新潟U-18}
+      - {team: 北越, to: 県リーグ}
+      - {team: 丸岡, to: 県リーグ}
+      joined:
+      - {team: 日本文理, from_pref: 新潟}
+      - {team: 遊学館, from_pref: 石川}
+    - slug: prince-tokai
+      name: プリンス東海
+      region: 東海
+      prev:
+      - {team: 静岡学園, to: プレミアWEST, how: playoff_win}
+      - {team: JFAアカデミー福島U-18, to: プレミアEAST, how: playoff_win}
+      - {team: 帝京大可児}
+      - {team: 清水桜が丘}
+      - {team: 藤枝東}
+      - {team: 藤枝明誠}
+      - {team: 常葉大橘}
+      - {team: 浜松開誠館}
+      - {team: 富士市立}
+      - {team: 四日市中央工, to: 県リーグ}
+      joined:
+      - {team: 静岡学園2nd, from_pref: 静岡}
+      - {team: 名古屋グランパスU-18B, from_pref: 愛知}
+      - {team: 中京, from_pref: 岐阜}
+    - slug: prince-kansai-1
+      name: プリンス関西1部
+      region: 関西
+      prev:
+      - {team: 履正社, to: プレミアWEST, how: playoff_win}
+      - {team: 阪南大高, how: playoff}
+      - {team: 興國}
+      - {team: 東海大仰星}
+      - {team: 大阪桐蔭}
+      - {team: 京都橘}
+      - {team: 産大附属}
+      - {team: 金光大阪, to: プリンス関西2部}
+      - {team: 三田学園, to: プリンス関西2部}
+      - {team: 初芝橋本, to: プリンス関西2部}
+      joined:
+      - {team: 京都サンガF.C. U-18, from: プレミアWEST}
+      - {team: 近江, from_pref: 滋賀}
+      - {team: 大阪学院, from_pref: 大阪}
+      - {team: 報徳学園, from_pref: 兵庫}
+    - slug: prince-kansai-2
+      name: プリンス関西2部
+      region: 関西
+      note: 2022年に新設（10チーム）
+      prev: []
+      joined:
+      - {team: 近大附属, from_pref: 大阪}
+      - {team: 東山, from_pref: 京都}
+      - {team: 金光大阪, from: プリンス関西1部}
+      - {team: 神戸弘陵, from_pref: 兵庫}
+      - {team: 三田学園, from: プリンス関西1部}
+      - {team: 和歌山北, from_pref: 和歌山}
+      - {team: 近大和歌山, from_pref: 和歌山}
+      - {team: 初芝橋本, from: プリンス関西1部}
+      - {team: 奈良育英, from_pref: 奈良}
+      - {team: 綾羽, from_pref: 滋賀}
+    - slug: prince-chugoku
+      name: プリンス中国
+      region: 中国
+      prev:
+      - {team: 米子北, how: playoff}
+      - {team: 瀬戸内}
+      - {team: ファジアーノ岡山U-18}
+      - {team: 作陽学園}
+      - {team: 岡山学芸館}
+      - {team: 立正大淞南}
+      - {team: 就実}
+      - {team: 広島皆実}
+      - {team: 玉野光南, to: 県リーグ}
+      - {team: ガイナーレ鳥取U-18, to: 県リーグ}
+      joined:
+      - {team: サンフレッチェ広島F.Cユースセカンド, from_pref: 広島}
+      - {team: 大社, from_pref: 島根}
+    - slug: prince-shikoku
+      name: プリンス四国
+      region: 四国
+      prev:
+      - {team: カマタマーレ讃岐U-18, how: playoff}
+      - {team: 愛媛FC U-18, how: playoff}
+      - {team: 高知}
+      - {team: 大手前高松}
+      - {team: 今治東中等教育学校}
+      - {team: 徳島市立}
+      - {team: 香川西}
+      - {team: 徳島ヴォルティスユース}
+      - {team: 高知中央, to: 県リーグ}
+      - {team: 尽誠学園, to: 県リーグ}
+      joined:
+      - {team: 徳島北, from_pref: 徳島}
+      - {team: 新田, from_pref: 愛媛}
+    - slug: prince-kyushu-1
+      name: プリンス九州1部
+      region: 九州
+      prev:
+      - {team: V・ファーレン長崎U-18, how: playoff}
+      - {team: 神村学園, how: playoff}
+      - {team: 九州国際大付}
+      - {team: 大分トリニータU-18}
+      - {team: サガン鳥栖U-18 2nd}
+      - {team: 日章学園}
+      - {team: 筑陽学園}
+      - {team: アビスパ福岡U-18}
+      - {team: ロアッソ熊本U-18, to: 県リーグ}
+      - {team: 国見, to: 県リーグ}
+      joined:
+      - {team: 大津2nd, from_pref: 熊本}
+      - {team: 鹿児島, from_pref: 鹿児島}
+

@@ -48,6 +48,7 @@ PATH = "/leagues/promotion-relegation/"
 JST = timezone(timedelta(hours=9))
 
 PREF_LEAGUE = "県リーグ"
+ENDED = "活動終了"          # チームの活動終了（例：JFAアカデミー福島U-18＝2023年度で男子の活動終了）。降格には数えない
 
 
 # ------------------------------------------------------------
@@ -82,8 +83,27 @@ def check_match(m, where, errors):
         errors.append(f"{where}：スコア {m.get('score')}{'（PK ' + str(m.get('pk')) + '）' if m.get('pk') else ''} と winner={m['winner']} が合わない")
 
 
+_SUFFIX_RE = re.compile(r"\s*(2nd|3rd|セカンド|サード|\(B\)|（B）|B)$")
+
+
+def same_team_key(name):
+    """年をまたいだ表記ゆれの吸収用。（チームページの id か正規化した名前, 2nd/3rd/B の別）を返す。
+    2nd・(B) などは親チームと別のチームなので、末尾の別は必ず残す。"""
+    n = str(name)
+    m = _SUFFIX_RE.search(n)
+    suf = ""
+    if m:
+        suf = {"セカンド": "2nd", "サード": "3rd", "(B)": "B", "（B）": "B"}.get(m.group(1), m.group(1))
+        n = n[:m.start()]
+    tmap = glp.get_team_profile_map()
+    tid = tmap.get(n) or glp._TEAM_PROFILE_NORM_CACHE.get(glp._norm_team_key(n))
+    return (tid or glp._norm_team_key(n), suf)
+
+
 def self_check(seasons):
     errors = []
+    # 次の年の確定済み season（「2024-2025」の次＝「2025-2026」）。leagues の続き具合の点検に使う
+    done_by_start = {str(S.get("id", "")).split("-")[0]: S for S in seasons if not is_in_progress(S)}
     for S in seasons:
         sid = S.get("id", "?")
         L = S.get("leagues") or []
@@ -107,7 +127,32 @@ def self_check(seasons):
                     seen.add(t)
 
         # A. 集合の一致
-        for x in ([] if prog else L):
+        #   次の年の season が yml にあれば、その prev（最終順位）と突き合わせる（過去の年・凍結後の年）。
+        #   無ければ data/league_matches の今の順位表と突き合わせる（いちばん新しい確定年）。
+        nxt = None if prog else done_by_start.get(end_year)
+        if nxt:
+            nl = {x["name"]: x for x in nxt.get("leagues") or []}
+            for x in L:
+                mine = {t["team"] for t in x["prev"] if not t.get("to")} | {t["team"] for t in x.get("joined") or []}
+                y = nl.get(x["name"])
+                if not y:
+                    errors.append(f"[{sid}] {x['name']}：次の年（{nxt['id']}）の season にこのリーグが無い")
+                    continue
+                theirs = {t["team"] for t in y["prev"]}
+                if mine != theirs:
+                    # 年によって表記が違う（「青森山田2nd」と「青森山田セカンド」など）。同じチームと分かるものは同じとみなす
+                    a_only = {same_team_key(t): t for t in mine - theirs}
+                    b_only = {same_team_key(t): t for t in theirs - mine}
+                    for k in set(a_only) & set(b_only):
+                        print(f"  [点検A・表記ゆれ] {sid} {x['name']}：{a_only[k]} ＝ 次の年の {b_only[k]}")
+                    ra = sorted(v for k, v in a_only.items() if k not in b_only)
+                    rb = sorted(v for k, v in b_only.items() if k not in a_only)
+                    if ra or rb or len(mine) != len(theirs):
+                        errors.append(f"[{sid}] {x['name']}：次の年の prev と違う　こちらだけ {ra} ／ 次の年だけ {rb}")
+            for name, y in nl.items():
+                if y["prev"] and name not in {x["name"] for x in L}:
+                    errors.append(f"[{sid}] 次の年（{nxt['id']}）の {name} に prev があるのに、この年にリーグが無い")
+        for x in ([] if (prog or nxt) else L):
             f = LM_DIR / f"{x['slug']}.json"
             if not f.exists():
                 errors.append(f"[{sid}] {x['name']}：{f.name} が無い")
@@ -129,7 +174,7 @@ def self_check(seasons):
         for x in ([] if prog else L):
             for t in x["prev"]:
                 to = t.get("to")
-                if not to or to == PREF_LEAGUE:
+                if not to or to in (PREF_LEAGUE, ENDED):
                     continue
                 dst = by_name.get(to)
                 if not dst:
@@ -164,12 +209,27 @@ def self_check(seasons):
                     check_match(f, f"[{sid}] プレーオフ{b['block']} 決勝", errors)
                     champs.add(_winner_name(f))
                     r1w = {_winner_name(m) for m in b.get("r1") or []}
-                    if {f["home"], f["away"]} != r1w:
-                        errors.append(f"[{sid}] プレーオフ{b['block']}：決勝の2チームが1回戦の勝者と違う")
-            up = {j["team"] for x in L if x.get("tier") == "premier"
-                  for j in x.get("joined") or [] if j.get("how") == "playoff_win"}
-            if not prog and champs != up:
-                errors.append(f"[{sid}] プレーオフ：決勝の勝者 {sorted(champs)} とプレミア昇格 {sorted(up)} が違う")
+                    # 4ブロック制は「1回戦の勝者2チーム」が決勝。6ブロック制（2021・2022）は1回戦の勝者＋シードのチーム
+                    if not r1w <= {f["home"], f["away"]}:
+                        errors.append(f"[{sid}] プレーオフ{b['block']}：1回戦の勝者が決勝（2回戦）に出ていない")
+            if not prog:
+                prem = [x for x in L if x.get("tier") == "premier"]
+                prem_stay = {t["team"] for x in prem for t in x["prev"] if not t.get("to")}
+                prem_all = {t["team"] for x in prem for t in x["prev"]}
+                up = {j["team"] for x in prem for j in x.get("joined") or [] if j.get("how") == "playoff_win"}
+                # プレミア所属のチームがブロックを勝った年（2022 の市立船橋）は「残留」なので昇格から除く
+                if champs - prem_stay != up:
+                    errors.append(f"[{sid}] プレーオフ：ブロック勝者（残留を除く） {sorted(champs - prem_stay)} とプレミア昇格 {sorted(up)} が違う")
+                ent = set()
+                for b in P.get("blocks") or []:
+                    for m in (b.get("r1") or []) + ([b["final"]] if b.get("final") else []):
+                        ent |= {m.get("home"), m.get("away")}
+                ent = {t for t in ent if t} - prem_all
+                po = {t["team"] for x in L if x.get("tier") != "premier"
+                      for t in x["prev"] if t.get("how") in ("playoff", "playoff_win")}
+                if ent != po:
+                    errors.append(f"[{sid}] プレーオフ：出場チーム（プレミア所属を除く）と how: playoff／playoff_win が違う　"
+                                  f"試合だけ {sorted(ent - po)} ／ 印だけ {sorted(po - ent)}")
 
         # C・E. プリンス参入戦
         for R in S.get("prince_playoffs") or []:
@@ -278,17 +338,21 @@ def sec_premier(c, out):
         w("<p class='prh-note'>昇格・降格とは別に、EASTとWESTの振り分けが変わったチームです。</p></div>")
 
 
-def render_blocks(blocks, out):
+def render_blocks(blocks, out, ups=None, r1_label="1回戦", final_label="決勝"):
+    """ups＝プレミアへ昇格したチームの集合。ブロック勝者が入っていなければ「残留」（プレミア所属が勝った年）。
+    None のとき（進行中の年）は勝者＝昇格として扱う。"""
     w = out.append
     for b in blocks:
         f = b.get("final")
-        champ = (f"　{team(_winner_name(f))}{tag('u', '昇格')}"
-                 if f and f.get("score") and f.get("winner") else "")
+        champ = ""
+        if f and f.get("score") and f.get("winner"):
+            cw = _winner_name(f)
+            champ = f"　{team(cw)}{tag('u', '昇格') if ups is None or cw in ups else tag('x', '残留')}"
         w(f"<div class='prh-card'><h4>{e(b['block'])}ブロック{champ}</h4>"
-          f"<p class='prh-rd'>1回戦</p>")
+          f"<p class='prh-rd'>{e(r1_label)}</p>")
         for m in b.get("r1") or []:
             w(match_premier(m))
-        w(("<p class='prh-rd'>決勝</p>" + match_premier(f, True) if f else "") + "</div>")
+        w((f"<p class='prh-rd'>{e(final_label)}</p>" + match_premier(f, True) if f else "") + "</div>")
 
 
 def sec_progress(c, out):
@@ -330,7 +394,7 @@ def sec_progress(c, out):
     blocks = P.get("blocks") or []
     if blocks:
         w("<h3 class='prh-h3'>プレミア参入戦（プレーオフ）の組み合わせと結果</h3><div class='prh-grid prh-g2'>")
-        render_blocks(blocks, out)
+        render_blocks(blocks, out, None, P.get("r1_label") or "1回戦", P.get("final_label") or "決勝")
         w("</div>")
     if P.get("source"):
         w(f"<p class='prh-note'>出典：<a href='{e(P['source'])}' rel='noopener' target='_blank'>{e(P.get('name', 'JFA'))}（JFA）</a></p>")
@@ -359,10 +423,15 @@ def sec_playoff(c, out):
         return
     w = out.append
     blocks = P.get("blocks") or []
+    summary = P.get("summary") or (f"{len(blocks) * 4}チームを{len(blocks)}ブロックに分け、"
+                                   f"各ブロックを勝ち抜いた{len(blocks)}チームがプレミアリーグへ昇格しました。")
+    ups = {j["team"] for x in c.L if x.get("tier") == "premier"
+           for j in x.get("joined") or [] if j.get("how") == "playoff_win"}
     w(f"<h3 class='prh-h3'>② プレミア参入戦（プレーオフ）の結果</h3>"
-      f"<p class='prh-lead'>{e(P.get('dates', ''))}。{len(blocks) * 4}チームを{len(blocks)}ブロックに分け、"
-      f"各ブロックを勝ち抜いた{len(blocks)}チームがプレミアリーグへ昇格しました。</p><div class='prh-grid prh-g2'>")
-    render_blocks(blocks, out)
+      f"<p class='prh-lead'>{e(P.get('dates', ''))}。{e(summary)}</p>"
+      + (f"<p class='prh-lnote'>{e(P['note'])}</p>" if P.get("note") else "")
+      + "<div class='prh-grid prh-g2'>")
+    render_blocks(blocks, out, ups, P.get("r1_label") or "1回戦", P.get("final_label") or "決勝")
     w(f"</div><p class='prh-note'>出典：<a href='{e(P['source'])}' rel='noopener' target='_blank'>{e(P.get('name', 'JFA 日程・結果'))}（JFA 日程・結果）</a></p>")
 
 
@@ -370,9 +439,15 @@ def sec_regions(c, out):
     w = out.append
     L = c.L
     PP = {r["region"]: r for r in c.S.get("prince_playoffs") or []}
-    w("<h3 class='prh-h3'>③ 地域ごとの入れ替わり（プリンスリーグ）と参入戦の結果</h3>"
-      "<p class='prh-lead'>各地域の下に、県リーグからプリンスリーグへ上がるための参入戦の全試合を載せています。"
-      "緑の行が昇格の決まった試合です。</p><div class='prh-grid prh-g2'>")
+    if PP:
+        w("<h3 class='prh-h3'>③ 地域ごとの入れ替わり（プリンスリーグ）と参入戦の結果</h3>"
+          "<p class='prh-lead'>各地域の下に、県リーグからプリンスリーグへ上がるための参入戦の全試合を載せています。"
+          "緑の行が昇格の決まった試合です。</p><div class='prh-grid prh-g2'>")
+    else:
+        # この年は各地域の参入戦の試合結果がまだ入っていない（取れた地域から足す）
+        w("<h3 class='prh-h3'>③ 地域ごとの入れ替わり（プリンスリーグ）</h3>"
+          "<p class='prh-lead'>地域ごとに、プレミアとの行き来・1部と2部の入れ替え・県リーグとの入れ替えをまとめています。</p>"
+          "<div class='prh-grid prh-g2'>")
     regions = []
     for x in L:
         if x.get("region") and x["region"] not in regions:
@@ -386,6 +461,7 @@ def sec_regions(c, out):
         dn12 = [t["team"] for x in xs for t in x["prev"] if "2部" in str(t.get("to", "")) and "1部" in x["name"]]
         frK = [(t["team"], t["from_pref"]) for x in xs for t in x.get("joined") or [] if t.get("from_pref")]
         toK = [t["team"] for x in xs for t in x["prev"] if t.get("to") == PREF_LEAGUE]
+        end = [t["team"] for x in xs for t in x["prev"] if t.get("to") == ENDED]
         links = "・".join(c.league(x["name"]) for x in xs)
         w(f"<div class='prh-card'><h4>{e(r)}<span class='prh-sub prh-lg'>{links}</span></h4>")
 
@@ -400,6 +476,10 @@ def sec_regions(c, out):
         line("1部から2部へ", "d", [team(t) for t in dn12])
         line("県リーグから昇格", "n", [f"{team(t)}（{e(p)}）" for t, p in frK])
         line("県リーグへ降格", "d", [team(t) for t in toK])
+        line(ENDED, "x", [team(t) for t in end])
+        for x in xs:
+            if x.get("note"):
+                w(f"<p class='prh-note'>{c.league(x['name'])}：{e(x['note'])}</p>")
         R = PP.get(r)
         if R:
             w("<div class='prh-po'><h5>参入戦の結果</h5>")
@@ -420,14 +500,18 @@ def sec_regions(c, out):
     w("</div>")
 
 
-def sec_rosters(c, out, prev_year, this_year):
+def sec_rosters(c, out, prev_year, this_year, relative=True):
+    """relative＝入口ページ（いちばん新しい確定年）だけ「去年・今年」。過去の年のページは年で書く。"""
     w = out.append
-    w(f"<h3 class='prh-h3'>④ 去年と今年の顔ぶれ（全リーグ）</h3>"
+    a, b = ("去年", "今年") if relative else (f"{prev_year}年", f"{this_year}年")
+    w(f"<h3 class='prh-h3'>④ {e(a)}と{e(b)}の顔ぶれ（全リーグ）</h3>"
       f"<p class='prh-lead'>左が{e(prev_year)}年の最終順位、右が{e(this_year)}年の所属チームです"
-      f"（右は、残ったチームを去年の順位順に、新しく入ったチームをその下に並べています）。</p><div class='prh-grid prh-g2'>")
+      f"（右は、残ったチームを{'去年' if relative else '前の年'}の順位順に、新しく入ったチームをその下に並べています）。</p><div class='prh-grid prh-g2'>")
     for x in c.L:
-        w(f"<div class='prh-card'><h4>{c.league(x['name'])}</h4><div class='prh-cols'>"
-          f"<div><h5>{e(prev_year)}年（最終順位）</h5><ol>")
+        note = f"<p class='prh-lnote'>{e(x['note'])}</p>" if x.get("note") else ""
+        empty = "" if x["prev"] else "<p class='prh-sub'>（この年はまだ無い）</p>"
+        w(f"<div class='prh-card'><h4>{c.league(x['name'])}</h4>{note}<div class='prh-cols'>"
+          f"<div><h5>{e(prev_year)}年（最終順位）</h5>{empty}<ol>")
         for t in x["prev"]:
             to = t.get("to")
             if not to:
@@ -435,6 +519,8 @@ def sec_rosters(c, out, prev_year, this_year):
                 continue
             if t.get("how") == "realign":
                 k, lb = "x", "→" + short(to)
+            elif to == ENDED:
+                k, lb = "x", ENDED
             elif to == PREF_LEAGUE:
                 k, lb = "d", "県へ降格"
             elif to.startswith("プレミア"):
@@ -467,7 +553,7 @@ def sec_rosters(c, out, prev_year, this_year):
     w("</div><p class='prh-note'>PO＝プレミア参入戦（プレーオフ）に出場し、昇格できなかったチーム。</p>")
 
 
-def build_season(S, slug_all=None):
+def build_season(S, slug_all=None, relative=True):
     c = Ctx(S, slug_all)
     years = str(S.get("id", "")).split("-")
     prev_year, this_year = (years + ["", ""])[:2]
@@ -482,28 +568,61 @@ def build_season(S, slug_all=None):
     sec_premier(c, out)
     sec_playoff(c, out)
     sec_regions(c, out)
-    sec_rosters(c, out, prev_year, this_year)
+    sec_rosters(c, out, prev_year, this_year, relative)
     out.append("</section>")
     return "\n".join(out)
 
 
-def build_schema(title, desc):
+def year_path(S, entrance_ids):
+    """入口ページに出す season（進行中＋いちばん新しい確定年）は入口へ、それ以外は年ごとのページへ"""
+    if S["id"] in entrance_ids:
+        return PATH + ("" if not is_in_progress(S) else f"#season-{S['id']}")
+    return f"{PATH}{S['id']}/"
+
+
+def year_nav(seasons, entrance_ids, current_id):
+    items = []
+    for S in seasons:
+        ip = is_in_progress(S)
+        cls = "prh-yr" + (" prh-ip" if ip else "") + (" prh-on" if S["id"] == current_id else "")
+        cur = ' aria-current="page"' if S["id"] == current_id else ""
+        label = str(S.get("label", S["id"])).replace(" ", "") + ("（進行中）" if ip else "")
+        items.append(f'<a class="{cls}" href="{year_path(S, entrance_ids)}"{cur}>{e(label)}</a>')
+    return f'<nav class="prh-years" aria-label="年を選ぶ">{"".join(items)}</nav>'
+
+
+def season_desc(S, relative):
+    L = S.get("leagues") or []
+    y0, y1 = (str(S.get("id", "")).split("-") + ["", ""])[:2]
+    n_up = sum(1 for x in L if x.get("tier") == "premier" for j in x.get("joined") or [] if j.get("how") == "playoff_win")
+    pp = "各地域のプリンス参入戦の全スコア、" if S.get("prince_playoffs") else ""
+    faces = "去年と今年" if relative else f"{y0}年と{y1}年"
+    return (f"{S.get('label', '')}の高校サッカー（U-18）プレミアリーグ・プリンスリーグ全{len(L)}リーグの昇格・降格を1ページに。"
+            f"プレミア参入戦（プレーオフ）全試合の結果とプレミア昇格{n_up}チーム、{pp}"
+            f"{faces}の顔ぶれを並べて比べられます。")
+
+
+def build_schema(title, desc, url=None, crumb=None):
+    url = url or f"{DOMAIN}{PATH}"
+    items = [
+        {"@type": "ListItem", "position": 1, "name": "ホーム", "item": f"{DOMAIN}/"},
+        {"@type": "ListItem", "position": 2, "name": "リーグ一覧", "item": f"{DOMAIN}/leagues/"},
+        {"@type": "ListItem", "position": 3, "name": "昇格・降格まとめ", "item": f"{DOMAIN}{PATH}"},
+    ]
+    if crumb:
+        items.append({"@type": "ListItem", "position": 4, "name": crumb, "item": url})
     data = [
         {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
-            "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "ホーム", "item": f"{DOMAIN}/"},
-                {"@type": "ListItem", "position": 2, "name": "リーグ一覧", "item": f"{DOMAIN}/leagues/"},
-                {"@type": "ListItem", "position": 3, "name": "昇格・降格まとめ", "item": f"{DOMAIN}{PATH}"},
-            ],
+            "itemListElement": items,
         },
         {
             "@context": "https://schema.org",
             "@type": "WebPage",
             "name": title,
             "description": desc,
-            "url": f"{DOMAIN}{PATH}",
+            "url": url,
             "inLanguage": "ja",
             "isPartOf": {"@type": "WebSite", "name": "高校サッカー順位確認システム", "url": f"{DOMAIN}/"},
         },
@@ -571,6 +690,11 @@ CSS = """
     .prh-entrow{border:1px solid var(--border-color);border-radius:8px;padding:6px 10px;align-items:baseline;}
     .prh-entrow:last-child{border-bottom:1px solid var(--border-color);}
     .prh-when{font-weight:400;font-size:.78rem;color:var(--text-light);white-space:normal;}
+    .prh-years{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}
+    .prh-yr{border:1.5px solid var(--primary-color);border-radius:18px;padding:4px 13px;color:var(--primary-color);font-weight:700;font-size:.88rem;text-decoration:none;background:var(--bg-white);}
+    .prh-yr.prh-on{background:var(--primary-color);color:#fff;}
+    .prh-yr.prh-ip{border-style:dashed;}
+    .prh-lnote{font-size:.8rem;color:var(--prh-p-fg);background:var(--prh-p-bg);border-radius:6px;padding:3px 8px;margin:0 0 8px;line-height:1.6;}
     .prh-legend{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:.82rem;margin:0 0 6px;}
     .prh-legend .prh-tg{margin-left:0;}
     :root{--prh-u-bg:#EAF3DE;--prh-u-fg:#27500A;--prh-d-bg:#FCEBEB;--prh-d-fg:#791F1F;--prh-n-bg:#E6F1FB;--prh-n-fg:#0C447C;
@@ -638,11 +762,12 @@ __SCHEMA__
     </nav>
   </div></div></header>
   <main class="container">
-    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span class="breadcrumb__sep">›</span><a href="/leagues/">リーグ一覧</a><span class="breadcrumb__sep">›</span><span aria-current="page">昇格・降格まとめ</span></nav>
+    __BREADCRUMB__
     <section class="prh-hero">
-      <h1>高校サッカー 昇格・降格まとめ</h1>
-      <p>前の年のリーグ最終順位と、次の年の所属チームを並べて、プレミアリーグと9地域のプリンスリーグで起きた入れ替わりを1ページにまとめました。プレミア参入戦（プレーオフ）と、各地域のプリンス参入戦の結果も載せています。</p>
+      <h1>__H1__</h1>
+      <p>__LEAD__</p>
     </section>
+    __YEARS__
     <div class="prh-legend">__LEGEND__</div>
     __SEASONS__
     <section class="lp-section">
@@ -656,7 +781,7 @@ __SCHEMA__
       </ul>
     </section>
     <p style="font-size:.82rem;color:var(--text-light);margin:8px 0 30px;line-height:1.8">
-      ※前年の順位は各リーグの公式最終順位、プレミア参入戦はJFA公式、プリンス参入戦は地域ごとに記した出典によります。
+      __FOOT__
     </p>
   </main>
   <footer class="footer"><div class="container">
@@ -675,18 +800,23 @@ __SCHEMA__
 """
 
 
-def update_sitemap():
+def update_sitemap(paths):
+    """入口と年ごとのページを登録（idempotent）。/leagues/promotion-relegation/ 以下の行は一度消して入れ直す。"""
     if not SITEMAP_FILE.exists():
         print("[WARN] sitemap.xml が無いのでスキップ")
         return
     content = SITEMAP_FILE.read_text(encoding="utf-8")
-    content = re.sub(r'\s*<url>\s*<loc>' + re.escape(f"{DOMAIN}{PATH}") + r'</loc>.*?</url>', '', content, flags=re.DOTALL)
+    content = re.sub(r'\s*<url>\s*<loc>' + re.escape(f"{DOMAIN}{PATH}") + r'[^<]*</loc>.*?</url>', '', content, flags=re.DOTALL)
     today = datetime.now(JST).strftime("%Y-%m-%d")
-    entry = (f"  <url>\n    <loc>{DOMAIN}{PATH}</loc>\n    <lastmod>{today}</lastmod>\n"
-             f"    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n")
+    entry = ""
+    for pth in paths:
+        pri = "0.7" if pth == PATH else "0.5"
+        freq = "weekly" if pth == PATH else "monthly"
+        entry += (f"  <url>\n    <loc>{DOMAIN}{pth}</loc>\n    <lastmod>{today}</lastmod>\n"
+                  f"    <changefreq>{freq}</changefreq>\n    <priority>{pri}</priority>\n  </url>\n")
     content = content.replace("</urlset>", entry + "</urlset>")
     SITEMAP_FILE.write_text(content, encoding="utf-8")
-    print(f"  → sitemap.xml に {PATH} を登録")
+    print(f"  → sitemap.xml に {len(paths)} ページを登録（{', '.join(paths)}）")
 
 
 def main() -> int:
@@ -714,10 +844,7 @@ def main() -> int:
         span += f"・{prog[0].get('id', '').replace('-', '→')}（進行中）"
     title = f"高校サッカー 昇格・降格まとめ {span}｜プレミア・プリンスリーグの入れ替わりとプレーオフ結果"
     L = latest.get("leagues") or []
-    n_up = sum(1 for x in L if x.get("tier") == "premier" for j in x.get("joined") or [] if j.get("how") == "playoff_win")
-    desc = (f"{latest.get('label', '')}の高校サッカー（U-18）プレミアリーグ・プリンスリーグ全{len(L)}リーグの昇格・降格を1ページに。"
-            f"プレミア参入戦（プレーオフ）全試合の結果とプレミア昇格{n_up}チーム、各地域のプリンス参入戦の全スコア、"
-            f"去年と今年の顔ぶれを並べて比べられます。")
+    desc = season_desc(latest, True)
     if prog:
         ent = (prog[0].get("playoff") or {}).get("entrants") or []
         tot = sum(int(x.get("slots", 0)) for x in ent)
@@ -729,22 +856,59 @@ def main() -> int:
     legend = "".join([tag("u", "昇格"), tag("d", "降格"), tag("n", "県リーグから昇格"),
                       tag("p", "PO＝プレーオフ出場（昇格ならず）"), tag("x", "EAST・WESTの振り分け変更")])
     slug_all = {x["name"]: x["slug"] for S in seasons for x in S.get("leagues") or []}
-    body = "\n".join(build_season(S, slug_all) for S in seasons)
+    # 入口ページ＝進行中の年＋いちばん新しい確定年。それより前の確定年は年ごとのページ
+    entrance = prog + [latest]
+    entrance_ids = {S["id"] for S in entrance}
+    others = [S for S in done if S["id"] not in entrance_ids]
+    pages = []      # (出力先, html)
+    body = "\n".join(build_season(S, slug_all) for S in seasons if S["id"] in entrance_ids)
+    pages.append((OUTPUT_DIR / "index.html", render_page(
+        title, desc, f"{DOMAIN}{PATH}", None,
+        "高校サッカー 昇格・降格まとめ",
+        "前の年のリーグ最終順位と、次の年の所属チームを並べて、プレミアリーグと9地域のプリンスリーグで起きた入れ替わりを1ページにまとめました。プレミア参入戦（プレーオフ）と、各地域のプリンス参入戦の結果も載せています。",
+        year_nav(seasons, entrance_ids, latest["id"]), legend, body,
+        "※前年の順位は各リーグの公式最終順位、プレミア参入戦はJFA公式、プリンス参入戦は地域ごとに記した出典によります。")))
+    for S in others:
+        y0, y1 = (str(S["id"]).split("-") + ["", ""])[:2]
+        t = f"高校サッカー 昇格・降格まとめ {y0}→{y1}｜プレミア・プリンスリーグの入れ替わりとプレーオフ結果"
+        d = season_desc(S, False)
+        pp = "と、各地域のプリンス参入戦の結果" if S.get("prince_playoffs") else "の結果"
+        pages.append((OUTPUT_DIR / S["id"] / "index.html", render_page(
+            t, d, f"{DOMAIN}{PATH}{S['id']}/", f"{y0}→{y1}",
+            f"高校サッカー 昇格・降格まとめ {y0}年→{y1}年",
+            f"{y0}年のリーグ最終順位と、{y1}年の所属チームを並べて、プレミアリーグとプリンスリーグで起きた入れ替わりを1ページにまとめました。プレミア参入戦（プレーオフ）{pp}も載せています。",
+            year_nav(seasons, entrance_ids, S["id"]), legend, build_season(S, slug_all, relative=False),
+            "※前の年の順位は当サイトのリーグ全史（各リーグの公式最終順位）、プレミア参入戦はJFA公式の日程・結果によります。")))
 
-    html = (TEMPLATE
+    for out_file, html in pages:
+        out_file.parent.mkdir(parents=True, exist_ok=True)
+        out_file.write_text(html, encoding="utf-8")
+    print(f"  [OK] {PATH} を生成（入口＝{'・'.join(S['id'] for S in entrance)}／年ごとのページ {len(others)} 枚："
+          f"{'・'.join(S['id'] for S in others) or 'なし'}・最新の確定年 {latest.get('label', '')}・{len(L)}リーグ）")
+    update_sitemap([PATH] + [f"{PATH}{S['id']}/" for S in others])
+    return 0
+
+
+def render_page(title, desc, canon, crumb, h1, lead, years, legend, body, foot):
+    if crumb:
+        bc = ('<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span class="breadcrumb__sep">›</span>'
+              '<a href="/leagues/">リーグ一覧</a><span class="breadcrumb__sep">›</span>'
+              f'<a href="{PATH}">昇格・降格まとめ</a><span class="breadcrumb__sep">›</span><span aria-current="page">{e(crumb)}</span></nav>')
+    else:
+        bc = ('<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span class="breadcrumb__sep">›</span>'
+              '<a href="/leagues/">リーグ一覧</a><span class="breadcrumb__sep">›</span><span aria-current="page">昇格・降格まとめ</span></nav>')
+    return (TEMPLATE
             .replace("__GA__", GA_ID).replace("__AD__", ADSENSE_CLIENT).replace("__DOMAIN__", DOMAIN)
             .replace("__TITLE__", e(title)).replace("__DESC__", e(desc))
-            .replace("__CANON__", f"{DOMAIN}{PATH}")
-            .replace("__SCHEMA__", build_schema(title, desc))
+            .replace("__CANON__", canon)
+            .replace("__SCHEMA__", build_schema(title, desc, canon, crumb))
             .replace("__CSS__", CSS)
+            .replace("__BREADCRUMB__", bc)
+            .replace("__H1__", e(h1)).replace("__LEAD__", e(lead))
+            .replace("__YEARS__", years)
             .replace("__LEGEND__", legend)
+            .replace("__FOOT__", e(foot))
             .replace("__SEASONS__", body))
-
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUTPUT_DIR / "index.html").write_text(html, encoding="utf-8")
-    print(f"  [OK] {PATH} を生成（{len(seasons)}シーズン・最新 {latest.get('label', '')}・{len(L)}リーグ）")
-    update_sitemap()
-    return 0
 
 
 if __name__ == "__main__":
