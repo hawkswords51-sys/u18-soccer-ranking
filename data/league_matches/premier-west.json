@@ -118,14 +118,14 @@
     {
       "rank": 6,
       "team": "大津",
-      "pts": 28,
-      "played": 19,
-      "won": 9,
+      "pts": 31,
+      "played": 20,
+      "won": 10,
       "drawn": 1,
       "lost": 9,
-      "gf": 29,
+      "gf": 31,
       "ga": 26,
-      "gd": 3
+      "gd": 5
     },
     {
       "rank": 7,
@@ -155,13 +155,13 @@
       "rank": 9,
       "team": "神村学園",
       "pts": 27,
-      "played": 19,
+      "played": 20,
       "won": 7,
       "drawn": 6,
-      "lost": 6,
+      "lost": 7,
       "gf": 38,
-      "ga": 41,
-      "gd": -3
+      "ga": 43,
+      "gd": -5
     },
     {
       "rank": 10,
@@ -3686,12 +3686,23 @@
       "md": 20,
       "date": "2026-11-29",
       "home": "大津",
-      "hs": null,
-      "as": null,
+      "hs": 2,
+      "as": 0,
       "away": "神村学園",
-      "status": "scheduled",
+      "status": "played",
       "venue": "大津町運動公園球技場",
-      "kickoff": "11:00"
+      "kickoff": "11:00",
+      "homeScorers": [
+        {
+          "minute": "28",
+          "name": "澤山 恵弥"
+        },
+        {
+          "minute": "53",
+          "name": "筒井 悠太"
+        }
+      ],
+      "awayScorers": []
     },
     {
       "md": 20,

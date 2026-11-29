@@ -70,26 +70,26 @@
     {
       "rank": 2,
       "team": "鹿島アントラーズユース",
-      "pts": 40,
-      "played": 19,
-      "won": 13,
+      "pts": 43,
+      "played": 20,
+      "won": 14,
       "drawn": 1,
       "lost": 5,
-      "gf": 58,
-      "ga": 30,
-      "gd": 28
+      "gf": 60,
+      "ga": 31,
+      "gd": 29
     },
     {
       "rank": 3,
       "team": "柏レイソルU-18",
-      "pts": 39,
-      "played": 19,
-      "won": 12,
+      "pts": 42,
+      "played": 20,
+      "won": 13,
       "drawn": 3,
       "lost": 4,
-      "gf": 31,
+      "gf": 32,
       "ga": 12,
-      "gd": 19
+      "gd": 20
     },
     {
       "rank": 4,
@@ -107,25 +107,25 @@
       "rank": 5,
       "team": "前橋育英",
       "pts": 31,
-      "played": 19,
+      "played": 20,
       "won": 9,
       "drawn": 4,
-      "lost": 6,
+      "lost": 7,
       "gf": 32,
-      "ga": 25,
-      "gd": 7
+      "ga": 26,
+      "gd": 6
     },
     {
       "rank": 6,
       "team": "青森山田",
       "pts": 29,
-      "played": 19,
+      "played": 20,
       "won": 9,
       "drawn": 2,
-      "lost": 8,
-      "gf": 32,
-      "ga": 32,
-      "gd": 0
+      "lost": 9,
+      "gf": 33,
+      "ga": 34,
+      "gd": -1
     },
     {
       "rank": 7,
@@ -3735,23 +3735,46 @@
       "md": 20,
       "date": "2026-11-29",
       "home": "柏レイソルU-18",
-      "hs": null,
-      "as": null,
+      "hs": 1,
+      "as": 0,
       "away": "前橋育英",
-      "status": "scheduled",
+      "status": "played",
       "venue": "ゼロワットパワーフィールド柏",
-      "kickoff": "11:00"
+      "kickoff": "11:00",
+      "homeScorers": [
+        {
+          "minute": "77",
+          "name": "巻渕 彪悟"
+        }
+      ],
+      "awayScorers": []
     },
     {
       "md": 20,
       "date": "2026-11-29",
       "home": "青森山田",
-      "hs": null,
-      "as": null,
+      "hs": 1,
+      "as": 2,
       "away": "鹿島アントラーズユース",
-      "status": "scheduled",
+      "status": "played",
       "venue": "青森山田高校グラウンド(人工芝)",
-      "kickoff": "11:00"
+      "kickoff": "11:00",
+      "homeScorers": [
+        {
+          "minute": "89",
+          "name": "高江洲 真吾"
+        }
+      ],
+      "awayScorers": [
+        {
+          "minute": "14",
+          "name": "平島 大悟"
+        },
+        {
+          "minute": "71",
+          "name": "石渡 智也"
+        }
+      ]
     },
     {
       "md": 21,

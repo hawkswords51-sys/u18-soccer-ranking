@@ -5,7 +5,7 @@
   "league_team": "青森山田",
   "source_roster": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/east/team_detail/01.html",
   "source_match": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/east/match_page/",
-  "asof": "2026-11-22",
+  "asof": "2026-11-29",
   "roster": [
     {
       "no": 12,
@@ -43,8 +43,8 @@
       "name": "越後 莉琉",
       "grade": "1年",
       "prev": "Towada Sanbongi(十和田三本木) SC",
-      "apps": 0,
-      "minutes": 0,
+      "apps": 1,
+      "minutes": 90,
       "goals": 0
     },
     {
@@ -53,8 +53,8 @@
       "name": "福地 将太",
       "grade": "2年",
       "prev": "クマガヤサッカースポーツクラブ",
-      "apps": 14,
-      "minutes": 1215,
+      "apps": 15,
+      "minutes": 1305,
       "goals": 0
     },
     {
@@ -63,8 +63,8 @@
       "name": "森明 陽磨",
       "grade": "2年",
       "prev": "青森山田中学校",
-      "apps": 19,
-      "minutes": 1710,
+      "apps": 20,
+      "minutes": 1800,
       "goals": 2
     },
     {
@@ -73,8 +73,8 @@
       "name": "木村 魁心",
       "grade": "2年",
       "prev": "五戸すずかけSC U-15",
-      "apps": 18,
-      "minutes": 1618,
+      "apps": 19,
+      "minutes": 1708,
       "goals": 1
     },
     {
@@ -83,8 +83,8 @@
       "name": "水谷 鉄生",
       "grade": "3年",
       "prev": "青森山田中学校",
-      "apps": 15,
-      "minutes": 1319,
+      "apps": 16,
+      "minutes": 1409,
       "goals": 1
     },
     {
@@ -163,8 +163,8 @@
       "name": "石井 珂那汰",
       "grade": "2年",
       "prev": "青森山田中学校",
-      "apps": 19,
-      "minutes": 1488,
+      "apps": 20,
+      "minutes": 1578,
       "goals": 6
     },
     {
@@ -173,9 +173,9 @@
       "name": "高江洲 真吾",
       "grade": "3年",
       "prev": "青森山田中学校",
-      "apps": 8,
-      "minutes": 439,
-      "goals": 2
+      "apps": 9,
+      "minutes": 494,
+      "goals": 3
     },
     {
       "no": 10,
@@ -183,8 +183,8 @@
       "name": "小澤 丈",
       "grade": "3年",
       "prev": "前橋FC",
-      "apps": 6,
-      "minutes": 491,
+      "apps": 7,
+      "minutes": 581,
       "goals": 0
     },
     {
@@ -193,8 +193,8 @@
       "name": "斉藤 雅人",
       "grade": "3年",
       "prev": "青森山田中学校",
-      "apps": 15,
-      "minutes": 1317,
+      "apps": 16,
+      "minutes": 1407,
       "goals": 0
     },
     {
@@ -203,8 +203,8 @@
       "name": "照後 大翔",
       "grade": "3年",
       "prev": "クラブ与野",
-      "apps": 15,
-      "minutes": 750,
+      "apps": 16,
+      "minutes": 840,
       "goals": 2
     },
     {
@@ -223,8 +223,8 @@
       "name": "坂本 悠人",
       "grade": "2年",
       "prev": "青森山田中学校",
-      "apps": 16,
-      "minutes": 949,
+      "apps": 17,
+      "minutes": 984,
       "goals": 0
     },
     {
@@ -233,8 +233,8 @@
       "name": "藤原 優人",
       "grade": "3年",
       "prev": "青森山田中学校",
-      "apps": 18,
-      "minutes": 1182,
+      "apps": 19,
+      "minutes": 1272,
       "goals": 7
     },
     {
@@ -2924,6 +2924,128 @@
           "out": "22 坂本 悠人",
           "in": "21 北島 京悟",
           "minute": "81分"
+        }
+      ]
+    },
+    "2004": {
+      "md": 20,
+      "starters": [
+        {
+          "no": 41,
+          "pos": "GK",
+          "name": "越後 莉琉",
+          "captain": false
+        },
+        {
+          "no": 2,
+          "pos": "DF",
+          "name": "福地 将太",
+          "captain": false
+        },
+        {
+          "no": 3,
+          "pos": "DF",
+          "name": "森明 陽磨",
+          "captain": false
+        },
+        {
+          "no": 4,
+          "pos": "DF",
+          "name": "木村 魁心",
+          "captain": false
+        },
+        {
+          "no": 6,
+          "pos": "DF",
+          "name": "水谷 鉄生",
+          "captain": false
+        },
+        {
+          "no": 7,
+          "pos": "MF",
+          "name": "石井 珂那汰",
+          "captain": false
+        },
+        {
+          "no": 10,
+          "pos": "MF",
+          "name": "小澤 丈",
+          "captain": true
+        },
+        {
+          "no": 11,
+          "pos": "MF",
+          "name": "斉藤 雅人",
+          "captain": false
+        },
+        {
+          "no": 15,
+          "pos": "MF",
+          "name": "照後 大翔",
+          "captain": false
+        },
+        {
+          "no": 22,
+          "pos": "MF",
+          "name": "坂本 悠人",
+          "captain": false
+        },
+        {
+          "no": 24,
+          "pos": "MF",
+          "name": "藤原 優人",
+          "captain": false
+        }
+      ],
+      "bench": [
+        {
+          "no": 31,
+          "pos": "GK",
+          "name": "伊野 新",
+          "captain": false
+        },
+        {
+          "no": 23,
+          "pos": "DF",
+          "name": "池田 修真",
+          "captain": false
+        },
+        {
+          "no": 27,
+          "pos": "DF",
+          "name": "鎌田 真輝",
+          "captain": false
+        },
+        {
+          "no": 8,
+          "pos": "MF",
+          "name": "高江洲 真吾",
+          "captain": false
+        },
+        {
+          "no": 28,
+          "pos": "MF",
+          "name": "神 遥之介",
+          "captain": false
+        },
+        {
+          "no": 17,
+          "pos": "FW",
+          "name": "小池 晴斗",
+          "captain": false
+        },
+        {
+          "no": 21,
+          "pos": "FW",
+          "name": "北島 京悟",
+          "captain": false
+        }
+      ],
+      "subs": [
+        {
+          "out": "22 坂本 悠人",
+          "in": "8 高江洲 真吾",
+          "minute": "35分"
         }
       ]
     }
