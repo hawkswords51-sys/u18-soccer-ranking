@@ -89,9 +89,25 @@ def self_check(seasons):
         L = S.get("leagues") or []
         by_name = {x["name"]: x for x in L}
         end_year = str(sid).split("-")[-1]
+        prog = is_in_progress(S)
+        if prog:
+            # 進行中の season：A（集合の一致）・B（to/from の対）は leagues が出そろってから。
+            # ここでは参入戦の出場枠（決定数が枠を超えない・同じチームが2回出ない）を見る。
+            print(f"  [点検] {sid} は進行中：集合の一致・to/from の対は飛ばす")
+            if L:
+                errors.append(f"[{sid}] 進行中（status: in_progress）なのに leagues が入っている。出そろったら status を外す")
+            seen = set()
+            for x in ((S.get("playoff") or {}).get("entrants") or []):
+                got = [t["team"] for t in x.get("teams") or []]
+                if len(got) > int(x.get("slots", 0)):
+                    errors.append(f"[{sid}] 参入戦の出場：{x.get('league')} は {x.get('slots')} 枠なのに {len(got)} チーム決定になっている")
+                for t in got:
+                    if t in seen:
+                        errors.append(f"[{sid}] 参入戦の出場：{t} が2回出ている")
+                    seen.add(t)
 
         # A. 集合の一致
-        for x in L:
+        for x in ([] if prog else L):
             f = LM_DIR / f"{x['slug']}.json"
             if not f.exists():
                 errors.append(f"[{sid}] {x['name']}：{f.name} が無い")
@@ -110,7 +126,7 @@ def self_check(seasons):
                 errors.append(f"[{sid}] {x['name']}：yml にだけある {sorted(mine - now)} ／ 順位表にだけある {sorted(now - mine)}")
 
         # B. to / from の対
-        for x in L:
+        for x in ([] if prog else L):
             for t in x["prev"]:
                 to = t.get("to")
                 if not to or to == PREF_LEAGUE:
@@ -138,8 +154,12 @@ def self_check(seasons):
             champs = set()
             for b in P.get("blocks") or []:
                 for i, m in enumerate(b.get("r1") or [], 1):
+                    if prog and not m.get("score"):
+                        continue          # 進行中：まだ試合をしていない（日時だけ）
                     check_match(m, f"[{sid}] プレーオフ{b['block']} 1回戦{i}", errors)
                 f = b.get("final")
+                if prog and f and not f.get("score"):
+                    f = None
                 if f:
                     check_match(f, f"[{sid}] プレーオフ{b['block']} 決勝", errors)
                     champs.add(_winner_name(f))
@@ -148,7 +168,7 @@ def self_check(seasons):
                         errors.append(f"[{sid}] プレーオフ{b['block']}：決勝の2チームが1回戦の勝者と違う")
             up = {j["team"] for x in L if x.get("tier") == "premier"
                   for j in x.get("joined") or [] if j.get("how") == "playoff_win"}
-            if champs != up:
+            if not prog and champs != up:
                 errors.append(f"[{sid}] プレーオフ：決勝の勝者 {sorted(champs)} とプレミア昇格 {sorted(up)} が違う")
 
         # C・E. プリンス参入戦
@@ -167,7 +187,7 @@ def self_check(seasons):
                 errors.append(f"[{sid}] {reg}：決定戦の勝者 {sorted(dec)} と promoted {sorted(promoted)} が違う")
             frp = [j["team"] for x in L if x.get("region") == reg
                    for j in x.get("joined") or [] if j.get("from_pref")]
-            if sorted(frp) != sorted(promoted):
+            if not prog and sorted(frp) != sorted(promoted):
                 errors.append(f"[{sid}] {reg}：promoted {sorted(promoted)} と県から入ったチーム {sorted(frp)} が違う")
     return errors
 
@@ -175,6 +195,10 @@ def self_check(seasons):
 # ------------------------------------------------------------
 # 表示
 # ------------------------------------------------------------
+def is_in_progress(S):
+    return S.get("status") == "in_progress"
+
+
 def tag(kind, text):
     return f'<span class="prh-tg prh-{kind}">{e(text)}</span>'
 
@@ -188,10 +212,12 @@ def team(name):
 
 
 class Ctx:
-    def __init__(self, S):
+    def __init__(self, S, slug_all=None):
         self.S = S
         self.L = S.get("leagues") or []
-        self.slug = {x["name"]: x["slug"] for x in self.L}
+        # 進行中の season は leagues が空なので、ほかの season のリーグ名→slug も使う
+        self.slug = dict(slug_all or {})
+        self.slug.update({x["name"]: x["slug"] for x in self.L})
 
     def league(self, name, label=None):
         label = e(label if label is not None else name)
@@ -200,6 +226,15 @@ class Ctx:
 
 
 def match_premier(m, fin=False):
+    if not m.get("score"):
+        # まだ試合をしていない（組み合わせ発表後〜試合まで）：日時・会場だけ出す
+        when = "<br>".join(e(str(m[k])) for k in ("date", "time", "venue") if m.get(k)) or "vs"
+        h = (f"<span class='prh-a'>{team(m['home']) if m.get('home') else '未定'}"
+             f"<br><span class='prh-sub'>{e(m.get('home_slot', ''))}</span></span>")
+        a = (f"<span>{team(m['away']) if m.get('away') else '未定'}"
+             f"<br><span class='prh-sub'>{e(m.get('away_slot', ''))}</span></span>")
+        return (f"<div class='prh-m{' prh-fin' if fin else ''}'>{h}"
+                f"<span class='prh-sc prh-when'>{when}</span>{a}</div>")
     hw = m["winner"] == "home"
     sc = e(m["score"]) + (f"<br><span class='prh-sub'>PK {e(m['pk'])}</span>" if m.get("pk") else "")
     h = (f"<span class='prh-a {'prh-win' if hw else 'prh-lose'}'>{team(m['home'])}"
@@ -243,6 +278,81 @@ def sec_premier(c, out):
         w("<p class='prh-note'>昇格・降格とは別に、EASTとWESTの振り分けが変わったチームです。</p></div>")
 
 
+def render_blocks(blocks, out):
+    w = out.append
+    for b in blocks:
+        f = b.get("final")
+        champ = (f"　{team(_winner_name(f))}{tag('u', '昇格')}"
+                 if f and f.get("score") and f.get("winner") else "")
+        w(f"<div class='prh-card'><h4>{e(b['block'])}ブロック{champ}</h4>"
+          f"<p class='prh-rd'>1回戦</p>")
+        for m in b.get("r1") or []:
+            w(match_premier(m))
+        w(("<p class='prh-rd'>決勝</p>" + match_premier(f, True) if f else "") + "</div>")
+
+
+def sec_progress(c, out):
+    """進行中の season（status: in_progress）の枠。結果が出るたびに yml を書き足す。"""
+    S = c.S
+    w = out.append
+    kinds = {"down": ("d", "降格"), "up": ("u", "昇格"), "new": ("n", "県から昇格"), "info": ("p", "参入戦")}
+    as_of = str(S.get("as_of", ""))
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", as_of)
+    as_of_j = f"{int(m.group(1))}年{int(m.group(2))}月{int(m.group(3))}日" if m else as_of
+    w(f"<p class='prh-lead'>{e(as_of_j)}時点。結果が出るたびに書き足していきます。"
+      f"リーグごとの最終順位がすべて出そろったら、下の年と同じ形（①〜④）にまとめ直します。</p>")
+    w("<div class='prh-grid prh-g2'>")
+    w("<div class='prh-card'><h4>もう決まったこと</h4>")
+    for d in S.get("decided") or []:
+        k, lb = kinds.get(d.get("kind"), ("x", "決定"))
+        w(f"<div class='prh-row prh-dl'><span>{tag(k, lb)}</span><span>{e(d['text'])}</span></div>")
+    w("</div><div class='prh-card'><h4>これから決まること</h4>")
+    for u in S.get("upcoming") or []:
+        w(f"<div class='prh-up-item'><b>{e(u.get('date', ''))}</b><br>{e(u['text'])}</div>")
+    w("</div></div>")
+
+    P = S.get("playoff") or {}
+    ent = P.get("entrants") or []
+    if ent:
+        tot = sum(int(x.get("slots", 0)) for x in ent)
+        got = sum(len(x.get("teams") or []) for x in ent)
+        w(f"<h3 class='prh-h3'>プレミア参入戦の出場チーム（{got} ／ {tot} 決定）</h3>"
+          f"<p class='prh-lead'>{e(P.get('dates', ''))}。組み合わせの発表後、ブロックごとの勝ち上がりをここに載せます。</p>"
+          f"<div class='prh-grid prh-g2 prh-ent'>")
+        for x in ent:
+            rest = int(x.get("slots", 0)) - len(x.get("teams") or [])
+            names = "、".join(team(t["team"]) for t in x.get("teams") or [])
+            if rest:
+                names += f"{'　' if names else ''}<span class='prh-sub'>あと{rest}枠</span>"
+            w(f"<div class='prh-row prh-entrow'><span class='prh-sub'>{c.league(x['league'])}（{x.get('slots')}枠）</span>"
+              f"<span class='prh-r'>{names}</span></div>")
+        w("</div>")
+    blocks = P.get("blocks") or []
+    if blocks:
+        w("<h3 class='prh-h3'>プレミア参入戦（プレーオフ）の組み合わせと結果</h3><div class='prh-grid prh-g2'>")
+        render_blocks(blocks, out)
+        w("</div>")
+    if P.get("source"):
+        w(f"<p class='prh-note'>出典：<a href='{e(P['source'])}' rel='noopener' target='_blank'>{e(P.get('name', 'JFA'))}（JFA）</a></p>")
+
+    PP = [R for R in S.get("prince_playoffs") or [] if not R.get("none")]
+    if PP:
+        w("<h3 class='prh-h3'>終わった地域のプリンス参入戦</h3><div class='prh-grid prh-g2'>")
+        for R in PP:
+            w(f"<div class='prh-card'><h4>{e(R['region'])}<span class='prh-sub prh-lg'>昇格：{'、'.join(team(t) for t in R.get('promoted') or [])}</span></h4>")
+            w(f"<p class='prh-rd'>{e(R.get('dates', ''))}</p>")
+            for rd in R.get("rounds") or []:
+                w(f"<p class='prh-rd'>{e(rd['name'])}</p>")
+                for mt in rd.get("matches") or []:
+                    w(match_prince(mt, rd.get("decides")))
+            if R.get("note"):
+                w(f"<p class='prh-note'>{e(R['note'])}</p>")
+            if R.get("source"):
+                w(f"<p class='prh-note'>出典：<a href='{e(R['source'])}' rel='noopener' target='_blank'>{e(R.get('source_name', R['source']))}</a></p>")
+            w("</div>")
+        w("</div>")
+
+
 def sec_playoff(c, out):
     P = c.S.get("playoff")
     if not P:
@@ -252,13 +362,7 @@ def sec_playoff(c, out):
     w(f"<h3 class='prh-h3'>② プレミア参入戦（プレーオフ）の結果</h3>"
       f"<p class='prh-lead'>{e(P.get('dates', ''))}。{len(blocks) * 4}チームを{len(blocks)}ブロックに分け、"
       f"各ブロックを勝ち抜いた{len(blocks)}チームがプレミアリーグへ昇格しました。</p><div class='prh-grid prh-g2'>")
-    for b in blocks:
-        f = b["final"]
-        w(f"<div class='prh-card'><h4>{e(b['block'])}ブロック　{team(_winner_name(f))}{tag('u', '昇格')}</h4>"
-          f"<p class='prh-rd'>1回戦</p>")
-        for m in b.get("r1") or []:
-            w(match_premier(m))
-        w("<p class='prh-rd'>決勝</p>" + match_premier(f, True) + "</div>")
+    render_blocks(blocks, out)
     w(f"</div><p class='prh-note'>出典：<a href='{e(P['source'])}' rel='noopener' target='_blank'>{e(P.get('name', 'JFA 日程・結果'))}（JFA 日程・結果）</a></p>")
 
 
@@ -363,10 +467,16 @@ def sec_rosters(c, out, prev_year, this_year):
     w("</div><p class='prh-note'>PO＝プレミア参入戦（プレーオフ）に出場し、昇格できなかったチーム。</p>")
 
 
-def build_season(S):
-    c = Ctx(S)
+def build_season(S, slug_all=None):
+    c = Ctx(S, slug_all)
     years = str(S.get("id", "")).split("-")
     prev_year, this_year = (years + ["", ""])[:2]
+    if is_in_progress(S):
+        out = [f"<section class='prh-season prh-prog' id='season-{e(S.get('id', ''))}'>"
+               f"<h2 class='prh-h2'><i class='fas fa-hourglass-half'></i> {e(S.get('label', ''))}（進行中）</h2>"]
+        sec_progress(c, out)
+        out.append("</section>")
+        return "\n".join(out)
     out = [f"<section class='prh-season' id='season-{e(S.get('id', ''))}'>"
            f"<h2 class='prh-h2'><i class='fas fa-right-left'></i> {e(S.get('label', ''))}</h2>"]
     sec_premier(c, out)
@@ -449,14 +559,26 @@ CSS = """
     /* チーム名リンクは文字の色・太さをそのまま使う（勝ち＝太字／負け＝灰色を残す）。共通CSSのダーク用の指定より強くするため !important */
     .prh-season a.team-profile-link{color:inherit!important;font-weight:inherit;border-bottom:1px dotted currentColor!important;padding-bottom:0;}
     .prh-season a.team-profile-link::after{font-weight:400;}
+    .prh-prog{border:2px solid var(--prh-prog-line);border-radius:12px;padding:6px 16px 16px;background:var(--bg-white);}
+    .prh-prog .prh-h2{color:var(--prh-p-fg);border-bottom-color:var(--prh-prog-line);margin-top:10px;}
+    .prh-prog .prh-h3{border-bottom-color:var(--prh-prog-line);}
+    .prh-dl{justify-content:flex-start;align-items:baseline;}
+    .prh-dl .prh-tg{min-width:4.6em;text-align:center;}
+    .prh-up-item{padding:5px 0;border-bottom:1px dashed var(--border-color);font-size:.9rem;line-height:1.6;}
+    .prh-up-item:last-child{border-bottom:none;}
+    .prh-up-item b{font-size:.82rem;color:var(--prh-p-fg);}
+    .prh-ent{gap:6px;}
+    .prh-entrow{border:1px solid var(--border-color);border-radius:8px;padding:6px 10px;align-items:baseline;}
+    .prh-entrow:last-child{border-bottom:1px solid var(--border-color);}
+    .prh-when{font-weight:400;font-size:.78rem;color:var(--text-light);white-space:normal;}
     .prh-legend{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:.82rem;margin:0 0 6px;}
     .prh-legend .prh-tg{margin-left:0;}
     :root{--prh-u-bg:#EAF3DE;--prh-u-fg:#27500A;--prh-d-bg:#FCEBEB;--prh-d-fg:#791F1F;--prh-n-bg:#E6F1FB;--prh-n-fg:#0C447C;
-      --prh-p-bg:#FAEEDA;--prh-p-fg:#633806;--prh-x-bg:#F1EFE8;--prh-x-fg:#444441;--prh-up-line:#3B6D11;--prh-down-line:#A32D2D;--prh-mv-line:#888780;}
+      --prh-p-bg:#FAEEDA;--prh-p-fg:#633806;--prh-x-bg:#F1EFE8;--prh-x-fg:#444441;--prh-up-line:#3B6D11;--prh-down-line:#A32D2D;--prh-mv-line:#888780;--prh-prog-line:#BA7517;}
     [data-theme="dark"]{--prh-u-bg:#1f3a14;--prh-u-fg:#bfe3a0;--prh-d-bg:#4a1d1d;--prh-d-fg:#f7c1c1;--prh-n-bg:#16324d;--prh-n-fg:#b5d6f5;
-      --prh-p-bg:#45321a;--prh-p-fg:#f3d6a6;--prh-x-bg:#33322e;--prh-x-fg:#d6d4cc;--prh-up-line:#6fae3f;--prh-down-line:#e06a6a;--prh-mv-line:#a3a29a;}
+      --prh-p-bg:#45321a;--prh-p-fg:#f3d6a6;--prh-x-bg:#33322e;--prh-x-fg:#d6d4cc;--prh-up-line:#6fae3f;--prh-down-line:#e06a6a;--prh-mv-line:#a3a29a;--prh-prog-line:#d9963a;}
     @media (prefers-color-scheme: dark){:root:not([data-theme]){--prh-u-bg:#1f3a14;--prh-u-fg:#bfe3a0;--prh-d-bg:#4a1d1d;--prh-d-fg:#f7c1c1;--prh-n-bg:#16324d;--prh-n-fg:#b5d6f5;
-      --prh-p-bg:#45321a;--prh-p-fg:#f3d6a6;--prh-x-bg:#33322e;--prh-x-fg:#d6d4cc;--prh-up-line:#6fae3f;--prh-down-line:#e06a6a;--prh-mv-line:#a3a29a;}}
+      --prh-p-bg:#45321a;--prh-p-fg:#f3d6a6;--prh-x-bg:#33322e;--prh-x-fg:#d6d4cc;--prh-up-line:#6fae3f;--prh-down-line:#e06a6a;--prh-mv-line:#a3a29a;--prh-prog-line:#d9963a;}}
     @media(max-width:768px){.prh-hero h1{font-size:1.2rem;}.prh-card{padding:10px 10px;}.prh-row{flex-wrap:wrap;}.prh-row>.prh-sub{white-space:normal;}.prh-cols{gap:6px;}.prh-cols ol,.prh-cols ul{font-size:.82rem;}}
 """
 
@@ -584,16 +706,30 @@ def main() -> int:
         return 1
     print(f"  [点検OK] {len(seasons)}シーズン：集合の一致・to/from の対・スコアと勝者・昇格チームの対応")
 
-    latest = seasons[0]
-    title = f"高校サッカー 昇格・降格まとめ {latest.get('id', '').replace('-', '→')}｜プレミア・プリンスリーグの入れ替わりとプレーオフ結果"
+    done = [S for S in seasons if not is_in_progress(S)]
+    prog = [S for S in seasons if is_in_progress(S)]
+    latest = done[0] if done else seasons[0]
+    span = latest.get('id', '').replace('-', '→')
+    if prog:
+        span += f"・{prog[0].get('id', '').replace('-', '→')}（進行中）"
+    title = f"高校サッカー 昇格・降格まとめ {span}｜プレミア・プリンスリーグの入れ替わりとプレーオフ結果"
     L = latest.get("leagues") or []
     n_up = sum(1 for x in L if x.get("tier") == "premier" for j in x.get("joined") or [] if j.get("how") == "playoff_win")
     desc = (f"{latest.get('label', '')}の高校サッカー（U-18）プレミアリーグ・プリンスリーグ全{len(L)}リーグの昇格・降格を1ページに。"
             f"プレミア参入戦（プレーオフ）全試合の結果とプレミア昇格{n_up}チーム、各地域のプリンス参入戦の全スコア、"
             f"去年と今年の顔ぶれを並べて比べられます。")
+    if prog:
+        ent = (prog[0].get("playoff") or {}).get("entrants") or []
+        tot = sum(int(x.get("slots", 0)) for x in ent)
+        got = sum(len(x.get("teams") or []) for x in ent)
+        head = f"{prog[0].get('label', '')}は進行中"
+        if ent:
+            head += f"（プレミア参入戦の出場{got}／{tot}チーム決定）"
+        desc = head + "。" + desc
     legend = "".join([tag("u", "昇格"), tag("d", "降格"), tag("n", "県リーグから昇格"),
                       tag("p", "PO＝プレーオフ出場（昇格ならず）"), tag("x", "EAST・WESTの振り分け変更")])
-    body = "\n".join(build_season(S) for S in seasons)
+    slug_all = {x["name"]: x["slug"] for S in seasons for x in S.get("leagues") or []}
+    body = "\n".join(build_season(S, slug_all) for S in seasons)
 
     html = (TEMPLATE
             .replace("__GA__", GA_ID).replace("__AD__", ADSENSE_CLIENT).replace("__DOMAIN__", DOMAIN)

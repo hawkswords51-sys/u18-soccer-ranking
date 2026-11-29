@@ -18,6 +18,62 @@
 #     https://www.jfa.jp/match/takamado_jfa_u18_premier2025_playoff/schedule_result/ （2026-11-29 確認・全12試合）
 # ============================================================
 seasons:
+  # 2026年→2027年（進行中）の season（Cowork 下書き・2026-11-29 に先頭へ追加）
+  # status: in_progress の間は leagues を持たない（最終順位が出そろってから足す）。
+  # 埋める順番： ①プレミア参入戦の残り4枠（〜12/6ごろ） ②JFAの組み合わせ発表で blocks の枠 ③12/11・13 の結果
+  #             ④12/13 プレミアの降格4チーム ⑤各地域の参入戦（12/12〜23） ⑥leagues（全リーグの prev / joined）→ status を外す
+  - id: "2026-2027"
+    label: "2026年 → 2027年"
+    status: in_progress
+    as_of: "2026-11-29"
+    playoff:
+      name: "高円宮杯 JFA U-18サッカープレミアリーグ 2026 プレーオフ"
+      dates: "2026年12月11日（金）・13日（日）／広島"
+      source: "https://www.jfa.jp/match/takamado_jfa_u18_premier2026_playoff/about.html"
+      entrants:        # 出場16枠。teams＝出場が決まったチーム（決まった日つき）
+        - { league: "プリンス北海道", slots: 1, teams: [{ team: "北海道コンサドーレ札幌U-18", decided: "2026-09-26" }] }
+        - { league: "プリンス東北", slots: 2, teams: [{ team: "尚志", decided: "2026-09-21" }, { team: "聖和学園", decided: "2026-11-28" }] }
+        - { league: "プリンス関東1部", slots: 3, teams: [{ team: "市立船橋", decided: "2026-11-22" }] }
+        - { league: "プリンス北信越1部", slots: 1, teams: [{ team: "星稜", decided: "2026-11-21" }] }
+        - { league: "プリンス東海", slots: 2, teams: [{ team: "静岡学園", decided: "2026-10-17" }] }
+        - { league: "プリンス関西1部", slots: 2, teams: [{ team: "セレッソ大阪U-18", decided: "2026-11-21" }] }
+        - { league: "プリンス中国", slots: 2, teams: [{ team: "岡山学芸館", decided: "2026-11-15" }, { team: "立正大淞南", decided: "2026-11-21" }] }
+        - { league: "プリンス四国", slots: 1, teams: [{ team: "愛媛FC U-18", decided: "2026-10-17" }] }
+        - { league: "プリンス九州1部", slots: 2, teams: [{ team: "V・ファーレン長崎U-18", decided: "2026-10-10" }, { team: "鹿児島城西", decided: "2026-11-28" }] }
+      blocks: []       # 組み合わせ発表後に 2025-2026 と同じ形で入れる（score は結果が出てから）
+    decided:           # もう決まったこと（確かめられたものだけ）
+      - { text: "プレミア参入戦（プレーオフ）の出場16枠のうち12枠が決定", kind: info }
+      - { text: "ファジアーノ岡山U-18：プレミアWESTの12位が確定し、プリンス中国へ降格（残り2試合を勝っても11位に届かない）", kind: down }
+      - { text: "新潟明訓2nd・市立長野：北信越の参入戦を勝ち、プリンス北信越2部へ昇格（11月23日）", kind: new }
+      - { text: "佐賀東：プリンス九州2部の2位以内が確定し、九州1部へ昇格", kind: up }
+    upcoming:          # これから決まること
+      - { date: "12/5（土）・6（日）", text: "プリンスリーグの最終節（関東・東海・関西・九州）。プレミア参入戦の残り4枠（関東2・東海1・関西1）が決まる" }
+      - { date: "12/11（金）", text: "プレミア参入戦 1回戦（広島）" }
+      - { date: "12/12（土）・13（日）", text: "東海の参入戦（13日に昇格2チーム決定）" }
+      - { date: "12/13（日）", text: "プレミア参入戦 2回戦＝昇格4チーム決定／プレミア最終節＝降格4チーム決定" }
+      - { date: "12/17（木）〜21（月）", text: "東北の参入戦（21日に昇格2チーム決定。22日に3チーム目を決める試合の場合あり）" }
+      - { date: "12/19（土）〜23（水）", text: "関東の参入戦（21日に代表①②。23日は代表③の場合あり）" }
+      - { date: "12/19（土）・20（日）", text: "関西の参入戦（20日に昇格3チーム決定）／四国の参入戦（19日に昇格2チーム決定。20日は予備日）" }
+      - { date: "未発表", text: "中国・九州の参入戦" }
+    prince_playoffs:
+      - region: 北信越
+        dates: "2026年11月22日・23日／能登島グラウンド"
+        source_name: "プリンスリーグ北信越 公式"
+        source: "https://www.h-prince.com/"
+        promoted: ["新潟明訓2nd", "市立長野"]
+        rounds:
+          - name: "1回戦（11/22）"
+            matches:
+              - { home: "星稜2nd", home_slot: "石川1位", score: "1-1", pk: "6-7", away: "新潟明訓2nd", away_slot: "新潟2位", winner: away }
+              - { home: "高岡第一", home_slot: "富山2位", score: "0-3", away: "松商学園", away_slot: "長野1位", winner: away }
+              - { home: "富山第一2nd", home_slot: "富山1位", score: "0-1", away: "市立長野", away_slot: "長野2位", winner: away }
+              - { home: "福井商業", home_slot: "福井1位", score: "1-2", away: "上越2nd", away_slot: "新潟1位", winner: away }
+          - name: "参入決定戦（11/23）"
+            decides: true
+            matches:
+              - { home: "新潟明訓2nd", home_slot: "新潟2位", score: "3-2", away: "松商学園", away_slot: "長野1位", winner: home }
+              - { home: "市立長野", home_slot: "長野2位", score: "1-1", pk: "3-1", away: "上越2nd", away_slot: "新潟1位", winner: home }
+    leagues: []
   - id: "2025-2026"
     label: "2025年 → 2026年"
     playoff:
