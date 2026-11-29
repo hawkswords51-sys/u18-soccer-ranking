@@ -143,13 +143,13 @@
       "rank": 8,
       "team": "ガンバ大阪ユース",
       "pts": 27,
-      "played": 19,
+      "played": 20,
       "won": 7,
       "drawn": 6,
-      "lost": 6,
-      "gf": 31,
-      "ga": 30,
-      "gd": 1
+      "lost": 7,
+      "gf": 32,
+      "ga": 36,
+      "gd": -4
     },
     {
       "rank": 9,
@@ -166,14 +166,14 @@
     {
       "rank": 10,
       "team": "東山",
-      "pts": 18,
-      "played": 19,
-      "won": 5,
+      "pts": 21,
+      "played": 20,
+      "won": 6,
       "drawn": 3,
       "lost": 11,
-      "gf": 19,
-      "ga": 32,
-      "gd": -13
+      "gf": 25,
+      "ga": 33,
+      "gd": -8
     },
     {
       "rank": 11,
@@ -3681,6 +3681,7 @@
       "status": "played",
       "venue": "トヨタスポーツセンター(天然芝)",
       "kickoff": "13:00",
+      "reportUrl": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/west/schedule_result/pdf/m2011.pdf",
       "homeScorers": [
         {
           "minute": "9",
@@ -3733,12 +3734,45 @@
       "md": 20,
       "date": "2026-11-29",
       "home": "東山",
-      "hs": null,
-      "as": null,
+      "hs": 6,
+      "as": 1,
       "away": "ガンバ大阪ユース",
-      "status": "scheduled",
+      "status": "played",
       "venue": "皇子山総合運動公園陸上競技場",
-      "kickoff": "14:00"
+      "kickoff": "14:00",
+      "reportUrl": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/west/schedule_result/pdf/m2012.pdf",
+      "homeScorers": [
+        {
+          "minute": "8",
+          "name": "上田 直史"
+        },
+        {
+          "minute": "10",
+          "name": "岡本 明己"
+        },
+        {
+          "minute": "34",
+          "name": "岡本 明己"
+        },
+        {
+          "minute": "56",
+          "name": "井上 流賀"
+        },
+        {
+          "minute": "70",
+          "name": "角野 歩輝"
+        },
+        {
+          "minute": "85",
+          "name": "宮崎 結士"
+        }
+      ],
+      "awayScorers": [
+        {
+          "minute": "50",
+          "name": "岡本 龍大"
+        }
+      ]
     },
     {
       "md": 21,

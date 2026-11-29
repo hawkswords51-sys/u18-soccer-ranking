@@ -16,7 +16,7 @@
       "expected": "jfa",
       "actual": "jfa",
       "reason": "",
-      "matchesPlayed": 119,
+      "matchesPlayed": 120,
       "venueCount": 132,
       "venueCountPrev": 132,
       "consecutiveFallback": 0,
@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-11-29T15:47:50+09:00",
+  "updatedAt": "2026-11-29T16:26:19+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -1296,19 +1296,19 @@
     },
     "team_season:gamba-osaka-youth": {
       "result": "ok",
-      "note": "試合19・選手44（新規取得0）",
+      "note": "試合20・選手44（新規取得1）",
       "date": "2026-11-29",
       "since": ""
     },
     "team_season:higashiyama": {
       "result": "ok",
-      "note": "試合19・選手31（新規取得0）",
+      "note": "試合20・選手31（新規取得1）",
       "date": "2026-11-29",
       "since": ""
     },
     "team_season:jubilo-iwata-u18": {
       "result": "ok",
-      "note": "試合20・選手33（新規取得1）",
+      "note": "試合20・選手33（新規取得0）",
       "date": "2026-11-29",
       "since": ""
     },
@@ -1331,10 +1331,10 @@
       "since": ""
     },
     "team_season:kawasaki-frontale-u18": {
-      "result": "gate_failed",
-      "note": "得点の合計が合わない（一覧27＋一覧外0＋OG1＝28 ≠ 順位表29）",
+      "result": "ok",
+      "note": "試合20・選手33（新規取得1）",
       "date": "2026-11-29",
-      "since": "2026-11-29"
+      "since": ""
     },
     "team_season:maebashi-ikuei": {
       "result": "ok",
@@ -1344,7 +1344,7 @@
     },
     "team_season:nagoya-grampus-u18": {
       "result": "ok",
-      "note": "試合20・選手43（新規取得1）／選手一覧を据え置き（出場試合数が合わない 1件：32 中根 佳祐: 一覧6 ≠ 出場記録5）",
+      "note": "試合20・選手43（新規取得0）／選手一覧を据え置き（出場試合数が合わない 1件：32 中根 佳祐: 一覧6 ≠ 出場記録5）",
       "date": "2026-11-29",
       "since": ""
     },
@@ -1380,7 +1380,7 @@
     },
     "team_season:teikyo-nagaoka": {
       "result": "ok",
-      "note": "試合20・選手35（新規取得1）",
+      "note": "試合20・選手35（新規取得0）",
       "date": "2026-11-29",
       "since": ""
     },
