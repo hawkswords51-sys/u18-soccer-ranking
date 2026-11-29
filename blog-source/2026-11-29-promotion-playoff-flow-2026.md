@@ -13,7 +13,7 @@ tags:
   - 高円宮杯
 description: 12月の高校サッカー（U-18）は、プレミア参入戦と9地域のプリンス参入戦で来季のリーグが決まります。2つの参入戦は別々の大会ですが、プレミアに上がるチームと落ちてくるチームの数で、地域のプリンス参入戦の昇格枠が変わります。12月の日程と、その連鎖のしくみを図でまとめました。
 author: Dr.Kazu Soccer
-ogImage: https://u18-soccer.com/og-image.png
+ogImage: https://u18-soccer.com/img/blog/promotion-playoff-flow-2026.png
 ---
 
 # 【図解】プレミア参入戦とプリンス参入戦の流れ2026
@@ -40,7 +40,7 @@ ogImage: https://u18-soccer.com/og-image.png
 <text x="340" y="74" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#854F0B">EAST・WEST 各12チーム</text>
 <rect x="150" y="130" width="380" height="60" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
 <text x="340" y="152" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#0C447C">プリンスリーグ（9地域・13リーグ）</text>
-<text x="340" y="174" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#185FA5">各地域の上位16チームがプレミア参入戦へ</text>
+<text x="340" y="174" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#185FA5">プリンス各地域の上位、計16チームがプレミア参入戦へ</text>
 <rect x="70" y="230" width="540" height="60" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
 <text x="340" y="252" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#2C2C2A">都道府県リーグ1部（47都道府県）</text>
 <text x="340" y="274" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">上位チームが各地域のプリンス参入戦へ</text>
