@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-11-29T12:26:36+09:00",
+  "updatedAt": "2026-11-29T12:26:40+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -797,7 +797,7 @@
       "sourceName": "大分県サッカー協会 公式",
       "last_change": "2026-11-22",
       "result_since": "2026-11-28",
-      "result_streak": 2,
+      "result_streak": 3,
       "status": "warn",
       "result": "verify_failed",
       "result_note": "検算不一致 ['柳ヶ浦: 勝点 公式23 ≠ 試合から26', '柳ヶ浦: 得点 公式28 ≠ 試合から31'] …",
@@ -874,13 +874,13 @@
       "single_round": false,
       "dup_pairs": 45,
       "played_without_date": 0,
-      "played": 80,
+      "played": 81,
       "total": 90,
       "teams": 10,
-      "latest_match": "2026-11-22",
+      "latest_match": "2026-11-29",
       "source": "official",
       "sourceName": "大阪府サッカー協会 公式",
-      "last_change": "2026-11-23",
+      "last_change": "2026-11-29",
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
@@ -1245,7 +1245,7 @@
     },
     "_meta": {
       "checked": "2026-11-29",
-      "national_latest": "2026-11-28",
+      "national_latest": "2026-11-29",
       "nationalStaleDays": 32,
       "prefStaleDays": 14,
       "fetchFailDays": 3
