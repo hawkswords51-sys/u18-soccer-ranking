@@ -131,13 +131,13 @@
       "rank": 7,
       "team": "帝京長岡",
       "pts": 26,
-      "played": 19,
+      "played": 20,
       "won": 8,
       "drawn": 2,
-      "lost": 9,
-      "gf": 42,
-      "ga": 37,
-      "gd": 5
+      "lost": 10,
+      "gf": 43,
+      "ga": 40,
+      "gd": 3
     },
     {
       "rank": 8,
@@ -165,6 +165,18 @@
     },
     {
       "rank": 10,
+      "team": "川崎フロンターレU-18",
+      "pts": 15,
+      "played": 20,
+      "won": 4,
+      "drawn": 3,
+      "lost": 13,
+      "gf": 29,
+      "ga": 52,
+      "gd": -23
+    },
+    {
+      "rank": 11,
       "team": "ベガルタ仙台ユース",
       "pts": 15,
       "played": 20,
@@ -176,7 +188,7 @@
       "gd": -33
     },
     {
-      "rank": 11,
+      "rank": 12,
       "team": "横浜FCユース",
       "pts": 13,
       "played": 20,
@@ -186,18 +198,6 @@
       "gf": 27,
       "ga": 48,
       "gd": -21
-    },
-    {
-      "rank": 12,
-      "team": "川崎フロンターレU-18",
-      "pts": 12,
-      "played": 19,
-      "won": 3,
-      "drawn": 3,
-      "lost": 13,
-      "gf": 26,
-      "ga": 51,
-      "gd": -25
     }
   ],
   "matches": [
@@ -3724,12 +3724,28 @@
       "md": 20,
       "date": "2026-11-29",
       "home": "帝京長岡",
-      "hs": null,
-      "as": null,
+      "hs": 1,
+      "as": 3,
       "away": "川崎フロンターレU-18",
-      "status": "scheduled",
+      "status": "played",
       "venue": "長岡市ニュータウン運動公園サッカー場Ｂ(人工芝)",
-      "kickoff": "13:00"
+      "kickoff": "13:00",
+      "homeScorers": [
+        {
+          "minute": "14",
+          "name": "児山 雅稀"
+        }
+      ],
+      "awayScorers": [
+        {
+          "minute": "2",
+          "name": "荒井 瑞樹"
+        },
+        {
+          "minute": "25",
+          "name": "廣瀬 寧生"
+        }
+      ]
     },
     {
       "md": 20,
@@ -3741,6 +3757,7 @@
       "status": "played",
       "venue": "ゼロワットパワーフィールド柏",
       "kickoff": "11:00",
+      "reportUrl": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/east/schedule_result/pdf/m2005.pdf",
       "homeScorers": [
         {
           "minute": "77",
@@ -3759,6 +3776,7 @@
       "status": "played",
       "venue": "青森山田高校グラウンド(人工芝)",
       "kickoff": "11:00",
+      "reportUrl": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/east/schedule_result/pdf/m2004.pdf",
       "homeScorers": [
         {
           "minute": "89",

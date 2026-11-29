@@ -83,13 +83,13 @@
       "rank": 3,
       "team": "名古屋グランパスU-18",
       "pts": 38,
-      "played": 19,
+      "played": 20,
       "won": 11,
       "drawn": 5,
-      "lost": 3,
-      "gf": 46,
-      "ga": 29,
-      "gd": 17
+      "lost": 4,
+      "gf": 48,
+      "ga": 32,
+      "gd": 16
     },
     {
       "rank": 4,
@@ -178,14 +178,14 @@
     {
       "rank": 11,
       "team": "ジュビロ磐田U-18",
-      "pts": 13,
-      "played": 19,
-      "won": 3,
+      "pts": 16,
+      "played": 20,
+      "won": 4,
       "drawn": 4,
       "lost": 12,
-      "gf": 42,
-      "ga": 53,
-      "gd": -11
+      "gf": 45,
+      "ga": 55,
+      "gd": -10
     },
     {
       "rank": 12,
@@ -3675,12 +3675,36 @@
       "md": 20,
       "date": "2026-11-29",
       "home": "名古屋グランパスU-18",
-      "hs": null,
-      "as": null,
+      "hs": 2,
+      "as": 3,
       "away": "ジュビロ磐田U-18",
-      "status": "scheduled",
+      "status": "played",
       "venue": "トヨタスポーツセンター(天然芝)",
-      "kickoff": "13:00"
+      "kickoff": "13:00",
+      "homeScorers": [
+        {
+          "minute": "9",
+          "name": "神谷 輝一"
+        },
+        {
+          "minute": "90+3",
+          "name": "小島 蒼斗"
+        }
+      ],
+      "awayScorers": [
+        {
+          "minute": "23",
+          "name": "奥田 悠真"
+        },
+        {
+          "minute": "59",
+          "name": "西岡 健斗"
+        },
+        {
+          "minute": "73",
+          "name": "西岡 健斗"
+        }
+      ]
     },
     {
       "md": 20,
@@ -3692,6 +3716,7 @@
       "status": "played",
       "venue": "大津町運動公園球技場",
       "kickoff": "11:00",
+      "reportUrl": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/west/schedule_result/pdf/m2010.pdf",
       "homeScorers": [
         {
           "minute": "28",
