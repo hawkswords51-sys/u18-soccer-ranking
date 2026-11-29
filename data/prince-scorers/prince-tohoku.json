@@ -2,7 +2,7 @@
  "league": "高円宮杯 JFA U-18 プリンスリーグ 2026 東北",
  "source": "https://web.gekisaka.jp/pickup/detail/?448171-448171-fl",
  "sourceName": "ゲキサカ",
- "lastUpdated": "2026-11-28",
+ "lastUpdated": "2026-11-30",
  "matches": [
   {
    "md": 1,
@@ -2187,10 +2187,24 @@
    "away": "盛岡商",
    "hs": 2,
    "as": 1,
-   "homeScorers": [],
-   "awayScorers": [],
-   "homeStatus": "none",
-   "awayStatus": "none"
+   "homeScorers": [
+    {
+     "minute": "26",
+     "name": "古堅諒真"
+    },
+    {
+     "minute": "87",
+     "name": "谷祐磨"
+    }
+   ],
+   "awayScorers": [
+    {
+     "minute": "72",
+     "name": "鈴木琥俄"
+    }
+   ],
+   "homeStatus": "complete",
+   "awayStatus": "complete"
   }
  ]
 }
