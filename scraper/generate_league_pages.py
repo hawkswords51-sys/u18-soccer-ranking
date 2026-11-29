@@ -1339,6 +1339,7 @@ __AI_SUMMARY__
       <p class="lp-intro">
         __DESCRIPTION_LONG__
       </p>
+      <p class="prh-entry" style="margin:4px 0 16px;"><a href="/leagues/promotion-relegation/" style="display:block;padding:9px 14px;border:1.5px solid var(--accent-color,#2563eb);border-radius:10px;background:var(--bg-white,#fff);color:var(--accent-color,#2563eb);text-decoration:none;font-weight:600;font-size:.92em;line-height:1.55;"><i class="fas fa-right-left"></i> 昇格・降格まとめ ― このリーグの入れ替わりを年ごとに見る（2021年〜）</a></p>
 __EN_LINK_TOP__
       <div class="stats-summary">
         <div class="stat-item">
@@ -1614,9 +1615,6 @@ def generate_league_page(league_name, slug, label, category, description, season
             ' <a href="/leagues/premier-final/" '
             'style="color:var(--accent-color,#2563eb); font-weight:600; text-decoration:underline;">'
             '🏆 歴代ファイナル結果はこちら</a>'
-            ' ・ <a href="/leagues/promotion-relegation/" '
-            'style="color:var(--accent-color,#2563eb); font-weight:600; text-decoration:underline;">'
-            '昇格・降格まとめ（去年と今年の入れ替わり）</a>'
         )
     keywords = (
         f"{label},{label}順位,{label}順位表,{label}{year_label},"
@@ -2189,6 +2187,7 @@ __SCHEMA_BREADCRUMB__
         全国規模の<strong>プレミアリーグ</strong>、9地域の<strong>プリンスリーグ</strong>、各都道府県の<strong>都道府県リーグ</strong>という
         ピラミッド構造になっています。本ページではプレミア・プリンス各リーグの最新順位表ページへリンクしています。
       </p>
+      <p class="prh-entry" style="margin:4px 0 16px;"><a href="/leagues/promotion-relegation/" style="display:block;padding:9px 14px;border:1.5px solid var(--accent-color,#2563eb);border-radius:10px;background:var(--bg-white,#fff);color:var(--accent-color,#2563eb);text-decoration:none;font-weight:600;font-size:.92em;line-height:1.55;"><i class="fas fa-right-left"></i> 昇格・降格まとめ ― プレミア・プリンスの入れ替わりを年ごとに見る（2021年〜）</a></p>
 
       <section class="lp-section">
         <h2><i class="fas fa-star"></i> プレミアリーグ（全国最上位）</h2>
