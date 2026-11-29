@@ -138,6 +138,11 @@
     .prh-entrow{border:1px solid var(--border-color);border-radius:8px;padding:6px 10px;align-items:baseline;}
     .prh-entrow:last-child{border-bottom:1px solid var(--border-color);}
     .prh-when{font-weight:400;font-size:.78rem;color:var(--text-light);white-space:normal;}
+    .prh-years{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}
+    .prh-yr{border:1.5px solid var(--primary-color);border-radius:18px;padding:4px 13px;color:var(--primary-color);font-weight:700;font-size:.88rem;text-decoration:none;background:var(--bg-white);}
+    .prh-yr.prh-on{background:var(--primary-color);color:#fff;}
+    .prh-yr.prh-ip{border-style:dashed;}
+    .prh-lnote{font-size:.8rem;color:var(--prh-p-fg);background:var(--prh-p-bg);border-radius:6px;padding:3px 8px;margin:0 0 8px;line-height:1.6;}
     .prh-legend{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:.82rem;margin:0 0 6px;}
     .prh-legend .prh-tg{margin-left:0;}
     :root{--prh-u-bg:#EAF3DE;--prh-u-fg:#27500A;--prh-d-bg:#FCEBEB;--prh-d-fg:#791F1F;--prh-n-bg:#E6F1FB;--prh-n-fg:#0C447C;
@@ -166,6 +171,7 @@
       <h1>高校サッカー 昇格・降格まとめ</h1>
       <p>前の年のリーグ最終順位と、次の年の所属チームを並べて、プレミアリーグと9地域のプリンスリーグで起きた入れ替わりを1ページにまとめました。プレミア参入戦（プレーオフ）と、各地域のプリンス参入戦の結果も載せています。</p>
     </section>
+    <nav class="prh-years" aria-label="年を選ぶ"><a class="prh-yr prh-ip" href="/leagues/promotion-relegation/#season-2026-2027">2026年→2027年（進行中）</a><a class="prh-yr prh-on" href="/leagues/promotion-relegation/" aria-current="page">2025年→2026年</a><a class="prh-yr" href="/leagues/promotion-relegation/2024-2025/">2024年→2025年</a><a class="prh-yr" href="/leagues/promotion-relegation/2023-2024/">2023年→2024年</a><a class="prh-yr" href="/leagues/promotion-relegation/2022-2023/">2022年→2023年</a><a class="prh-yr" href="/leagues/promotion-relegation/2021-2022/">2021年→2022年</a></nav>
     <div class="prh-legend"><span class="prh-tg prh-u">昇格</span><span class="prh-tg prh-d">降格</span><span class="prh-tg prh-n">県リーグから昇格</span><span class="prh-tg prh-p">PO＝プレーオフ出場（昇格ならず）</span><span class="prh-tg prh-x">EAST・WESTの振り分け変更</span></div>
     <section class='prh-season prh-prog' id='season-2026-2027'><h2 class='prh-h2'><i class='fas fa-hourglass-half'></i> 2026年 → 2027年（進行中）</h2>
 <p class='prh-lead'>2026年11月29日時点。結果が出るたびに書き足していきます。リーグごとの最終順位がすべて出そろったら、下の年と同じ形（①〜④）にまとめ直します。</p>
