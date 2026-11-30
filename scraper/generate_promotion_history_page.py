@@ -367,7 +367,9 @@ def build_provisional(S, seasons, errors):
         left = sum(rem.values()) // 2
         L = {"slug": slug, "name": name}
         L.update({"tier": "premier"} if base.get("tier") == "premier" else {"region": base.get("region")})
+        per_team = sorted(v for v in rem.values() if v)   # 1チームあたりの残り試合数（0のチームは除く）
         L.update({"finished": left == 0, "remaining_matches": left, "remaining_rounds": len(md_left),
+                  "per_team": per_team, "teams_total": len(rem),
                   "last_day": last_day, "updated": str(d.get("lastUpdated", ""))[:10],
                   "prev": list(rows.values()), "joined": []})
         out.append(L)
@@ -556,6 +558,17 @@ def _prince_po_range(S):
     return f"{a[0]}月{a[1]}日〜{b[1]}日" if a[0] == b[0] else f"{a[0]}月{a[1]}日〜{b[0]}月{b[1]}日"
 
 
+def _left_label(x):
+    """カードの「残り◯試合」は1チームあたりの数で書く（リーグ全体の試合数ではない）"""
+    pt = x.get("per_team") or []
+    if not pt:
+        return f"残り{x['remaining_matches']}試合"
+    hi = max(pt)
+    if len(pt) == x.get("teams_total"):          # 全チームに残り試合がある
+        return f"各チーム残り{hi}試合" if min(pt) == hi else f"各チーム残り{min(pt)}〜{hi}試合"
+    return f"{len(pt)}チームが残り{hi}試合" if min(pt) == hi else f"{len(pt)}チームが残り{min(pt)}〜{hi}試合"
+
+
 def sec_provisional(c, out, prov):
     """進行中の season の「いまの見通し」：冒頭の注意書き → 1.プレミア → 2.参入戦の出場チーム（＋組み合わせ）
     → 3.地域ごと → 4.全リーグの順位と行き先。見本＝Cowork の preview_provisional.html（2026-11-30）"""
@@ -669,7 +682,7 @@ def sec_provisional(c, out, prov):
       "<p class='prh-lead'>順位は各リーグの公式順位表（自動更新）です。札の無いチームは、いまの順位なら残留です。</p><div class='prh-grid prh-g2'>")
     for x in L:
         stt = ("<span class='prh-st prh-st-f'>全日程終了</span>" if x["finished"]
-               else f"<span class='prh-st prh-st-o'>残り{x['remaining_matches']}試合</span>")
+               else f"<span class='prh-st prh-st-o'>{_left_label(x)}</span>")
         w(f"<div class='prh-card'><h4>{c.league(x['name'])}{stt}</h4><ol class='prh-stl'>")
         for t in x["prev"]:
             tg = ""
