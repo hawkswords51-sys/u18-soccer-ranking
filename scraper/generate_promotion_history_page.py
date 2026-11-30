@@ -253,6 +253,167 @@ def self_check(seasons):
 
 
 # ------------------------------------------------------------
+# 進行中の season：いまの順位から「確定／暫定」を組み立てる（2026-11-30 追加）
+# ------------------------------------------------------------
+# 順位は毎日変わるので yml には書かず、毎回 data/league_matches と data/league_zones.yml から計算する。
+# 判定は Cowork の build_provisional.py（2026-11-30）と同じ：
+#   参入戦へ … promotion_history.yml の entrants に載っていれば確定。いまの順位で出場圏なら暫定（セカンドチームは飛ばす）
+#   降格・1部⇔2部 … ①残り試合を全部勝っても／負けても枠の内外が動かない（同勝点になりうるなら確定にしない）
+#                   かつ ②その枠が league_zones.yml で confidence: confirmed → 確定。それ以外は暫定
+#   降格枠が league_zones.yml に無いリーグ … 何も付けない
+ZONES_FILE = BASE_DIR / "data" / "league_zones.yml"
+# セカンドチームの見分け（league_zones の skipSecondTeams 用）。build_provisional.py と同じ式
+_SECOND_RE = re.compile(r"(2nd|3rd|セカンド|\(B\)|（B）|B$)")
+
+
+def _prov_dest(name, ztype, label):
+    if ztype == "relegation":
+        if name.startswith("プレミア"):
+            return "プリンスリーグ"
+        if "2部へ" in label:
+            return name.replace("1部", "2部")
+        return PREF_LEAGUE
+    return name.replace("2部", "1部")
+
+
+def build_provisional(S, seasons, errors):
+    """進行中の season S の「いまの見通し」を返す（作れないときは None）。
+    返り値：{"as_of": "YYYY-MM-DD", "leagues": [...]}。leagues の形は build_provisional.py の出力と同じ
+    （prev＝いまの順位の順に team/rank/pts/played と how/zone/to/certainty、joined＝2027年に入ることが決まったチーム）。
+    データの食い違い（出場決定なのに圏外・枠を超える 等）は errors に入れる（＝ページを書き換えずに止まる）。"""
+    sid = S.get("id", "?")
+    prev_year = str(sid).split("-")[0]
+    done = [x for x in seasons if not is_in_progress(x) and x.get("leagues")]
+    if not done:
+        return None
+    try:
+        Z = (yaml.safe_load(ZONES_FILE.read_text(encoding="utf-8")) or {}).get("leagues") or {}
+    except Exception as ex:          # 色分けの定義が読めないときは見通しを出さない（ほかの部分はそのまま）
+        print(f"  [WARN] {ZONES_FILE.name} が読めないので {sid} の見通しは出さない：{ex}")
+        return None
+    P = S.get("playoff") or {}
+    ent_by = {x["league"]: [t["team"] for t in x.get("teams") or []] for x in P.get("entrants") or []}
+    decided = {t for v in ent_by.values() for t in v}
+    out = []
+    for base in done[0]["leagues"]:          # リーグの並びと地域は、いちばん新しい確定年と同じ
+        slug, name = base["slug"], base["name"]
+        f = LM_DIR / f"{slug}.json"
+        if not f.exists():
+            print(f"  [WARN] {sid} の見通し：{f.name} が無いので {name} は飛ばす")
+            continue
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if str(d.get("season")) != prev_year:
+            print(f"  [WARN] {sid} の見通し：{f.name} は {d.get('season')} 年なので {name} は飛ばす")
+            continue
+        st = d.get("official_standings") or []
+        rem = {t["team"]: 0 for t in st}
+        md_left, last_day, odd = set(), "", []
+        for m in d.get("matches") or []:
+            if m.get("hs") is None:
+                md_left.add(m.get("md"))
+                last_day = max(last_day, str(m.get("date") or ""))
+                for k in ("home", "away"):
+                    if m.get(k) in rem:
+                        rem[m[k]] += 1
+                    else:
+                        odd.append(m.get(k))
+        if odd:
+            # 試合と順位表でチーム名が合わない＝残り試合が数えられない。このリーグは計算での「確定」を出さない
+            print(f"  [WARN] {sid} の見通し：{name} の試合のチーム名が順位表に無い {sorted(set(map(str, odd)))}（このリーグは確定を出さない）")
+        pt = {t["team"]: t.get("pts", t.get("points", 0)) for t in st}
+        mx = {t: pt[t] + 3 * rem[t] for t in pt}
+        n = len(st)
+
+        def sure_top(tm, r):        # 必ず r 位以内（同勝点になりうるなら不可）
+            return not odd and sum(1 for o in pt if o != tm and mx[o] >= pt[tm]) <= r - 1
+
+        def sure_bottom(tm, k):     # 必ず下から k 位以内
+            return not odd and sum(1 for o in pt if o != tm and pt[o] <= mx[tm]) <= k - 1
+
+        rows = {t["team"]: {"team": t["team"], "rank": t["rank"], "pts": pt[t["team"]], "played": t.get("played")} for t in st}
+        for z in (Z.get(slug) or {}).get("zones") or []:
+            ty = z.get("type")
+            if ty not in ("playoff", "relegation", "promotion"):
+                continue
+            if z.get("ranks"):
+                ranks = list(z["ranks"])
+            else:
+                ranks = []
+                for t in st:
+                    if len(ranks) >= int(z.get("slots", 0)):
+                        break
+                    if z.get("skipSecondTeams") and _SECOND_RE.search(t["team"]):
+                        continue
+                    ranks.append(t["rank"])
+            zc = z.get("confidence") == "confirmed"
+            for t in st:
+                if t["rank"] not in ranks:
+                    continue
+                r = rows[t["team"]]
+                if ty == "playoff":
+                    r["how"] = "playoff"
+                    r["certainty"] = "confirmed" if t["team"] in decided else "provisional"
+                    if t["team"] not in decided and sure_top(t["team"], int(z.get("slots", 0))):
+                        print(f"  [点検] {name} の {t['team']}：勝点の計算では出場圏が動かないが、出場決定（entrants）にはまだ無い")
+                else:
+                    k = n - min(ranks) + 1
+                    math = sure_bottom(t["team"], k) if ty == "relegation" else sure_top(t["team"], max(ranks))
+                    r["to"] = _prov_dest(name, ty, z.get("label", ""))
+                    r["zone"] = "down" if ty == "relegation" else "up"
+                    r["certainty"] = "confirmed" if (math and zc) else "provisional"
+        miss = [t for t in ent_by.get(name, []) if rows.get(t, {}).get("how") != "playoff"]
+        if miss:
+            errors.append(f"[{sid}] 見通し：{name} の {miss} は参入戦の出場決定（entrants）なのに、いまの順位で出場圏にいない")
+        left = sum(rem.values()) // 2
+        L = {"slug": slug, "name": name}
+        L.update({"tier": "premier"} if base.get("tier") == "premier" else {"region": base.get("region")})
+        L.update({"finished": left == 0, "remaining_matches": left, "remaining_rounds": len(md_left),
+                  "last_day": last_day, "updated": str(d.get("lastUpdated", ""))[:10],
+                  "prev": list(rows.values()), "joined": []})
+        out.append(L)
+    if not out:
+        return None
+    by = {x["name"]: x for x in out}
+    # 確認済みの新加入（yml の joined_confirmed）
+    for j in S.get("joined_confirmed") or []:
+        dst = by.get(j.get("league"))
+        if not dst:
+            errors.append(f"[{sid}] joined_confirmed：{j.get('team')} の行き先「{j.get('league')}」がリーグに無い")
+            continue
+        item = {"team": j["team"], "certainty": "confirmed"}
+        if j.get("from_pref"):
+            item["from_pref"] = j["from_pref"]
+        else:
+            item["from"] = j.get("from", "")
+            src = by.get(item["from"])
+            row = next((r for r in (src or {}).get("prev", []) if r["team"] == j["team"]), None)
+            if not row:
+                errors.append(f"[{sid}] joined_confirmed：{j['team']} が {item['from']} の順位表に無い")
+                continue
+            # yml に書いた確認済みの事実を正とする（勝点の計算で確定できない枠＝standard・同勝点でも「確定」にする）
+            row["to"] = dst["name"]
+            row["zone"] = "up" if ("2部" in src["name"] and "1部" in dst["name"]) else "down"
+            row["certainty"] = "confirmed"
+            row.pop("how", None)
+        dst["joined"].append(item)
+    # リーグ間の移動で確定したもの（1部⇔2部）は、行き先のリーグの「入ることが決まったチーム」にも出す
+    for x in out:
+        for r in x["prev"]:
+            to = r.get("to")
+            if to in by and r.get("certainty") == "confirmed" and not any(j["team"] == r["team"] for j in by[to]["joined"]):
+                by[to]["joined"].append({"team": r["team"], "from": x["name"], "certainty": "confirmed"})
+    # 参入戦の出場：決定＋出場圏が枠を超えていないか
+    for x in P.get("entrants") or []:
+        lx = by.get(x["league"])
+        if lx:
+            k = sum(1 for r in lx["prev"] if r.get("how") == "playoff")
+            if k > int(x.get("slots", 0)):
+                errors.append(f"[{sid}] 見通し：{x['league']} の参入戦の出場（決定＋出場圏）が {k} で、{x.get('slots')} 枠を超えている")
+    as_of = max((x["updated"] for x in out if x["updated"]), default="")
+    return {"as_of": as_of, "leagues": out}
+
+
+# ------------------------------------------------------------
 # 表示
 # ------------------------------------------------------------
 def is_in_progress(S):
@@ -355,8 +516,207 @@ def render_blocks(blocks, out, ups=None, r1_label="1回戦", final_label="決勝
         w((f"<p class='prh-rd'>{e(final_label)}</p>" + match_premier(f, True) if f else "") + "</div>")
 
 
-def sec_progress(c, out):
-    """進行中の season（status: in_progress）の枠。結果が出るたびに yml を書き足す。"""
+def ptag(kind, text, certainty="confirmed"):
+    """確定＝塗りつぶしの札／暫定＝点線の札（文字の後ろに「（暫定）」）"""
+    if certainty == "confirmed":
+        return tag(kind, text)
+    return f'<span class="prh-tg prh-{kind} prh-pv">{e(text)}（暫定）</span>'
+
+
+def _jdate(s):
+    """2026-11-30 → 11月30日"""
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", str(s or ""))
+    return f"{int(m.group(2))}月{int(m.group(3))}日" if m else str(s or "")
+
+
+def _playoff_when(P):
+    """「2026年12月11日（金）・13日（日）／広島」→（"12月11日・13日", "広島", "12月13日"）。読めなければ None"""
+    m = re.search(r"(\d{1,2})月(\d{1,2})日[^・／]*・(\d{1,2})日[^／]*／?\s*(.*)$", str(P.get("dates") or ""))
+    if not m:
+        return None
+    mo, d1, d2, place = m.groups()
+    return f"{mo}月{d1}日・{d2}日", place.strip(), f"{mo}月{d2}日"
+
+
+def _prince_po_range(S):
+    """upcoming のうち地域の参入戦（プレミア参入戦以外）の日付から「12月12日〜23日」を作る。読めなければ空"""
+    days = []
+    for u in S.get("upcoming") or []:
+        if "の参入戦" not in str(u.get("text", "")):      # 「東海の参入戦」など。「プレミア参入戦」は数えない
+            continue
+        m = re.match(r"\s*(\d{1,2})/(\d{1,2})(.*)$", str(u.get("date", "")))
+        if not m:
+            continue
+        mo = int(m.group(1))
+        days.append((mo, int(m.group(2))))
+        days += [(mo, int(x)) for x in re.findall(r"[・〜～](\d{1,2})", m.group(3))]
+    if not days:
+        return ""
+    a, b = min(days), max(days)
+    return f"{a[0]}月{a[1]}日〜{b[1]}日" if a[0] == b[0] else f"{a[0]}月{a[1]}日〜{b[0]}月{b[1]}日"
+
+
+def sec_provisional(c, out, prov):
+    """進行中の season の「いまの見通し」：冒頭の注意書き → 1.プレミア → 2.参入戦の出場チーム（＋組み合わせ）
+    → 3.地域ごと → 4.全リーグの順位と行き先。見本＝Cowork の preview_provisional.html（2026-11-30）"""
+    S = c.S
+    w = out.append
+    L = prov["leagues"]
+    P = S.get("playoff") or {}
+    when = _playoff_when(P)
+    y0, y1 = (str(S.get("id", "")).split("-") + ["", ""])[:2]
+    prem = [x for x in L if x.get("tier") == "premier"]
+    last_prem = max((x["last_day"] for x in prem if x.get("last_day")), default="")
+    chg = f"（{_jdate(last_prem)}）" if last_prem else (f"（{when[2]}）" if when else "")
+    w(f"<div class='prh-banner'><b>{e(_jdate(prov['as_of']))}時点の順位で作った「いまの見通し」です。</b><br>"
+      f"<span class='prh-sub'>塗りつぶしの札＝もう決まったこと。点線の札（暫定）＝このままの順位で終わり、通常の枠どおりなら、の見通し。"
+      f"降格するチームの数は、プレミアリーグとの入れ替え結果{e(chg)}で変わることがあります。</span>"
+      f"<div class='prh-legend prh-blg'><span>{ptag('d', '降格')} 決まり</span><span>{ptag('d', '降格', 'p')} 見通し</span>"
+      f"<span>{ptag('p', '参入戦へ')} 出場決定</span><span>{ptag('p', '参入戦へ', 'p')} 出場圏</span></div></div>")
+
+    # ① プレミアリーグの入れ替わり
+    down = [(t, x) for x in prem for t in x["prev"] if t.get("zone") == "down"]
+    per = sorted({t["rank"] for t, _ in down})
+    per_s = "・".join(f"{r}位" for r in per)
+    w("<h3 class='prh-h3'>1. プレミアリーグの入れ替わり</h3><div class='prh-grid prh-g2'>")
+    w(f"<div class='prh-card prh-down'><h4>プレミアから降格（各リーグ{e(per_s)}の計{len(down)}チーム）</h4>")
+    for t, x in down:
+        cf = t["certainty"] == "confirmed"
+        dest = f" → {c.league(t['to'])}" if cf and t.get("to") != "プリンスリーグ" else ""
+        w(f"<div class='prh-row'><span>{team(t['team'])} {ptag('d', '決まり' if cf else '降格圏', t['certainty'])}</span>"
+          f"<span class='prh-sub'>{e(short(x['name']))}{t['rank']}位（勝点{t['pts']}）{dest}</span></div>")
+    if prem and all(x["finished"] for x in prem):
+        w("<p class='prh-note'>EAST・WESTとも全日程終了。</p>")
+    elif prem:
+        rr = sorted({x["remaining_rounds"] for x in prem if not x["finished"]})
+        ld = f"（最終節は{_jdate(last_prem)}）" if last_prem else ""
+        lbl = "EAST・WESTとも" if len(prem) > 1 and len(rr) == 1 and not any(x["finished"] for x in prem) else ""
+        rs = f"残り{rr[0]}節" if len(rr) == 1 else "残り" + "・".join(f"{short(x['name'])}{x['remaining_rounds']}節" for x in prem if not x["finished"])
+        w(f"<p class='prh-note'>{e(lbl + rs + ld)}。</p>")
+    n_up = len(P.get("blocks") or []) or (sum(int(x.get("slots", 0)) for x in P.get("entrants") or []) // 4)
+    w(f"</div><div class='prh-card prh-up'><h4>プレミアへ昇格（{n_up}チーム）</h4>")
+    champs = [_winner_name(b["final"]) for b in P.get("blocks") or [] if (b.get("final") or {}).get("score") and b["final"].get("winner")]
+    for cw in champs:
+        w(f"<div class='prh-row'><span>{team(cw)} {tag('u', '決まり')}</span><span class='prh-sub'>プレミア参入戦で昇格</span></div>")
+    if len(champs) < n_up:
+        ws = f"{when[0]}のプレミア参入戦（{when[1]}）" if when else "プレミア参入戦"
+        w(f"<p class='prh-lead'>{e(ws)}で決まります。出場{sum(int(x.get('slots', 0)) for x in P.get('entrants') or [])}チームは下の2.のとおりです。</p>")
+    w("</div></div>")
+
+    # ② プレミア参入戦の出場チーム（今までの出場チームの表と1つにまとめたもの）
+    ent = P.get("entrants") or []
+    if ent:
+        by = {x["name"]: x for x in L}
+        tot = sum(int(x.get("slots", 0)) for x in ent)
+        got = sum(len(x.get("teams") or []) for x in ent)
+        w(f"<h3 class='prh-h3'>2. プレミア参入戦（プレーオフ）の出場チーム（{got} ／ {tot} 決定）</h3>"
+          f"<p class='prh-lead'>{e(P.get('dates', ''))}。{tot}枠のうち{got}枠が決定。"
+          f"{'残りは、いまの順位で出場圏にいるチームを点線で示しています。' if got < tot else ''}</p>"
+          f"<div class='prh-grid prh-g2 prh-ent'>")
+        for x in ent:
+            have = [t["team"] for t in x.get("teams") or []]
+            pv = [t["team"] for t in (by.get(x["league"]) or {}).get("prev", [])
+                  if t.get("how") == "playoff" and t["certainty"] != "confirmed" and t["team"] not in have]
+            names = "、".join(f"<b>{team(t)}</b>" for t in have)
+            names += "".join(f" {ptag('p', t, 'p').replace(e(t), team(t), 1)}" for t in pv)
+            rest = int(x.get("slots", 0)) - len(have) - len(pv)
+            if rest > 0:
+                names += f"{'　' if names else ''}<span class='prh-sub'>あと{rest}枠</span>"
+            w(f"<div class='prh-row prh-entrow'><span class='prh-sub'>{c.league(x['league'])}（{x.get('slots')}枠）</span>"
+              f"<span class='prh-r'>{names}</span></div>")
+        w("</div>")
+    blocks = P.get("blocks") or []
+    if blocks:
+        w("<h4 class='prh-h4'>組み合わせと結果</h4><div class='prh-grid prh-g2'>")
+        render_blocks(blocks, out, None, P.get("r1_label") or "1回戦", P.get("final_label") or "決勝")
+        w("</div>")
+    else:
+        w("<p class='prh-note'>組み合わせの発表後、ブロックごとの勝ち上がりをここに載せます。</p>")
+    if P.get("source"):
+        w(f"<p class='prh-note'>出典：<a href='{e(P['source'])}' rel='noopener' target='_blank'>{e(P.get('name', 'JFA'))}（JFA）</a></p>")
+
+    # ③ 地域ごとの入れ替わり
+    w("<h3 class='prh-h3'>3. 地域ごとの入れ替わり（プリンスリーグ）</h3><div class='prh-grid prh-g2'>")
+    regions = []
+    for x in L:
+        if x.get("region") and x["region"] not in regions:
+            regions.append(x["region"])
+    for r in regions:
+        xs = [x for x in L if x.get("region") == r]
+        links = "・".join(c.league(x["name"]) for x in xs)
+        w(f"<div class='prh-card'><h4>{e(r)}<span class='prh-sub prh-lg'>{links}</span></h4>")
+
+        def line(lbl, kind, sel):
+            for cc in ("confirmed", "provisional"):
+                arr = [nm for nm, k in sel if k == cc]
+                if arr:
+                    w(f"<div class='prh-row'><span>{ptag(kind, lbl, cc)}</span><span class='prh-r'>{'、'.join(arr)}</span></div>")
+        line("プレミア参入戦へ", "p", [(team(t["team"]), t["certainty"]) for x in xs for t in x["prev"] if t.get("how") == "playoff"])
+        line("プレミアから降格", "d", [(team(t["team"]), t["certainty"]) for x in xs for t in x["joined"] if str(t.get("from", "")).startswith("プレミア")])
+        line("2部から1部へ", "u", [(team(t["team"]), t["certainty"]) for x in xs for t in x["prev"] if t.get("zone") == "up"])
+        line("1部から2部へ", "d", [(team(t["team"]), t["certainty"]) for x in xs for t in x["prev"] if t.get("zone") == "down" and "2部" in t["to"]])
+        line("県リーグから昇格", "n", [(f"{team(t['team'])}（{e(t['from_pref'])}）", t["certainty"]) for x in xs for t in x["joined"] if t.get("from_pref")])
+        line("県リーグへ降格", "d", [(team(t["team"]), t["certainty"]) for x in xs for t in x["prev"] if t.get("to") == PREF_LEAGUE])
+        nz = [short(x["name"]) for x in xs if not any(t.get("zone") == "down" for t in x["prev"])]
+        if nz:
+            w(f"<p class='prh-note'>{e('・'.join(nz))}の降格枠は、年によって数が変わり断定できないため載せていません。</p>")
+        w("</div>")
+    rng = _prince_po_range(S)
+    w(f"</div><p class='prh-note'>県リーグから上がるチームは、各地域の参入戦{e('（' + rng + '）' if rng else '')}で決まります。</p>")
+
+    # ④ 全リーグの順位と行き先
+    w(f"<h3 class='prh-h3'>4. {e(y0)}年の順位と、いまの時点の行き先（全リーグ）</h3>"
+      "<p class='prh-lead'>順位は各リーグの公式順位表（自動更新）です。札の無いチームは、いまの順位なら残留です。</p><div class='prh-grid prh-g2'>")
+    for x in L:
+        stt = ("<span class='prh-st prh-st-f'>全日程終了</span>" if x["finished"]
+               else f"<span class='prh-st prh-st-o'>残り{x['remaining_matches']}試合</span>")
+        w(f"<div class='prh-card'><h4>{c.league(x['name'])}{stt}</h4><ol class='prh-stl'>")
+        for t in x["prev"]:
+            tg = ""
+            if t.get("how") == "playoff":
+                tg = ptag("p", "参入戦へ", t["certainty"])
+            elif t.get("zone") == "down":
+                lb = "県へ降格" if t["to"] == PREF_LEAGUE else ("2部へ" if "2部" in t["to"] else "降格")
+                tg = ptag("d", lb, t["certainty"])
+            elif t.get("zone") == "up":
+                tg = ptag("u", "1部へ", t["certainty"])
+            w(f"<li>{team(t['team'])}<span class='prh-pts'>{t['pts']}</span>{tg}</li>")
+        w("</ol>")
+        if x["joined"]:
+            w(f"<p class='prh-rd'>{e(y1)}年に入ることが決まったチーム</p><ul class='prh-stl'>")
+            for t in x["joined"]:
+                if t.get("from_pref"):
+                    k, lb = "n", f"{t['from_pref']}から昇格"
+                elif t["from"].startswith("プレミア"):
+                    k, lb = "d", "プレミアから"
+                elif "2部" in t["from"]:
+                    k, lb = "u", "2部から"
+                else:
+                    k, lb = "d", "1部から"
+                w(f"<li><b>{team(t['team'])}</b>{tag(k, lb)}</li>")
+            w("</ul>")
+        w("</div>")
+    w("</div><p class='prh-note'>チーム名の右の数字は勝点。全リーグの順位が確定し、参入戦が終わったら、ほかの年と同じ「前の年と次の年を並べる形」に切り替えます。</p>")
+
+
+# 見通しの部分だけで使う CSS（進行中の season を載せるページにだけ足す。確定年のページは今までのまま）
+CSS_PROV = """
+    .prh-tg.prh-pv{background:var(--bg-white)!important;border:1.5px dashed currentColor;padding:0 6px;}
+    .prh-banner{border:2px solid var(--prh-prog-line);border-radius:10px;background:var(--bg-white);padding:10px 14px;margin:14px 0 4px;line-height:1.7;font-size:.92rem;}
+    .prh-banner .prh-sub{white-space:normal;}
+    .prh-blg{margin:8px 0 0;gap:6px 16px;align-items:center;}
+    .prh-st{font-size:.72rem;border-radius:10px;padding:1px 8px;margin-left:8px;font-weight:500;white-space:nowrap;vertical-align:middle;}
+    .prh-st-f{background:var(--prh-u-bg);color:var(--prh-u-fg);}.prh-st-o{background:var(--prh-p-bg);color:var(--prh-p-fg);}
+    .prh-pts{color:var(--text-light);font-size:.76rem;margin-left:4px;}
+    .prh-stl{margin:0;padding-left:1.6em;font-size:.88rem;}.prh-stl li{padding:1px 0;}
+    ul.prh-stl{padding-left:1.1em;}
+    .prh-h4{font-size:.95rem;margin:14px 0 6px;color:var(--text-dark);}
+"""
+
+
+def sec_progress(c, out, prov=None):
+    """進行中の season（status: in_progress）の枠。結果が出るたびに yml を書き足す。
+    prov（いまの順位からの見通し）があれば、確定の事実の下に 1.〜4. を足す。参入戦の出場チームの表は 2. にまとめる。"""
     S = c.S
     w = out.append
     kinds = {"down": ("d", "降格"), "up": ("u", "昇格"), "new": ("n", "県から昇格"), "info": ("p", "参入戦")}
@@ -375,6 +735,11 @@ def sec_progress(c, out):
         w(f"<div class='prh-up-item'><b>{e(u.get('date', ''))}</b><br>{e(u['text'])}</div>")
     w("</div></div>")
 
+    if prov:
+        # 見通しがあるとき：終わった地域の参入戦 → 見通し（出場チームの表は見通しの 2. にまとめる）
+        sec_prince_done(S, out)
+        sec_provisional(c, out, prov)
+        return
     P = S.get("playoff") or {}
     ent = P.get("entrants") or []
     if ent:
@@ -399,6 +764,12 @@ def sec_progress(c, out):
     if P.get("source"):
         w(f"<p class='prh-note'>出典：<a href='{e(P['source'])}' rel='noopener' target='_blank'>{e(P.get('name', 'JFA'))}（JFA）</a></p>")
 
+    sec_prince_done(S, out)
+
+
+def sec_prince_done(S, out):
+    """終わった地域のプリンス参入戦（進行中の season）"""
+    w = out.append
     PP = [R for R in S.get("prince_playoffs") or [] if not R.get("none")]
     if PP:
         w("<h3 class='prh-h3'>終わった地域のプリンス参入戦</h3><div class='prh-grid prh-g2'>")
@@ -553,14 +924,14 @@ def sec_rosters(c, out, prev_year, this_year, relative=True):
     w("</div><p class='prh-note'>PO＝プレミア参入戦（プレーオフ）に出場し、昇格できなかったチーム。</p>")
 
 
-def build_season(S, slug_all=None, relative=True):
+def build_season(S, slug_all=None, relative=True, prov=None):
     c = Ctx(S, slug_all)
     years = str(S.get("id", "")).split("-")
     prev_year, this_year = (years + ["", ""])[:2]
     if is_in_progress(S):
         out = [f"<section class='prh-season prh-prog' id='season-{e(S.get('id', ''))}'>"
                f"<h2 class='prh-h2'><i class='fas fa-hourglass-half'></i> {e(S.get('label', ''))}（進行中）</h2>"]
-        sec_progress(c, out)
+        sec_progress(c, out, prov)
         out.append("</section>")
         return "\n".join(out)
     out = [f"<section class='prh-season' id='season-{e(S.get('id', ''))}'>"
@@ -829,6 +1200,8 @@ def main() -> int:
         return 0
 
     errors = self_check(seasons)
+    # 進行中の season：いまの順位からの見通し（データの食い違いは errors に入る）
+    provs = {S["id"]: build_provisional(S, seasons, errors) for S in seasons if is_in_progress(S)}
     if errors:
         print("[エラー] 昇格・降格まとめの自己点検が合いません。ページは書き換えません：")
         for x in errors:
@@ -861,13 +1234,14 @@ def main() -> int:
     entrance_ids = {S["id"] for S in entrance}
     others = [S for S in done if S["id"] not in entrance_ids]
     pages = []      # (出力先, html)
-    body = "\n".join(build_season(S, slug_all) for S in seasons if S["id"] in entrance_ids)
+    body = "\n".join(build_season(S, slug_all, prov=provs.get(S["id"])) for S in seasons if S["id"] in entrance_ids)
     pages.append((OUTPUT_DIR / "index.html", render_page(
         title, desc, f"{DOMAIN}{PATH}", None,
         "高校サッカー 昇格・降格まとめ",
         "前の年のリーグ最終順位と、次の年の所属チームを並べて、プレミアリーグと9地域のプリンスリーグで起きた入れ替わりを1ページにまとめました。プレミア参入戦（プレーオフ）と、各地域のプリンス参入戦の結果も載せています。",
         year_nav(seasons, entrance_ids, latest["id"]), legend, body,
-        "※前年の順位は各リーグの公式最終順位、プレミア参入戦はJFA公式、プリンス参入戦は地域ごとに記した出典によります。")))
+        "※前年の順位は各リーグの公式最終順位、プレミア参入戦はJFA公式、プリンス参入戦は地域ごとに記した出典によります。",
+        CSS_PROV if any(provs.values()) else "")))
     for S in others:
         y0, y1 = (str(S["id"]).split("-") + ["", ""])[:2]
         t = f"高校サッカー 昇格・降格まとめ {y0}→{y1}｜プレミア・プリンスリーグの入れ替わりとプレーオフ結果"
@@ -889,7 +1263,7 @@ def main() -> int:
     return 0
 
 
-def render_page(title, desc, canon, crumb, h1, lead, years, legend, body, foot):
+def render_page(title, desc, canon, crumb, h1, lead, years, legend, body, foot, extra_css=""):
     if crumb:
         bc = ('<nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span class="breadcrumb__sep">›</span>'
               '<a href="/leagues/">リーグ一覧</a><span class="breadcrumb__sep">›</span>'
@@ -902,7 +1276,7 @@ def render_page(title, desc, canon, crumb, h1, lead, years, legend, body, foot):
             .replace("__TITLE__", e(title)).replace("__DESC__", e(desc))
             .replace("__CANON__", canon)
             .replace("__SCHEMA__", build_schema(title, desc, canon, crumb))
-            .replace("__CSS__", CSS)
+            .replace("__CSS__", CSS + extra_css)
             .replace("__BREADCRUMB__", bc)
             .replace("__H1__", e(h1)).replace("__LEAD__", e(lead))
             .replace("__YEARS__", years)
