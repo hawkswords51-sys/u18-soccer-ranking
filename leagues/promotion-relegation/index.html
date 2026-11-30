@@ -153,16 +153,40 @@
       --prh-p-bg:#45321a;--prh-p-fg:#f3d6a6;--prh-x-bg:#33322e;--prh-x-fg:#d6d4cc;--prh-up-line:#6fae3f;--prh-down-line:#e06a6a;--prh-mv-line:#a3a29a;--prh-prog-line:#d9963a;}}
     @media(max-width:768px){.prh-hero h1{font-size:1.2rem;}.prh-card{padding:10px 10px;}.prh-row{flex-wrap:wrap;}.prh-row>.prh-sub{white-space:normal;}.prh-cols{gap:6px;}.prh-cols ol,.prh-cols ul{font-size:.82rem;}}
 
-    .prh-tg.prh-pv{background:var(--bg-white)!important;border:1.5px dashed currentColor;padding:0 6px;}
-    .prh-banner{border:2px solid var(--prh-prog-line);border-radius:10px;background:var(--bg-white);padding:10px 14px;margin:14px 0 4px;line-height:1.7;font-size:.92rem;}
+    /* 進行中の枠だけの見た目（2026-11-30 Kei「もう少し見やすく、AIっぽくなく」）：
+       影・丸い札・太い枠を減らし、順位表は普通の表＋行き先の色の帯にする */
+    .prh-prog{border:none;border-top:3px solid var(--text-dark);border-radius:0;padding:4px 0 8px;background:transparent;}
+    .prh-prog .prh-h2{color:var(--text-dark);border-bottom:none;margin:12px 0 4px;font-size:1.3rem;}
+    .prh-prog .prh-h3{border-bottom:1px solid var(--border-color);color:var(--text-dark);font-size:1.05rem;margin-top:30px;}
+    .prh-prog .prh-card{box-shadow:none;border-radius:4px;}
+    .prh-prog .prh-up,.prh-prog .prh-down{border-left-width:3px;}
+    .prh-prog .prh-tg{border-radius:3px;font-weight:600;padding:0 5px;}
+    .prh-prog .prh-tg.prh-pv{background:transparent!important;border:1px solid currentColor;padding:0 4px;}
+    .prh-prog .prh-entrow{border-radius:4px;}
+    .prh-banner{border-left:3px solid var(--text-light);background:var(--bg-light,rgba(127,127,127,.08));padding:8px 12px;margin:14px 0 4px;line-height:1.7;font-size:.9rem;}
     .prh-banner .prh-sub{white-space:normal;}
-    .prh-blg{margin:8px 0 0;gap:6px 16px;align-items:center;}
-    .prh-st{font-size:.72rem;border-radius:10px;padding:1px 8px;margin-left:8px;font-weight:500;white-space:nowrap;vertical-align:middle;}
-    .prh-st-f{background:var(--prh-u-bg);color:var(--prh-u-fg);}.prh-st-o{background:var(--prh-p-bg);color:var(--prh-p-fg);}
-    .prh-pts{color:var(--text-light);font-size:.76rem;margin-left:4px;}
-    .prh-stl{margin:0;padding-left:1.6em;font-size:.88rem;}.prh-stl li{padding:1px 0;}
-    ul.prh-stl{padding-left:1.1em;}
+    .prh-blg{margin:6px 0 0;gap:4px 14px;align-items:center;}
+    .prh-st{font-size:.74rem;font-weight:400;color:var(--text-light);margin-left:10px;white-space:nowrap;}
     .prh-h4{font-size:.95rem;margin:14px 0 6px;color:var(--text-dark);}
+    .prh-tcard{padding:10px 12px;}
+    .prh-tbl{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums;}
+    .prh-tbl th{font-size:.72rem;font-weight:400;color:var(--text-light);text-align:left;padding:2px 6px 4px;border-bottom:1px solid var(--border-color);}
+    .prh-tbl td{padding:4px 6px;border-bottom:1px solid var(--border-color);}
+    .prh-tbl tr:last-child td{border-bottom:none;}
+    .prh-tbl .prh-c-rk{width:3.2em;white-space:nowrap;text-align:right;padding-right:8px;color:var(--text-light);border-left:4px solid transparent;}
+    .prh-tbl .prh-c-pt{width:3em;text-align:right;}
+    .prh-tbl .prh-c-to{width:6.2em;font-size:.78rem;white-space:nowrap;}
+    .prh-tbl .prh-c-to small{display:block;font-size:.68rem;color:var(--text-light);line-height:1.2;}
+    .prh-tbl tr.prh-z-u td{background:var(--prh-u-bg);}.prh-tbl tr.prh-z-u .prh-c-rk{border-left-color:var(--prh-up-line);}
+    .prh-tbl tr.prh-z-d td{background:var(--prh-d-bg);}.prh-tbl tr.prh-z-d .prh-c-rk{border-left-color:var(--prh-down-line);}
+    .prh-tbl tr.prh-z-p td{background:var(--prh-p-bg);}.prh-tbl tr.prh-z-p .prh-c-rk{border-left-color:var(--prh-prog-line);}
+    .prh-tbl tr.prh-z-u .prh-c-to{color:var(--prh-u-fg);}.prh-tbl tr.prh-z-d .prh-c-to{color:var(--prh-d-fg);}.prh-tbl tr.prh-z-p .prh-c-to{color:var(--prh-p-fg);}
+    .prh-tbl tr.prh-zp td{background:transparent;}
+    .prh-tbl tr.prh-zp .prh-c-rk{border-left-style:dotted;}
+    .prh-tbl tr:not(.prh-zp) .prh-c-to{font-weight:600;}
+    .prh-join{list-style:none;margin:2px 0 0;padding:0;font-size:.86rem;}
+    .prh-join li{padding:3px 0;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border-color);}
+    .prh-join li:last-child{border-bottom:none;}
 </style>
 </head>
 <body>
@@ -184,7 +208,7 @@
     </section>
     <nav class="prh-years" aria-label="年を選ぶ"><a class="prh-yr prh-ip prh-on" href="/leagues/promotion-relegation/" aria-current="page">2026年→2027年（進行中）</a><a class="prh-yr" href="/leagues/promotion-relegation/2025-2026/">2025年→2026年</a><a class="prh-yr" href="/leagues/promotion-relegation/2024-2025/">2024年→2025年</a><a class="prh-yr" href="/leagues/promotion-relegation/2023-2024/">2023年→2024年</a><a class="prh-yr" href="/leagues/promotion-relegation/2022-2023/">2022年→2023年</a><a class="prh-yr" href="/leagues/promotion-relegation/2021-2022/">2021年→2022年</a></nav>
     <div class="prh-legend"></div>
-    <section class='prh-season prh-prog' id='season-2026-2027'><h2 class='prh-h2'><i class='fas fa-hourglass-half'></i> 2026年 → 2027年（進行中）</h2>
+    <section class='prh-season prh-prog' id='season-2026-2027'><h2 class='prh-h2'>2026年 → 2027年（進行中）</h2>
 <p class='prh-lead'>2026年11月30日時点。結果が出るたびに書き足していきます。リーグごとの最終順位がすべて出そろったら、ほかの年と同じ形（①〜④）にまとめ直します。</p>
 <div class='prh-grid prh-g2'>
 <div class='prh-card'><h4>もう決まったこと</h4>
@@ -216,7 +240,7 @@
 <p class='prh-note'>出典：<a href='https://www.h-prince.com/' rel='noopener' target='_blank'>プリンスリーグ北信越 公式</a></p>
 </div>
 </div>
-<div class='prh-banner'><b>11月30日時点の順位で作った「いまの見通し」です。</b><br><span class='prh-sub'>塗りつぶしの札＝もう決まったこと。点線の札（暫定）＝このままの順位で終わり、通常の枠どおりなら、の見通し。降格するチームの数は、プレミアリーグとの入れ替え結果（12月13日）で変わることがあります。</span><div class='prh-legend prh-blg'><span><span class="prh-tg prh-d">降格</span> 決まり</span><span><span class="prh-tg prh-d prh-pv">降格（暫定）</span> 見通し</span><span><span class="prh-tg prh-p">参入戦へ</span> 出場決定</span><span><span class="prh-tg prh-p prh-pv">参入戦へ（暫定）</span> 出場圏</span></div></div>
+<div class='prh-banner'><b>11月30日時点の順位で作った「いまの見通し」です。</b><br><span class='prh-sub'>塗りつぶしの札＝もう決まったこと。枠線だけの札（暫定）＝このままの順位で終わり、通常の枠どおりなら、の見通し。降格するチームの数は、プレミアリーグとの入れ替え結果（12月13日）で変わることがあります。</span><div class='prh-legend prh-blg'><span><span class="prh-tg prh-d">降格</span> 決まり</span><span><span class="prh-tg prh-d prh-pv">降格（暫定）</span> 見通し</span><span><span class="prh-tg prh-p">参入戦へ</span> 出場決定</span><span><span class="prh-tg prh-p prh-pv">参入戦へ（暫定）</span> 出場圏</span></div></div>
 <h3 class='prh-h3'>1. プレミアリーグの入れ替わり</h3><div class='prh-grid prh-g2'>
 <div class='prh-card prh-down'><h4>プレミアから降格（各リーグ11位・12位の計4チーム）</h4>
 <div class='prh-row'><span><a href="/teams/vegalta-sendai-youth/" class="team-profile-link">ベガルタ仙台<span class="nb">ユース</span></a> <span class="prh-tg prh-d prh-pv">降格圏（暫定）</span></span><span class='prh-sub'>EAST11位（勝点15）</span></div>
@@ -227,7 +251,7 @@
 </div><div class='prh-card prh-up'><h4>プレミアへ昇格（4チーム）</h4>
 <p class='prh-lead'>12月11日・13日のプレミア参入戦（広島）で決まります。出場16チームは下の2.のとおりです。</p>
 </div></div>
-<h3 class='prh-h3'>2. プレミア参入戦（プレーオフ）の出場チーム（13 ／ 16 決定）</h3><p class='prh-lead'>2026年12月11日（金）・13日（日）／広島。16枠のうち13枠が決定。残りは、いまの順位で出場圏にいるチームを点線で示しています。</p><div class='prh-grid prh-g2 prh-ent'>
+<h3 class='prh-h3'>2. プレミア参入戦（プレーオフ）の出場チーム（13 ／ 16 決定）</h3><p class='prh-lead'>2026年12月11日（金）・13日（日）／広島。16枠のうち13枠が決定。残りは、いまの順位で出場圏にいるチームを枠線だけの札（暫定）で示しています。</p><div class='prh-grid prh-g2 prh-ent'>
 <div class='prh-row prh-entrow'><span class='prh-sub'><a href="/leagues/prince-hokkaido/">プリンス北海道</a>（1枠）</span><span class='prh-r'><b><a href="/teams/consadole-sapporo-u18/" class="team-profile-link">北海道コンサドーレ札幌<span class="nb">U-18</span></a></b></span></div>
 <div class='prh-row prh-entrow'><span class='prh-sub'><a href="/leagues/prince-tohoku/">プリンス東北</a>（2枠）</span><span class='prh-r'><b><a href="/teams/shoshi/" class="team-profile-link">尚志</a></b>、<b><a href="/teams/seiwa-gakuen/" class="team-profile-link">聖和学園</a></b></span></div>
 <div class='prh-row prh-entrow'><span class='prh-sub'><a href="/leagues/prince-kanto-1/">プリンス関東1部</a>（3枠）</span><span class='prh-r'><b><a href="/teams/ichiritsu-funabashi/" class="team-profile-link">市立船橋</a></b> <span class="prh-tg prh-p prh-pv"><a href="/teams/jef-united-chiba-u18/" class="team-profile-link">ジェフユナイテッド千葉<span class="nb">U-18</span></a>（暫定）</span> <span class="prh-tg prh-p prh-pv"><a href="/teams/urawa-reds-youth/" class="team-profile-link">浦和レッズ<span class="nb">ユース</span></a>（暫定）</span></span></div>
@@ -288,215 +312,215 @@
 <div class='prh-row'><span><span class="prh-tg prh-d prh-pv">県リーグへ降格（暫定）</span></span><span class='prh-r'><a href="/teams/nagasaki-sokadai/" class="team-profile-link">長崎総科大附</a>、<a href="/teams/tokai-fukuoka/" class="team-profile-link">東海大福岡</a></span></div>
 </div>
 </div><p class='prh-note'>県リーグから上がるチームは、各地域の参入戦（12月12日〜23日）で決まります。</p>
-<h3 class='prh-h3'>4. 2026年の順位と、いまの時点の行き先（全リーグ）</h3><p class='prh-lead'>順位は各リーグの公式順位表（自動更新）です。札の無いチームは、いまの順位なら残留です。</p><div class='prh-grid prh-g2'>
-<div class='prh-card'><h4><a href="/leagues/premier-east/">プレミアEAST</a><span class='prh-st prh-st-o'>各チーム残り2試合</span></h4><ol class='prh-stl'>
-<li><a href="/teams/ryukei-kashiwa/" class="team-profile-link">流通経済大柏</a><span class='prh-pts'>46</span></li>
-<li><a href="/teams/kashima-youth/" class="team-profile-link">鹿島アントラーズ<span class="nb">ユース</span></a><span class='prh-pts'>43</span></li>
-<li><a href="/teams/kashiwa-reysol-u18/" class="team-profile-link">柏レイソル<span class="nb">U-18</span></a><span class='prh-pts'>42</span></li>
-<li><a href="/teams/fc-tokyo-u18/" class="team-profile-link">FC東京<span class="nb">U-18</span></a><span class='prh-pts'>38</span></li>
-<li><a href="/teams/maebashi-ikuei/" class="team-profile-link">前橋育英</a><span class='prh-pts'>31</span></li>
-<li><a href="/teams/aomori-yamada/" class="team-profile-link">青森山田</a><span class='prh-pts'>29</span></li>
-<li><a href="/teams/teikyo-nagaoka/" class="team-profile-link">帝京長岡</a><span class='prh-pts'>26</span></li>
-<li><a href="/teams/tokyo-verdy-youth/" class="team-profile-link">東京ヴェルディ<span class="nb">ユース</span></a><span class='prh-pts'>25</span></li>
-<li><a href="/teams/shohei/" class="team-profile-link">昌平</a><span class='prh-pts'>19</span></li>
-<li><a href="/teams/kawasaki-frontale-u18/" class="team-profile-link">川崎フロンターレ<span class="nb">U-18</span></a><span class='prh-pts'>15</span></li>
-<li><a href="/teams/vegalta-sendai-youth/" class="team-profile-link">ベガルタ仙台<span class="nb">ユース</span></a><span class='prh-pts'>15</span><span class="prh-tg prh-d prh-pv">降格（暫定）</span></li>
-<li><a href="/teams/yokohama-fc-youth/" class="team-profile-link">横浜FC<span class="nb">ユース</span></a><span class='prh-pts'>13</span><span class="prh-tg prh-d prh-pv">降格（暫定）</span></li>
-</ol>
+<h3 class='prh-h3'>4. 2026年の順位と、いまの時点の行き先（全リーグ）</h3><p class='prh-lead'>順位は各リーグの公式順位表（自動更新）です。色の帯が無いチームは、いまの順位なら残留です。</p><div class='prh-grid prh-g2'>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/premier-east/">プレミアEAST</a><span class='prh-st'>各チーム残り2試合</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr><td class='prh-c-rk'>1</td><td><a href="/teams/ryukei-kashiwa/" class="team-profile-link">流通経済大柏</a></td><td class='prh-c-pt'>46</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>2</td><td><a href="/teams/kashima-youth/" class="team-profile-link">鹿島アントラーズ<span class="nb">ユース</span></a></td><td class='prh-c-pt'>43</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>3</td><td><a href="/teams/kashiwa-reysol-u18/" class="team-profile-link">柏レイソル<span class="nb">U-18</span></a></td><td class='prh-c-pt'>42</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/fc-tokyo-u18/" class="team-profile-link">FC東京<span class="nb">U-18</span></a></td><td class='prh-c-pt'>38</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td><a href="/teams/maebashi-ikuei/" class="team-profile-link">前橋育英</a></td><td class='prh-c-pt'>31</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td><a href="/teams/aomori-yamada/" class="team-profile-link">青森山田</a></td><td class='prh-c-pt'>29</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>7</td><td><a href="/teams/teikyo-nagaoka/" class="team-profile-link">帝京長岡</a></td><td class='prh-c-pt'>26</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>8</td><td><a href="/teams/tokyo-verdy-youth/" class="team-profile-link">東京ヴェルディ<span class="nb">ユース</span></a></td><td class='prh-c-pt'>25</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>9</td><td><a href="/teams/shohei/" class="team-profile-link">昌平</a></td><td class='prh-c-pt'>19</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>10</td><td><a href="/teams/kawasaki-frontale-u18/" class="team-profile-link">川崎フロンターレ<span class="nb">U-18</span></a></td><td class='prh-c-pt'>15</td><td class='prh-c-to'></td></tr>
+<tr class='prh-z-d prh-zp'><td class='prh-c-rk'>11</td><td><a href="/teams/vegalta-sendai-youth/" class="team-profile-link">ベガルタ仙台<span class="nb">ユース</span></a></td><td class='prh-c-pt'>15</td><td class='prh-c-to'>降格<small>見通し</small></td></tr>
+<tr class='prh-z-d prh-zp'><td class='prh-c-rk'>12</td><td><a href="/teams/yokohama-fc-youth/" class="team-profile-link">横浜FC<span class="nb">ユース</span></a></td><td class='prh-c-pt'>13</td><td class='prh-c-to'>降格<small>見通し</small></td></tr>
+</tbody></table>
 </div>
-<div class='prh-card'><h4><a href="/leagues/premier-west/">プレミアWEST</a><span class='prh-st prh-st-o'>各チーム残り2試合</span></h4><ol class='prh-stl'>
-<li><a href="/teams/vissel-kobe-u18/" class="team-profile-link">ヴィッセル神戸<span class="nb">U-18</span></a><span class='prh-pts'>42</span></li>
-<li><a href="/teams/sagan-tosu-u18/" class="team-profile-link">サガン鳥栖<span class="nb">U-18</span></a><span class='prh-pts'>39</span></li>
-<li><a href="/teams/nagoya-grampus-u18/" class="team-profile-link">名古屋グランパス<span class="nb">U-18</span></a><span class='prh-pts'>38</span></li>
-<li><a href="/teams/avispa-fukuoka-u18/" class="team-profile-link">アビスパ福岡 <span class="nb">U-18</span></a><span class='prh-pts'>33</span></li>
-<li><a href="/teams/sanfrecce-hiroshima-youth/" class="team-profile-link">サンフレッチェ広島F.C<span class="nb">ユース</span></a><span class='prh-pts'>32</span></li>
-<li><a href="/teams/ohtsu/" class="team-profile-link">大津</a><span class='prh-pts'>31</span></li>
-<li><a href="/teams/yonago-kita/" class="team-profile-link">米子北</a><span class='prh-pts'>27</span></li>
-<li><a href="/teams/gamba-osaka-youth/" class="team-profile-link">ガンバ大阪<span class="nb">ユース</span></a><span class='prh-pts'>27</span></li>
-<li><a href="/teams/kamimura-gakuen/" class="team-profile-link">神村学園</a><span class='prh-pts'>27</span></li>
-<li><a href="/teams/higashiyama/" class="team-profile-link">東山</a><span class='prh-pts'>21</span></li>
-<li><a href="/teams/jubilo-iwata-u18/" class="team-profile-link">ジュビロ磐田<span class="nb">U-18</span></a><span class='prh-pts'>16</span><span class="prh-tg prh-d prh-pv">降格（暫定）</span></li>
-<li><a href="/teams/fagiano-okayama-u18/" class="team-profile-link">ファジアーノ岡山<span class="nb">U-18</span></a><span class='prh-pts'>5</span><span class="prh-tg prh-d">降格</span></li>
-</ol>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/premier-west/">プレミアWEST</a><span class='prh-st'>各チーム残り2試合</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr><td class='prh-c-rk'>1</td><td><a href="/teams/vissel-kobe-u18/" class="team-profile-link">ヴィッセル神戸<span class="nb">U-18</span></a></td><td class='prh-c-pt'>42</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>2</td><td><a href="/teams/sagan-tosu-u18/" class="team-profile-link">サガン鳥栖<span class="nb">U-18</span></a></td><td class='prh-c-pt'>39</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>3</td><td><a href="/teams/nagoya-grampus-u18/" class="team-profile-link">名古屋グランパス<span class="nb">U-18</span></a></td><td class='prh-c-pt'>38</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/avispa-fukuoka-u18/" class="team-profile-link">アビスパ福岡 <span class="nb">U-18</span></a></td><td class='prh-c-pt'>33</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td><a href="/teams/sanfrecce-hiroshima-youth/" class="team-profile-link">サンフレッチェ広島F.C<span class="nb">ユース</span></a></td><td class='prh-c-pt'>32</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td><a href="/teams/ohtsu/" class="team-profile-link">大津</a></td><td class='prh-c-pt'>31</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>7</td><td><a href="/teams/yonago-kita/" class="team-profile-link">米子北</a></td><td class='prh-c-pt'>27</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>8</td><td><a href="/teams/gamba-osaka-youth/" class="team-profile-link">ガンバ大阪<span class="nb">ユース</span></a></td><td class='prh-c-pt'>27</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>9</td><td><a href="/teams/kamimura-gakuen/" class="team-profile-link">神村学園</a></td><td class='prh-c-pt'>27</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>10</td><td><a href="/teams/higashiyama/" class="team-profile-link">東山</a></td><td class='prh-c-pt'>21</td><td class='prh-c-to'></td></tr>
+<tr class='prh-z-d prh-zp'><td class='prh-c-rk'>11</td><td><a href="/teams/jubilo-iwata-u18/" class="team-profile-link">ジュビロ磐田<span class="nb">U-18</span></a></td><td class='prh-c-pt'>16</td><td class='prh-c-to'>降格<small>見通し</small></td></tr>
+<tr class='prh-z-d'><td class='prh-c-rk'>12</td><td><a href="/teams/fagiano-okayama-u18/" class="team-profile-link">ファジアーノ岡山<span class="nb">U-18</span></a></td><td class='prh-c-pt'>5</td><td class='prh-c-to'>降格</td></tr>
+</tbody></table>
 </div>
-<div class='prh-card'><h4><a href="/leagues/prince-hokkaido/">プリンス北海道</a><span class='prh-st prh-st-f'>全日程終了</span></h4><ol class='prh-stl'>
-<li><a href="/teams/consadole-sapporo-u18/" class="team-profile-link">北海道コンサドーレ札幌<span class="nb">U-18</span></a><span class='prh-pts'>34</span><span class="prh-tg prh-p">参入戦へ</span></li>
-<li><a href="/teams/asahikawa-jitsugyo/" class="team-profile-link">旭川実</a><span class='prh-pts'>27</span></li>
-<li><a href="/teams/sapporo-otani/" class="team-profile-link">札幌大谷</a><span class='prh-pts'>25</span></li>
-<li><a href="/teams/sapporo-kosei/" class="team-profile-link">札幌光星</a><span class='prh-pts'>21</span></li>
-<li><a href="/teams/hokusho/" class="team-profile-link">北照</a><span class='prh-pts'>19</span></li>
-<li><a href="/teams/hokkaido-otani-muroran/" class="team-profile-link">北海道大谷室蘭</a><span class='prh-pts'>17</span></li>
-<li><a href="/teams/hokkai/" class="team-profile-link">北海</a><span class='prh-pts'>11</span><span class="prh-tg prh-d">県へ降格</span></li>
-<li><a href="/teams/obihiro-kita/" class="team-profile-link">帯広北</a><span class='prh-pts'>4</span><span class="prh-tg prh-d">県へ降格</span></li>
-</ol>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/prince-hokkaido/">プリンス北海道</a><span class='prh-st'>全日程終了</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr class='prh-z-p'><td class='prh-c-rk'>1</td><td><a href="/teams/consadole-sapporo-u18/" class="team-profile-link">北海道コンサドーレ札幌<span class="nb">U-18</span></a></td><td class='prh-c-pt'>34</td><td class='prh-c-to'>参入戦</td></tr>
+<tr><td class='prh-c-rk'>2</td><td><a href="/teams/asahikawa-jitsugyo/" class="team-profile-link">旭川実</a></td><td class='prh-c-pt'>27</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>3</td><td><a href="/teams/sapporo-otani/" class="team-profile-link">札幌大谷</a></td><td class='prh-c-pt'>25</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/sapporo-kosei/" class="team-profile-link">札幌光星</a></td><td class='prh-c-pt'>21</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td><a href="/teams/hokusho/" class="team-profile-link">北照</a></td><td class='prh-c-pt'>19</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td><a href="/teams/hokkaido-otani-muroran/" class="team-profile-link">北海道大谷室蘭</a></td><td class='prh-c-pt'>17</td><td class='prh-c-to'></td></tr>
+<tr class='prh-z-d'><td class='prh-c-rk'>7</td><td><a href="/teams/hokkai/" class="team-profile-link">北海</a></td><td class='prh-c-pt'>11</td><td class='prh-c-to'>県リーグ</td></tr>
+<tr class='prh-z-d'><td class='prh-c-rk'>8</td><td><a href="/teams/obihiro-kita/" class="team-profile-link">帯広北</a></td><td class='prh-c-pt'>4</td><td class='prh-c-to'>県リーグ</td></tr>
+</tbody></table>
 </div>
-<div class='prh-card'><h4><a href="/leagues/prince-tohoku/">プリンス東北</a><span class='prh-st prh-st-o'>2チームが残り1試合</span></h4><ol class='prh-stl'>
-<li><a href="/teams/shoshi/" class="team-profile-link">尚志</a><span class='prh-pts'>49</span><span class="prh-tg prh-p">参入戦へ</span></li>
-<li>青森山田セカンド<span class='prh-pts'>41</span></li>
-<li><a href="/teams/seiwa-gakuen/" class="team-profile-link">聖和学園</a><span class='prh-pts'>32</span><span class="prh-tg prh-p">参入戦へ</span></li>
-<li><a href="/teams/montedio-yamagata-youth/" class="team-profile-link">モンテディオ山形<span class="nb">ユース</span></a><span class='prh-pts'>32</span></li>
-<li><a href="/teams/tohoku-gakuin/" class="team-profile-link">東北学院</a><span class='prh-pts'>24</span></li>
-<li><a href="/teams/teikyo-asaka/" class="team-profile-link">帝京安積</a><span class='prh-pts'>23</span></li>
-<li><a href="/teams/senshu-kitakami/" class="team-profile-link">専大北上</a><span class='prh-pts'>22</span></li>
-<li><a href="/teams/blaublitz-akita-u18/" class="team-profile-link">ブラウブリッツ秋田<span class="nb">U-18</span></a><span class='prh-pts'>20</span></li>
-<li><a href="/teams/gakuho-ishikawa/" class="team-profile-link">学法石川</a><span class='prh-pts'>8</span><span class="prh-tg prh-d prh-pv">県へ降格（暫定）</span></li>
-<li><a href="/teams/morioka-shogyo/" class="team-profile-link">盛岡商</a><span class='prh-pts'>3</span><span class="prh-tg prh-d prh-pv">県へ降格（暫定）</span></li>
-</ol>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/prince-tohoku/">プリンス東北</a><span class='prh-st'>2チームが残り1試合</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr class='prh-z-p'><td class='prh-c-rk'>1</td><td><a href="/teams/shoshi/" class="team-profile-link">尚志</a></td><td class='prh-c-pt'>49</td><td class='prh-c-to'>参入戦</td></tr>
+<tr><td class='prh-c-rk'>2</td><td>青森山田セカンド</td><td class='prh-c-pt'>41</td><td class='prh-c-to'></td></tr>
+<tr class='prh-z-p'><td class='prh-c-rk'>3</td><td><a href="/teams/seiwa-gakuen/" class="team-profile-link">聖和学園</a></td><td class='prh-c-pt'>32</td><td class='prh-c-to'>参入戦</td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/montedio-yamagata-youth/" class="team-profile-link">モンテディオ山形<span class="nb">ユース</span></a></td><td class='prh-c-pt'>32</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td><a href="/teams/tohoku-gakuin/" class="team-profile-link">東北学院</a></td><td class='prh-c-pt'>24</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td><a href="/teams/teikyo-asaka/" class="team-profile-link">帝京安積</a></td><td class='prh-c-pt'>23</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>7</td><td><a href="/teams/senshu-kitakami/" class="team-profile-link">専大北上</a></td><td class='prh-c-pt'>22</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>8</td><td><a href="/teams/blaublitz-akita-u18/" class="team-profile-link">ブラウブリッツ秋田<span class="nb">U-18</span></a></td><td class='prh-c-pt'>20</td><td class='prh-c-to'></td></tr>
+<tr class='prh-z-d prh-zp'><td class='prh-c-rk'>9</td><td><a href="/teams/gakuho-ishikawa/" class="team-profile-link">学法石川</a></td><td class='prh-c-pt'>8</td><td class='prh-c-to'>県リーグ<small>見通し</small></td></tr>
+<tr class='prh-z-d prh-zp'><td class='prh-c-rk'>10</td><td><a href="/teams/morioka-shogyo/" class="team-profile-link">盛岡商</a></td><td class='prh-c-pt'>3</td><td class='prh-c-to'>県リーグ<small>見通し</small></td></tr>
+</tbody></table>
 </div>
-<div class='prh-card'><h4><a href="/leagues/prince-kanto-1/">プリンス関東1部</a><span class='prh-st prh-st-o'>各チーム残り1試合</span></h4><ol class='prh-stl'>
-<li><a href="/teams/ichiritsu-funabashi/" class="team-profile-link">市立船橋</a><span class='prh-pts'>36</span><span class="prh-tg prh-p">参入戦へ</span></li>
-<li><a href="/teams/jef-united-chiba-u18/" class="team-profile-link">ジェフユナイテッド千葉<span class="nb">U-18</span></a><span class='prh-pts'>29</span><span class="prh-tg prh-p prh-pv">参入戦へ（暫定）</span></li>
-<li><a href="/teams/urawa-reds-youth/" class="team-profile-link">浦和レッズ<span class="nb">ユース</span></a><span class='prh-pts'>27</span><span class="prh-tg prh-p prh-pv">参入戦へ（暫定）</span></li>
-<li><a href="/teams/yamanashi-gakuin/" class="team-profile-link">山梨学院高等学校</a><span class='prh-pts'>26</span></li>
-<li>流通経済大柏(B)<span class='prh-pts'>24</span></li>
-<li><a href="/teams/toin-gakuen/" class="team-profile-link">桐蔭学園</a><span class='prh-pts'>23</span></li>
-<li><a href="/teams/ventforet-kofu-u18/" class="team-profile-link">ヴァンフォーレ甲府<span class="nb">U-18</span></a><span class='prh-pts'>23</span></li>
-<li><a href="/teams/teikyo/" class="team-profile-link">帝京</a><span class='prh-pts'>21</span></li>
-<li><a href="/teams/rb-omiya-ardija-u18/" class="team-profile-link">RB大宮アルディージャ<span class="nb">U18</span></a><span class='prh-pts'>20</span></li>
-<li><a href="/teams/kiryu-daiichi/" class="team-profile-link">桐生第一</a><span class='prh-pts'>11</span></li>
-</ol>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/prince-kanto-1/">プリンス関東1部</a><span class='prh-st'>各チーム残り1試合</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr class='prh-z-p'><td class='prh-c-rk'>1</td><td><a href="/teams/ichiritsu-funabashi/" class="team-profile-link">市立船橋</a></td><td class='prh-c-pt'>36</td><td class='prh-c-to'>参入戦</td></tr>
+<tr class='prh-z-p prh-zp'><td class='prh-c-rk'>2</td><td><a href="/teams/jef-united-chiba-u18/" class="team-profile-link">ジェフユナイテッド千葉<span class="nb">U-18</span></a></td><td class='prh-c-pt'>29</td><td class='prh-c-to'>参入戦<small>見通し</small></td></tr>
+<tr class='prh-z-p prh-zp'><td class='prh-c-rk'>3</td><td><a href="/teams/urawa-reds-youth/" class="team-profile-link">浦和レッズ<span class="nb">ユース</span></a></td><td class='prh-c-pt'>27</td><td class='prh-c-to'>参入戦<small>見通し</small></td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/yamanashi-gakuin/" class="team-profile-link">山梨学院高等学校</a></td><td class='prh-c-pt'>26</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td>流通経済大柏(B)</td><td class='prh-c-pt'>24</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td><a href="/teams/toin-gakuen/" class="team-profile-link">桐蔭学園</a></td><td class='prh-c-pt'>23</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>7</td><td><a href="/teams/ventforet-kofu-u18/" class="team-profile-link">ヴァンフォーレ甲府<span class="nb">U-18</span></a></td><td class='prh-c-pt'>23</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>8</td><td><a href="/teams/teikyo/" class="team-profile-link">帝京</a></td><td class='prh-c-pt'>21</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>9</td><td><a href="/teams/rb-omiya-ardija-u18/" class="team-profile-link">RB大宮アルディージャ<span class="nb">U18</span></a></td><td class='prh-c-pt'>20</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>10</td><td><a href="/teams/kiryu-daiichi/" class="team-profile-link">桐生第一</a></td><td class='prh-c-pt'>11</td><td class='prh-c-to'></td></tr>
+</tbody></table>
 </div>
-<div class='prh-card'><h4><a href="/leagues/prince-kanto-2/">プリンス関東2部</a><span class='prh-st prh-st-o'>各チーム残り1試合</span></h4><ol class='prh-stl'>
-<li><a href="/teams/machida-zelvia-youth/" class="team-profile-link">FC町田ゼルビア<span class="nb">ユース</span></a><span class='prh-pts'>33</span><span class="prh-tg prh-u prh-pv">1部へ（暫定）</span></li>
-<li><a href="/teams/yokohama-fm-youth/" class="team-profile-link">横浜F・マリノス<span class="nb">ユース</span></a><span class='prh-pts'>30</span><span class="prh-tg prh-u prh-pv">1部へ（暫定）</span></li>
-<li><a href="/teams/toko-gakuen/" class="team-profile-link">桐光学園</a><span class='prh-pts'>30</span></li>
-<li><a href="/teams/yaita-chuo/" class="team-profile-link">矢板中央</a><span class='prh-pts'>27</span></li>
-<li>鹿島アントラーズ<span class="nb">ユース</span>B<span class='prh-pts'>26</span></li>
-<li><a href="/teams/nittaidai-kashiwa/" class="team-profile-link">日体大柏</a><span class='prh-pts'>25</span></li>
-<li><a href="/teams/seibudai/" class="team-profile-link">西武台</a><span class='prh-pts'>23</span></li>
-<li><a href="/teams/nichidai-fujisawa/" class="team-profile-link">日大藤沢</a><span class='prh-pts'>21</span></li>
-<li><a href="/teams/kashima-gakuen/" class="team-profile-link">鹿島学園</a><span class='prh-pts'>13</span></li>
-<li><a href="/teams/tochigi-sc-u18/" class="team-profile-link">栃木SC <span class="nb">U-18</span></a><span class='prh-pts'>13</span></li>
-</ol>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/prince-kanto-2/">プリンス関東2部</a><span class='prh-st'>各チーム残り1試合</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr class='prh-z-u prh-zp'><td class='prh-c-rk'>1</td><td><a href="/teams/machida-zelvia-youth/" class="team-profile-link">FC町田ゼルビア<span class="nb">ユース</span></a></td><td class='prh-c-pt'>33</td><td class='prh-c-to'>1部<small>見通し</small></td></tr>
+<tr class='prh-z-u prh-zp'><td class='prh-c-rk'>2</td><td><a href="/teams/yokohama-fm-youth/" class="team-profile-link">横浜F・マリノス<span class="nb">ユース</span></a></td><td class='prh-c-pt'>30</td><td class='prh-c-to'>1部<small>見通し</small></td></tr>
+<tr><td class='prh-c-rk'>3</td><td><a href="/teams/toko-gakuen/" class="team-profile-link">桐光学園</a></td><td class='prh-c-pt'>30</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/yaita-chuo/" class="team-profile-link">矢板中央</a></td><td class='prh-c-pt'>27</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td>鹿島アントラーズ<span class="nb">ユース</span>B</td><td class='prh-c-pt'>26</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td><a href="/teams/nittaidai-kashiwa/" class="team-profile-link">日体大柏</a></td><td class='prh-c-pt'>25</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>7</td><td><a href="/teams/seibudai/" class="team-profile-link">西武台</a></td><td class='prh-c-pt'>23</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>8</td><td><a href="/teams/nichidai-fujisawa/" class="team-profile-link">日大藤沢</a></td><td class='prh-c-pt'>21</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>9</td><td><a href="/teams/kashima-gakuen/" class="team-profile-link">鹿島学園</a></td><td class='prh-c-pt'>13</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>10</td><td><a href="/teams/tochigi-sc-u18/" class="team-profile-link">栃木SC <span class="nb">U-18</span></a></td><td class='prh-c-pt'>13</td><td class='prh-c-to'></td></tr>
+</tbody></table>
 </div>
-<div class='prh-card'><h4><a href="/leagues/prince-hokushinetsu-1/">プリンス北信越1部</a><span class='prh-st prh-st-f'>全日程終了</span></h4><ol class='prh-stl'>
-<li><a href="/teams/seiryo/" class="team-profile-link">星稜</a><span class='prh-pts'>31</span><span class="prh-tg prh-p">参入戦へ</span></li>
-<li><a href="/teams/matsumoto-yamaga-u18/" class="team-profile-link">松本山雅FC <span class="nb">U-18</span></a><span class='prh-pts'>31</span></li>
-<li><a href="/teams/toyama-daiichi/" class="team-profile-link">富山第一</a><span class='prh-pts'>28</span></li>
-<li><a href="/teams/albirex-niigata-u18/" class="team-profile-link">アルビレックス新潟<span class="nb">U-18</span></a><span class='prh-pts'>28</span></li>
-<li><a href="/teams/matsumoto-kokusai/" class="team-profile-link">松本国際</a><span class='prh-pts'>28</span></li>
-<li><a href="/teams/joetsu/" class="team-profile-link">上越</a><span class='prh-pts'>26</span></li>
-<li><a href="/teams/nihon-bunri/" class="team-profile-link">日本文理</a><span class='prh-pts'>24</span></li>
-<li>帝京長岡<span class="nb">2nd</span><span class='prh-pts'>16</span></li>
-<li><a href="/teams/ohtori-gakuen/" class="team-profile-link">鵬学園</a><span class='prh-pts'>15</span><span class="prh-tg prh-d">2部へ</span></li>
-<li><a href="/teams/kataller-toyama-u18/" class="team-profile-link">カターレ富山<span class="nb">U-18</span></a><span class='prh-pts'>14</span><span class="prh-tg prh-d">2部へ</span></li>
-</ol>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/prince-hokushinetsu-1/">プリンス北信越1部</a><span class='prh-st'>全日程終了</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr class='prh-z-p'><td class='prh-c-rk'>1</td><td><a href="/teams/seiryo/" class="team-profile-link">星稜</a></td><td class='prh-c-pt'>31</td><td class='prh-c-to'>参入戦</td></tr>
+<tr><td class='prh-c-rk'>2</td><td><a href="/teams/matsumoto-yamaga-u18/" class="team-profile-link">松本山雅FC <span class="nb">U-18</span></a></td><td class='prh-c-pt'>31</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>3</td><td><a href="/teams/toyama-daiichi/" class="team-profile-link">富山第一</a></td><td class='prh-c-pt'>28</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/albirex-niigata-u18/" class="team-profile-link">アルビレックス新潟<span class="nb">U-18</span></a></td><td class='prh-c-pt'>28</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td><a href="/teams/matsumoto-kokusai/" class="team-profile-link">松本国際</a></td><td class='prh-c-pt'>28</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td><a href="/teams/joetsu/" class="team-profile-link">上越</a></td><td class='prh-c-pt'>26</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>7</td><td><a href="/teams/nihon-bunri/" class="team-profile-link">日本文理</a></td><td class='prh-c-pt'>24</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>8</td><td>帝京長岡<span class="nb">2nd</span></td><td class='prh-c-pt'>16</td><td class='prh-c-to'></td></tr>
+<tr class='prh-z-d'><td class='prh-c-rk'>9</td><td><a href="/teams/ohtori-gakuen/" class="team-profile-link">鵬学園</a></td><td class='prh-c-pt'>15</td><td class='prh-c-to'>2部</td></tr>
+<tr class='prh-z-d'><td class='prh-c-rk'>10</td><td><a href="/teams/kataller-toyama-u18/" class="team-profile-link">カターレ富山<span class="nb">U-18</span></a></td><td class='prh-c-pt'>14</td><td class='prh-c-to'>2部</td></tr>
+</tbody></table>
 </div>
-<div class='prh-card'><h4><a href="/leagues/prince-hokushinetsu-2/">プリンス北信越2部</a><span class='prh-st prh-st-f'>全日程終了</span></h4><ol class='prh-stl'>
-<li><a href="/teams/niigata-meikun/" class="team-profile-link">新潟明訓</a><span class='prh-pts'>36</span><span class="prh-tg prh-u prh-pv">1部へ（暫定）</span></li>
-<li><a href="/teams/kanazawa-gakuin/" class="team-profile-link">金沢学院大附</a><span class='prh-pts'>34</span><span class="prh-tg prh-u prh-pv">1部へ（暫定）</span></li>
-<li><a href="/teams/zweigen-kanazawa-u18/" class="team-profile-link">ツエーゲン金沢<span class="nb">U-18</span></a><span class='prh-pts'>24</span></li>
-<li><a href="/teams/maruoka/" class="team-profile-link">丸岡</a><span class='prh-pts'>22</span></li>
-<li><a href="/teams/hokuetsu/" class="team-profile-link">北越</a><span class='prh-pts'>14</span></li>
-<li><a href="/teams/kaishi-gakuen-jsc/" class="team-profile-link">開志学園JSC</a><span class='prh-pts'>12</span></li>
-<li>日本文理<span class="nb">2nd</span><span class='prh-pts'>10</span><span class="prh-tg prh-d">県へ降格</span></li>
-<li><a href="/teams/ac-nagano-parceiro-u18/" class="team-profile-link">AC長野パルセイロ<span class="nb">U-18</span></a><span class='prh-pts'>6</span><span class="prh-tg prh-d">県へ降格</span></li>
-</ol>
-<p class='prh-rd'>2027年に入ることが決まったチーム</p><ul class='prh-stl'>
-<li><b>新潟明訓<span class="nb">2nd</span></b><span class="prh-tg prh-n">新潟から昇格</span></li>
-<li><b><a href="/teams/ichiritsu-nagano/" class="team-profile-link">市立長野</a></b><span class="prh-tg prh-n">長野から昇格</span></li>
-<li><b><a href="/teams/ohtori-gakuen/" class="team-profile-link">鵬学園</a></b><span class="prh-tg prh-d">1部から</span></li>
-<li><b><a href="/teams/kataller-toyama-u18/" class="team-profile-link">カターレ富山<span class="nb">U-18</span></a></b><span class="prh-tg prh-d">1部から</span></li>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/prince-hokushinetsu-2/">プリンス北信越2部</a><span class='prh-st'>全日程終了</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr class='prh-z-u prh-zp'><td class='prh-c-rk'>1</td><td><a href="/teams/niigata-meikun/" class="team-profile-link">新潟明訓</a></td><td class='prh-c-pt'>36</td><td class='prh-c-to'>1部<small>見通し</small></td></tr>
+<tr class='prh-z-u prh-zp'><td class='prh-c-rk'>2</td><td><a href="/teams/kanazawa-gakuin/" class="team-profile-link">金沢学院大附</a></td><td class='prh-c-pt'>34</td><td class='prh-c-to'>1部<small>見通し</small></td></tr>
+<tr><td class='prh-c-rk'>3</td><td><a href="/teams/zweigen-kanazawa-u18/" class="team-profile-link">ツエーゲン金沢<span class="nb">U-18</span></a></td><td class='prh-c-pt'>24</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/maruoka/" class="team-profile-link">丸岡</a></td><td class='prh-c-pt'>22</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td><a href="/teams/hokuetsu/" class="team-profile-link">北越</a></td><td class='prh-c-pt'>14</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td><a href="/teams/kaishi-gakuen-jsc/" class="team-profile-link">開志学園JSC</a></td><td class='prh-c-pt'>12</td><td class='prh-c-to'></td></tr>
+<tr class='prh-z-d'><td class='prh-c-rk'>7</td><td>日本文理<span class="nb">2nd</span></td><td class='prh-c-pt'>10</td><td class='prh-c-to'>県リーグ</td></tr>
+<tr class='prh-z-d'><td class='prh-c-rk'>8</td><td><a href="/teams/ac-nagano-parceiro-u18/" class="team-profile-link">AC長野パルセイロ<span class="nb">U-18</span></a></td><td class='prh-c-pt'>6</td><td class='prh-c-to'>県リーグ</td></tr>
+</tbody></table>
+<p class='prh-rd'>2027年に入ることが決まったチーム</p><ul class='prh-join'>
+<li>新潟明訓<span class="nb">2nd</span><span class='prh-sub'>新潟から昇格</span></li>
+<li><a href="/teams/ichiritsu-nagano/" class="team-profile-link">市立長野</a><span class='prh-sub'>長野から昇格</span></li>
+<li><a href="/teams/ohtori-gakuen/" class="team-profile-link">鵬学園</a><span class='prh-sub'>1部から降格</span></li>
+<li><a href="/teams/kataller-toyama-u18/" class="team-profile-link">カターレ富山<span class="nb">U-18</span></a><span class='prh-sub'>1部から降格</span></li>
 </ul>
 </div>
-<div class='prh-card'><h4><a href="/leagues/prince-tokai/">プリンス東海</a><span class='prh-st prh-st-o'>各チーム残り1試合</span></h4><ol class='prh-stl'>
-<li><a href="/teams/shizuoka-gakuen/" class="team-profile-link">静岡学園</a><span class='prh-pts'>43</span><span class="prh-tg prh-p">参入戦へ</span></li>
-<li><a href="/teams/shimizu-s-pulse-youth/" class="team-profile-link">清水エスパルス<span class="nb">ユース</span></a><span class='prh-pts'>33</span><span class="prh-tg prh-p">参入戦へ</span></li>
-<li><a href="/teams/teikyo-kani/" class="team-profile-link">帝京大学可児</a><span class='prh-pts'>28</span></li>
-<li><a href="/teams/hamamatsu-kaiseikan/" class="team-profile-link">浜松開誠館</a><span class='prh-pts'>27</span></li>
-<li><a href="/teams/fujieda-higashi/" class="team-profile-link">藤枝東</a><span class='prh-pts'>27</span></li>
-<li><a href="/teams/tokai-shizuoka-shoyo/" class="team-profile-link">東海大翔洋</a><span class='prh-pts'>27</span></li>
-<li><a href="/teams/fujieda-meisei/" class="team-profile-link">藤枝明誠</a><span class='prh-pts'>19</span></li>
-<li><a href="/teams/mie/" class="team-profile-link">三重</a><span class='prh-pts'>14</span></li>
-<li><a href="/teams/fuji-ichiritsu/" class="team-profile-link">富士市立</a><span class='prh-pts'>13</span><span class="prh-tg prh-d prh-pv">県へ降格（暫定）</span></li>
-<li><a href="/teams/aikodai-meiden/" class="team-profile-link">愛工大名電</a><span class='prh-pts'>9</span><span class="prh-tg prh-d prh-pv">県へ降格（暫定）</span></li>
-</ol>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/prince-tokai/">プリンス東海</a><span class='prh-st'>各チーム残り1試合</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr class='prh-z-p'><td class='prh-c-rk'>1</td><td><a href="/teams/shizuoka-gakuen/" class="team-profile-link">静岡学園</a></td><td class='prh-c-pt'>43</td><td class='prh-c-to'>参入戦</td></tr>
+<tr class='prh-z-p'><td class='prh-c-rk'>2</td><td><a href="/teams/shimizu-s-pulse-youth/" class="team-profile-link">清水エスパルス<span class="nb">ユース</span></a></td><td class='prh-c-pt'>33</td><td class='prh-c-to'>参入戦</td></tr>
+<tr><td class='prh-c-rk'>3</td><td><a href="/teams/teikyo-kani/" class="team-profile-link">帝京大学可児</a></td><td class='prh-c-pt'>28</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/hamamatsu-kaiseikan/" class="team-profile-link">浜松開誠館</a></td><td class='prh-c-pt'>27</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td><a href="/teams/fujieda-higashi/" class="team-profile-link">藤枝東</a></td><td class='prh-c-pt'>27</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td><a href="/teams/tokai-shizuoka-shoyo/" class="team-profile-link">東海大翔洋</a></td><td class='prh-c-pt'>27</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>7</td><td><a href="/teams/fujieda-meisei/" class="team-profile-link">藤枝明誠</a></td><td class='prh-c-pt'>19</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>8</td><td><a href="/teams/mie/" class="team-profile-link">三重</a></td><td class='prh-c-pt'>14</td><td class='prh-c-to'></td></tr>
+<tr class='prh-z-d prh-zp'><td class='prh-c-rk'>9</td><td><a href="/teams/fuji-ichiritsu/" class="team-profile-link">富士市立</a></td><td class='prh-c-pt'>13</td><td class='prh-c-to'>県リーグ<small>見通し</small></td></tr>
+<tr class='prh-z-d prh-zp'><td class='prh-c-rk'>10</td><td><a href="/teams/aikodai-meiden/" class="team-profile-link">愛工大名電</a></td><td class='prh-c-pt'>9</td><td class='prh-c-to'>県リーグ<small>見通し</small></td></tr>
+</tbody></table>
 </div>
-<div class='prh-card'><h4><a href="/leagues/prince-kansai-1/">プリンス関西1部</a><span class='prh-st prh-st-o'>各チーム残り1試合</span></h4><ol class='prh-stl'>
-<li><a href="/teams/cerezo-osaka-u18/" class="team-profile-link">セレッソ大阪<span class="nb">U-18</span></a><span class='prh-pts'>38</span><span class="prh-tg prh-p">参入戦へ</span></li>
-<li><a href="/teams/kyoto-sanga-u18/" class="team-profile-link">京都サンガ<span class="nb">F.C.</span></a><span class='prh-pts'>34</span><span class="prh-tg prh-p prh-pv">参入戦へ（暫定）</span></li>
-<li><a href="/teams/riseisha/" class="team-profile-link">履正社</a><span class='prh-pts'>32</span></li>
-<li><a href="/teams/kyoto-tachibana/" class="team-profile-link">京都橘</a><span class='prh-pts'>29</span></li>
-<li><a href="/teams/omi/" class="team-profile-link">近江</a><span class='prh-pts'>27</span></li>
-<li><a href="/teams/hannan-daiko/" class="team-profile-link">阪南大高</a><span class='prh-pts'>20</span></li>
-<li><a href="/teams/kobe-koryo/" class="team-profile-link">神戸弘陵</a><span class='prh-pts'>17</span></li>
-<li><a href="/teams/osaka-sandai-fuzoku/" class="team-profile-link">産大附属</a><span class='prh-pts'>16</span></li>
-<li><a href="/teams/kokoku/" class="team-profile-link">興國</a><span class='prh-pts'>13</span></li>
-<li><a href="/teams/sanda-gakuen/" class="team-profile-link">三田学園</a><span class='prh-pts'>12</span></li>
-</ol>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/prince-kansai-1/">プリンス関西1部</a><span class='prh-st'>各チーム残り1試合</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr class='prh-z-p'><td class='prh-c-rk'>1</td><td><a href="/teams/cerezo-osaka-u18/" class="team-profile-link">セレッソ大阪<span class="nb">U-18</span></a></td><td class='prh-c-pt'>38</td><td class='prh-c-to'>参入戦</td></tr>
+<tr class='prh-z-p prh-zp'><td class='prh-c-rk'>2</td><td><a href="/teams/kyoto-sanga-u18/" class="team-profile-link">京都サンガ<span class="nb">F.C.</span></a></td><td class='prh-c-pt'>34</td><td class='prh-c-to'>参入戦<small>見通し</small></td></tr>
+<tr><td class='prh-c-rk'>3</td><td><a href="/teams/riseisha/" class="team-profile-link">履正社</a></td><td class='prh-c-pt'>32</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/kyoto-tachibana/" class="team-profile-link">京都橘</a></td><td class='prh-c-pt'>29</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td><a href="/teams/omi/" class="team-profile-link">近江</a></td><td class='prh-c-pt'>27</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td><a href="/teams/hannan-daiko/" class="team-profile-link">阪南大高</a></td><td class='prh-c-pt'>20</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>7</td><td><a href="/teams/kobe-koryo/" class="team-profile-link">神戸弘陵</a></td><td class='prh-c-pt'>17</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>8</td><td><a href="/teams/osaka-sandai-fuzoku/" class="team-profile-link">産大附属</a></td><td class='prh-c-pt'>16</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>9</td><td><a href="/teams/kokoku/" class="team-profile-link">興國</a></td><td class='prh-c-pt'>13</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>10</td><td><a href="/teams/sanda-gakuen/" class="team-profile-link">三田学園</a></td><td class='prh-c-pt'>12</td><td class='prh-c-to'></td></tr>
+</tbody></table>
 </div>
-<div class='prh-card'><h4><a href="/leagues/prince-kansai-2/">プリンス関西2部</a><span class='prh-st prh-st-o'>各チーム残り1試合</span></h4><ol class='prh-stl'>
-<li><a href="/teams/tokai-gyosei/" class="team-profile-link">東海大仰星</a><span class='prh-pts'>39</span></li>
-<li>京都橘(B)<span class='prh-pts'>35</span></li>
-<li><a href="/teams/takigawa-daini/" class="team-profile-link">滝川第二</a><span class='prh-pts'>33</span></li>
-<li><a href="/teams/konko-osaka/" class="team-profile-link">金光大阪</a><span class='prh-pts'>30</span></li>
-<li><a href="/teams/osaka-toin/" class="team-profile-link">大阪桐蔭</a><span class='prh-pts'>28</span></li>
-<li><a href="/teams/kandai-hokuyo/" class="team-profile-link">関大北陽</a><span class='prh-pts'>22</span></li>
-<li>近江(B)<span class='prh-pts'>19</span></li>
-<li><a href="/teams/kyoto-kyoei/" class="team-profile-link">京都共栄</a><span class='prh-pts'>15</span></li>
-<li>ヴィッセル神戸<span class="nb">U-18</span>(B)<span class='prh-pts'>14</span></li>
-<li><a href="/teams/kwansei-gakuin/" class="team-profile-link">関西学院</a><span class='prh-pts'>6</span></li>
-</ol>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/prince-kansai-2/">プリンス関西2部</a><span class='prh-st'>各チーム残り1試合</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr><td class='prh-c-rk'>1</td><td><a href="/teams/tokai-gyosei/" class="team-profile-link">東海大仰星</a></td><td class='prh-c-pt'>39</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>2</td><td>京都橘(B)</td><td class='prh-c-pt'>35</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>3</td><td><a href="/teams/takigawa-daini/" class="team-profile-link">滝川第二</a></td><td class='prh-c-pt'>33</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/konko-osaka/" class="team-profile-link">金光大阪</a></td><td class='prh-c-pt'>30</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td><a href="/teams/osaka-toin/" class="team-profile-link">大阪桐蔭</a></td><td class='prh-c-pt'>28</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td><a href="/teams/kandai-hokuyo/" class="team-profile-link">関大北陽</a></td><td class='prh-c-pt'>22</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>7</td><td>近江(B)</td><td class='prh-c-pt'>19</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>8</td><td><a href="/teams/kyoto-kyoei/" class="team-profile-link">京都共栄</a></td><td class='prh-c-pt'>15</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>9</td><td>ヴィッセル神戸<span class="nb">U-18</span>(B)</td><td class='prh-c-pt'>14</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>10</td><td><a href="/teams/kwansei-gakuin/" class="team-profile-link">関西学院</a></td><td class='prh-c-pt'>6</td><td class='prh-c-to'></td></tr>
+</tbody></table>
 </div>
-<div class='prh-card'><h4><a href="/leagues/prince-chugoku/">プリンス中国</a><span class='prh-st prh-st-f'>全日程終了</span></h4><ol class='prh-stl'>
-<li><a href="/teams/okayama-gakugeikan/" class="team-profile-link">岡山学芸館</a><span class='prh-pts'>44</span><span class="prh-tg prh-p">参入戦へ</span></li>
-<li><a href="/teams/rissho-shonan/" class="team-profile-link">立正大淞南</a><span class='prh-pts'>41</span><span class="prh-tg prh-p">参入戦へ</span></li>
-<li><a href="/teams/sakuyo-gakuen/" class="team-profile-link">作陽学園</a><span class='prh-pts'>32</span></li>
-<li><a href="/teams/setouchi/" class="team-profile-link">瀬戸内</a><span class='prh-pts'>29</span></li>
-<li><a href="/teams/renofa-yamaguchi-u18/" class="team-profile-link">レノファ山口FC <span class="nb">U-18</span></a><span class='prh-pts'>21</span></li>
-<li><a href="/teams/shujitsu/" class="team-profile-link">就実</a><span class='prh-pts'>20</span></li>
-<li><a href="/teams/takagawa-gakuen/" class="team-profile-link">高川学園</a><span class='prh-pts'>19</span></li>
-<li><a href="/teams/taisha/" class="team-profile-link">大社</a><span class='prh-pts'>16</span></li>
-<li><a href="/teams/hiroshima-minami/" class="team-profile-link">広島皆実</a><span class='prh-pts'>15</span><span class="prh-tg prh-d prh-pv">県へ降格（暫定）</span></li>
-<li><a href="/teams/tamano-konan/" class="team-profile-link">玉野光南</a><span class='prh-pts'>14</span><span class="prh-tg prh-d prh-pv">県へ降格（暫定）</span></li>
-</ol>
-<p class='prh-rd'>2027年に入ることが決まったチーム</p><ul class='prh-stl'>
-<li><b><a href="/teams/fagiano-okayama-u18/" class="team-profile-link">ファジアーノ岡山<span class="nb">U-18</span></a></b><span class="prh-tg prh-d">プレミアから</span></li>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/prince-chugoku/">プリンス中国</a><span class='prh-st'>全日程終了</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr class='prh-z-p'><td class='prh-c-rk'>1</td><td><a href="/teams/okayama-gakugeikan/" class="team-profile-link">岡山学芸館</a></td><td class='prh-c-pt'>44</td><td class='prh-c-to'>参入戦</td></tr>
+<tr class='prh-z-p'><td class='prh-c-rk'>2</td><td><a href="/teams/rissho-shonan/" class="team-profile-link">立正大淞南</a></td><td class='prh-c-pt'>41</td><td class='prh-c-to'>参入戦</td></tr>
+<tr><td class='prh-c-rk'>3</td><td><a href="/teams/sakuyo-gakuen/" class="team-profile-link">作陽学園</a></td><td class='prh-c-pt'>32</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/setouchi/" class="team-profile-link">瀬戸内</a></td><td class='prh-c-pt'>29</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td><a href="/teams/renofa-yamaguchi-u18/" class="team-profile-link">レノファ山口FC <span class="nb">U-18</span></a></td><td class='prh-c-pt'>21</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td><a href="/teams/shujitsu/" class="team-profile-link">就実</a></td><td class='prh-c-pt'>20</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>7</td><td><a href="/teams/takagawa-gakuen/" class="team-profile-link">高川学園</a></td><td class='prh-c-pt'>19</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>8</td><td><a href="/teams/taisha/" class="team-profile-link">大社</a></td><td class='prh-c-pt'>16</td><td class='prh-c-to'></td></tr>
+<tr class='prh-z-d prh-zp'><td class='prh-c-rk'>9</td><td><a href="/teams/hiroshima-minami/" class="team-profile-link">広島皆実</a></td><td class='prh-c-pt'>15</td><td class='prh-c-to'>県リーグ<small>見通し</small></td></tr>
+<tr class='prh-z-d prh-zp'><td class='prh-c-rk'>10</td><td><a href="/teams/tamano-konan/" class="team-profile-link">玉野光南</a></td><td class='prh-c-pt'>14</td><td class='prh-c-to'>県リーグ<small>見通し</small></td></tr>
+</tbody></table>
+<p class='prh-rd'>2027年に入ることが決まったチーム</p><ul class='prh-join'>
+<li><a href="/teams/fagiano-okayama-u18/" class="team-profile-link">ファジアーノ岡山<span class="nb">U-18</span></a><span class='prh-sub'>プレミアから降格</span></li>
 </ul>
 </div>
-<div class='prh-card'><h4><a href="/leagues/prince-shikoku/">プリンス四国</a><span class='prh-st prh-st-f'>全日程終了</span></h4><ol class='prh-stl'>
-<li><a href="/teams/ehime-fc-u18/" class="team-profile-link">愛媛FC <span class="nb">U-18</span></a><span class='prh-pts'>48</span><span class="prh-tg prh-p">参入戦へ</span></li>
-<li><a href="/teams/tokushima-vortis-youth/" class="team-profile-link">徳島ヴォルティス<span class="nb">ユース</span></a><span class='prh-pts'>42</span></li>
-<li><a href="/teams/kochi/" class="team-profile-link">高知</a><span class='prh-pts'>29</span></li>
-<li><a href="/teams/tokushima-shiritsu/" class="team-profile-link">徳島市立</a><span class='prh-pts'>28</span></li>
-<li><a href="/teams/imabari-higashi/" class="team-profile-link">今治東中等教育学校</a><span class='prh-pts'>26</span></li>
-<li><a href="/teams/otemae-takamatsu/" class="team-profile-link">大手前高松</a><span class='prh-pts'>25</span></li>
-<li><a href="/teams/fc-imabari-u18/" class="team-profile-link">FC今治<span class="nb">U-18</span></a><span class='prh-pts'>22</span></li>
-<li><a href="/teams/tokushima-shogyo/" class="team-profile-link">徳島商</a><span class='prh-pts'>13</span></li>
-<li><a href="/teams/nitta/" class="team-profile-link">新田</a><span class='prh-pts'>12</span><span class="prh-tg prh-d">県へ降格</span></li>
-<li><a href="/teams/kamatamare-sanuki-u18/" class="team-profile-link">カマタマーレ讃岐<span class="nb">U-18</span></a><span class='prh-pts'>3</span><span class="prh-tg prh-d">県へ降格</span></li>
-</ol>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/prince-shikoku/">プリンス四国</a><span class='prh-st'>全日程終了</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr class='prh-z-p'><td class='prh-c-rk'>1</td><td><a href="/teams/ehime-fc-u18/" class="team-profile-link">愛媛FC <span class="nb">U-18</span></a></td><td class='prh-c-pt'>48</td><td class='prh-c-to'>参入戦</td></tr>
+<tr><td class='prh-c-rk'>2</td><td><a href="/teams/tokushima-vortis-youth/" class="team-profile-link">徳島ヴォルティス<span class="nb">ユース</span></a></td><td class='prh-c-pt'>42</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>3</td><td><a href="/teams/kochi/" class="team-profile-link">高知</a></td><td class='prh-c-pt'>29</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/tokushima-shiritsu/" class="team-profile-link">徳島市立</a></td><td class='prh-c-pt'>28</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td><a href="/teams/imabari-higashi/" class="team-profile-link">今治東中等教育学校</a></td><td class='prh-c-pt'>26</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td><a href="/teams/otemae-takamatsu/" class="team-profile-link">大手前高松</a></td><td class='prh-c-pt'>25</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>7</td><td><a href="/teams/fc-imabari-u18/" class="team-profile-link">FC今治<span class="nb">U-18</span></a></td><td class='prh-c-pt'>22</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>8</td><td><a href="/teams/tokushima-shogyo/" class="team-profile-link">徳島商</a></td><td class='prh-c-pt'>13</td><td class='prh-c-to'></td></tr>
+<tr class='prh-z-d'><td class='prh-c-rk'>9</td><td><a href="/teams/nitta/" class="team-profile-link">新田</a></td><td class='prh-c-pt'>12</td><td class='prh-c-to'>県リーグ</td></tr>
+<tr class='prh-z-d'><td class='prh-c-rk'>10</td><td><a href="/teams/kamatamare-sanuki-u18/" class="team-profile-link">カマタマーレ讃岐<span class="nb">U-18</span></a></td><td class='prh-c-pt'>3</td><td class='prh-c-to'>県リーグ</td></tr>
+</tbody></table>
 </div>
-<div class='prh-card'><h4><a href="/leagues/prince-kyushu-1/">プリンス九州1部</a><span class='prh-st prh-st-o'>各チーム残り1試合</span></h4><ol class='prh-stl'>
-<li><a href="/teams/v-varen-nagasaki-u18/" class="team-profile-link">V・ファーレン長崎<span class="nb">U-18</span></a><span class='prh-pts'>41</span><span class="prh-tg prh-p">参入戦へ</span></li>
-<li><a href="/teams/kagoshima-josei/" class="team-profile-link">鹿児島城西</a><span class='prh-pts'>33</span><span class="prh-tg prh-p">参入戦へ</span></li>
-<li><a href="/teams/kunimi/" class="team-profile-link">国見</a><span class='prh-pts'>28</span></li>
-<li><a href="/teams/nissho-gakuen/" class="team-profile-link">日章学園</a><span class='prh-pts'>26</span></li>
-<li><a href="/teams/roasso-kumamoto-u18/" class="team-profile-link">ロアッソ熊本<span class="nb">U-18</span></a><span class='prh-pts'>26</span></li>
-<li><a href="/teams/higashi-fukuoka/" class="team-profile-link">東福岡</a><span class='prh-pts'>21</span></li>
-<li><a href="/teams/iizuka/" class="team-profile-link">飯塚</a><span class='prh-pts'>20</span></li>
-<li>大津<span class="nb">2nd</span><span class='prh-pts'>19</span></li>
-<li><a href="/teams/fc-ryukyu-u18/" class="team-profile-link">FC琉球<span class="nb">U-18</span></a><span class='prh-pts'>16</span><span class="prh-tg prh-d prh-pv">2部へ（暫定）</span></li>
-<li><a href="/teams/tokai-kumamoto-seisho/" class="team-profile-link">東海大熊本星翔</a><span class='prh-pts'>10</span><span class="prh-tg prh-d prh-pv">2部へ（暫定）</span></li>
-</ol>
-<p class='prh-rd'>2027年に入ることが決まったチーム</p><ul class='prh-stl'>
-<li><b><a href="/teams/saga-higashi/" class="team-profile-link">佐賀東</a></b><span class="prh-tg prh-u">2部から</span></li>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/prince-kyushu-1/">プリンス九州1部</a><span class='prh-st'>各チーム残り1試合</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr class='prh-z-p'><td class='prh-c-rk'>1</td><td><a href="/teams/v-varen-nagasaki-u18/" class="team-profile-link">V・ファーレン長崎<span class="nb">U-18</span></a></td><td class='prh-c-pt'>41</td><td class='prh-c-to'>参入戦</td></tr>
+<tr class='prh-z-p'><td class='prh-c-rk'>2</td><td><a href="/teams/kagoshima-josei/" class="team-profile-link">鹿児島城西</a></td><td class='prh-c-pt'>33</td><td class='prh-c-to'>参入戦</td></tr>
+<tr><td class='prh-c-rk'>3</td><td><a href="/teams/kunimi/" class="team-profile-link">国見</a></td><td class='prh-c-pt'>28</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/nissho-gakuen/" class="team-profile-link">日章学園</a></td><td class='prh-c-pt'>26</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td><a href="/teams/roasso-kumamoto-u18/" class="team-profile-link">ロアッソ熊本<span class="nb">U-18</span></a></td><td class='prh-c-pt'>26</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td><a href="/teams/higashi-fukuoka/" class="team-profile-link">東福岡</a></td><td class='prh-c-pt'>21</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>7</td><td><a href="/teams/iizuka/" class="team-profile-link">飯塚</a></td><td class='prh-c-pt'>20</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>8</td><td>大津<span class="nb">2nd</span></td><td class='prh-c-pt'>19</td><td class='prh-c-to'></td></tr>
+<tr class='prh-z-d prh-zp'><td class='prh-c-rk'>9</td><td><a href="/teams/fc-ryukyu-u18/" class="team-profile-link">FC琉球<span class="nb">U-18</span></a></td><td class='prh-c-pt'>16</td><td class='prh-c-to'>2部<small>見通し</small></td></tr>
+<tr class='prh-z-d prh-zp'><td class='prh-c-rk'>10</td><td><a href="/teams/tokai-kumamoto-seisho/" class="team-profile-link">東海大熊本星翔</a></td><td class='prh-c-pt'>10</td><td class='prh-c-to'>2部<small>見通し</small></td></tr>
+</tbody></table>
+<p class='prh-rd'>2027年に入ることが決まったチーム</p><ul class='prh-join'>
+<li><a href="/teams/saga-higashi/" class="team-profile-link">佐賀東</a><span class='prh-sub'>2部から昇格</span></li>
 </ul>
 </div>
-<div class='prh-card'><h4><a href="/leagues/prince-kyushu-2/">プリンス九州2部</a><span class='prh-st prh-st-o'>各チーム残り1試合</span></h4><ol class='prh-stl'>
-<li><a href="/teams/saga-higashi/" class="team-profile-link">佐賀東</a><span class='prh-pts'>38</span><span class="prh-tg prh-u">1部へ</span></li>
-<li><a href="/teams/oita-trinita-u18/" class="team-profile-link">大分トリニータ<span class="nb">U-18</span></a><span class='prh-pts'>27</span><span class="prh-tg prh-u prh-pv">1部へ（暫定）</span></li>
-<li>日章学園<span class="nb">2nd</span><span class='prh-pts'>26</span></li>
-<li><a href="/teams/hosho/" class="team-profile-link">鵬翔</a><span class='prh-pts'>25</span></li>
-<li><a href="/teams/kyukoku-fu/" class="team-profile-link">九州国際大付</a><span class='prh-pts'>24</span></li>
-<li>サガン鳥栖<span class="nb">U-18</span> <span class="nb">2nd</span><span class='prh-pts'>22</span></li>
-<li>大津<span class="nb">3rd</span><span class='prh-pts'>22</span></li>
-<li><a href="/teams/kagoshima/" class="team-profile-link">鹿児島</a><span class='prh-pts'>19</span></li>
-<li><a href="/teams/nagasaki-sokadai/" class="team-profile-link">長崎総科大附</a><span class='prh-pts'>18</span><span class="prh-tg prh-d prh-pv">県へ降格（暫定）</span></li>
-<li><a href="/teams/tokai-fukuoka/" class="team-profile-link">東海大福岡</a><span class='prh-pts'>16</span><span class="prh-tg prh-d prh-pv">県へ降格（暫定）</span></li>
-</ol>
+<div class='prh-card prh-tcard'><h4><a href="/leagues/prince-kyushu-2/">プリンス九州2部</a><span class='prh-st'>各チーム残り1試合</span></h4><table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th><th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>
+<tr class='prh-z-u'><td class='prh-c-rk'>1</td><td><a href="/teams/saga-higashi/" class="team-profile-link">佐賀東</a></td><td class='prh-c-pt'>38</td><td class='prh-c-to'>1部</td></tr>
+<tr class='prh-z-u prh-zp'><td class='prh-c-rk'>2</td><td><a href="/teams/oita-trinita-u18/" class="team-profile-link">大分トリニータ<span class="nb">U-18</span></a></td><td class='prh-c-pt'>27</td><td class='prh-c-to'>1部<small>見通し</small></td></tr>
+<tr><td class='prh-c-rk'>3</td><td>日章学園<span class="nb">2nd</span></td><td class='prh-c-pt'>26</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>4</td><td><a href="/teams/hosho/" class="team-profile-link">鵬翔</a></td><td class='prh-c-pt'>25</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>5</td><td><a href="/teams/kyukoku-fu/" class="team-profile-link">九州国際大付</a></td><td class='prh-c-pt'>24</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>6</td><td>サガン鳥栖<span class="nb">U-18</span> <span class="nb">2nd</span></td><td class='prh-c-pt'>22</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>7</td><td>大津<span class="nb">3rd</span></td><td class='prh-c-pt'>22</td><td class='prh-c-to'></td></tr>
+<tr><td class='prh-c-rk'>8</td><td><a href="/teams/kagoshima/" class="team-profile-link">鹿児島</a></td><td class='prh-c-pt'>19</td><td class='prh-c-to'></td></tr>
+<tr class='prh-z-d prh-zp'><td class='prh-c-rk'>9</td><td><a href="/teams/nagasaki-sokadai/" class="team-profile-link">長崎総科大附</a></td><td class='prh-c-pt'>18</td><td class='prh-c-to'>県リーグ<small>見通し</small></td></tr>
+<tr class='prh-z-d prh-zp'><td class='prh-c-rk'>10</td><td><a href="/teams/tokai-fukuoka/" class="team-profile-link">東海大福岡</a></td><td class='prh-c-pt'>16</td><td class='prh-c-to'>県リーグ<small>見通し</small></td></tr>
+</tbody></table>
 </div>
-</div><p class='prh-note'>チーム名の右の数字は勝点。全リーグの順位が確定し、参入戦が終わったら、ほかの年と同じ「前の年と次の年を並べる形」に切り替えます。</p>
+</div><p class='prh-note'>色の帯は行き先（緑＝昇格、赤＝降格、黄＝プレミア参入戦）。色が薄く「見通し」とある行は、いまの順位のまま終わった場合です。全リーグの順位が確定し、参入戦が終わったら、ほかの年と同じ「前の年と次の年を並べる形」に切り替えます。</p>
 </section>
     <section class="lp-section">
       <h2>関連リンク</h2>
