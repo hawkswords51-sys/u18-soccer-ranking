@@ -724,7 +724,7 @@ def sec_progress(c, out, prov=None):
     m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", as_of)
     as_of_j = f"{int(m.group(1))}年{int(m.group(2))}月{int(m.group(3))}日" if m else as_of
     w(f"<p class='prh-lead'>{e(as_of_j)}時点。結果が出るたびに書き足していきます。"
-      f"リーグごとの最終順位がすべて出そろったら、下の年と同じ形（①〜④）にまとめ直します。</p>")
+      f"リーグごとの最終順位がすべて出そろったら、ほかの年と同じ形（①〜④）にまとめ直します。</p>")
     w("<div class='prh-grid prh-g2'>")
     w("<div class='prh-card'><h4>もう決まったこと</h4>")
     for d in S.get("decided") or []:
@@ -945,9 +945,9 @@ def build_season(S, slug_all=None, relative=True, prov=None):
 
 
 def year_path(S, entrance_ids):
-    """入口ページに出す season（進行中＋いちばん新しい確定年）は入口へ、それ以外は年ごとのページへ"""
+    """入口ページに出す season（進行中の年。無ければいちばん新しい確定年）は入口へ、それ以外は年ごとのページへ"""
     if S["id"] in entrance_ids:
-        return PATH + ("" if not is_in_progress(S) else f"#season-{S['id']}")
+        return PATH
     return f"{PATH}{S['id']}/"
 
 
@@ -1212,36 +1212,46 @@ def main() -> int:
     done = [S for S in seasons if not is_in_progress(S)]
     prog = [S for S in seasons if is_in_progress(S)]
     latest = done[0] if done else seasons[0]
-    span = latest.get('id', '').replace('-', '→')
-    if prog:
-        span += f"・{prog[0].get('id', '').replace('-', '→')}（進行中）"
-    title = f"高校サッカー 昇格・降格まとめ {span}｜プレミア・プリンスリーグの入れ替わりとプレーオフ結果"
     L = latest.get("leagues") or []
-    desc = season_desc(latest, True)
-    if prog:
-        ent = (prog[0].get("playoff") or {}).get("entrants") or []
-        tot = sum(int(x.get("slots", 0)) for x in ent)
-        got = sum(len(x.get("teams") or []) for x in ent)
-        head = f"{prog[0].get('label', '')}は進行中"
-        if ent:
-            head += f"（プレミア参入戦の出場{got}／{tot}チーム決定）"
-        desc = head + "。" + desc
     legend = "".join([tag("u", "昇格"), tag("d", "降格"), tag("n", "県リーグから昇格"),
                       tag("p", "PO＝プレーオフ出場（昇格ならず）"), tag("x", "EAST・WESTの振り分け変更")])
     slug_all = {x["name"]: x["slug"] for S in seasons for x in S.get("leagues") or []}
-    # 入口ページ＝進行中の年＋いちばん新しい確定年。それより前の確定年は年ごとのページ
-    entrance = prog + [latest]
+    pages = []      # (出力先, html)
+    # 入口ページ＝進行中の年だけ（Keiの指定 2026-11-30：進行中と確定年を別ページに分ける）。
+    # 進行中の年が無いときは、いちばん新しい確定年が入口。それ以外の確定年はすべて年ごとのページ
+    if prog:
+        P0 = prog[0]
+        entrance = [P0]
+        span = f"{P0.get('id', '').replace('-', '→')}（進行中）"
+        title = f"高校サッカー 昇格・降格まとめ {span}｜プレミア・プリンスリーグの入れ替わりと参入戦の見通し"
+        ent = (P0.get("playoff") or {}).get("entrants") or []
+        tot = sum(int(x.get("slots", 0)) for x in ent)
+        got = sum(len(x.get("teams") or []) for x in ent)
+        pv = provs.get(P0["id"])
+        head = f"{P0.get('label', '')}は進行中" + (f"（プレミア参入戦の出場{got}／{tot}チーム決定）" if ent else "")
+        nlg = f"全{len(pv['leagues'])}リーグの" if pv else ""
+        oldest = (done[-1]["id"] if done else "").replace("-", "→")
+        desc = (head + f"。高校サッカー（U-18）プレミアリーグ・プリンスリーグ{nlg}いまの順位から、昇格・降格とプレミア参入戦出場の見通し（確定／暫定）を1ページに。"
+                + (f"確定した年（{oldest}〜{latest.get('id', '').replace('-', '→')}）は年ごとのページで見られます。" if done else ""))
+        lead = (f"進行中の{P0.get('label', '').replace(' ', '')}の入れ替わりを、もう決まったことと、いまの順位からの見通しに分けて1ページにまとめました。"
+                "確定した年は、上の年のボタンから見られます。")
+        foot = "※順位は各リーグの公式順位表（自動更新）、プレミア参入戦はJFA公式、プリンス参入戦は地域ごとに記した出典によります。"
+        body = build_season(P0, slug_all, prov=pv)
+        pages.append((OUTPUT_DIR / "index.html", render_page(
+            title, desc, f"{DOMAIN}{PATH}", None, "高校サッカー 昇格・降格まとめ", lead,
+            year_nav(seasons, {P0["id"]}, P0["id"]), "", body, foot, CSS_PROV if pv else "")))
+    else:
+        entrance = [latest]
+        span = latest.get('id', '').replace('-', '→')
+        title = f"高校サッカー 昇格・降格まとめ {span}｜プレミア・プリンスリーグの入れ替わりとプレーオフ結果"
+        pages.append((OUTPUT_DIR / "index.html", render_page(
+            title, season_desc(latest, True), f"{DOMAIN}{PATH}", None,
+            "高校サッカー 昇格・降格まとめ",
+            "前の年のリーグ最終順位と、次の年の所属チームを並べて、プレミアリーグと9地域のプリンスリーグで起きた入れ替わりを1ページにまとめました。プレミア参入戦（プレーオフ）と、各地域のプリンス参入戦の結果も載せています。",
+            year_nav(seasons, {latest["id"]}, latest["id"]), legend, build_season(latest, slug_all),
+            "※前年の順位は各リーグの公式最終順位、プレミア参入戦はJFA公式、プリンス参入戦は地域ごとに記した出典によります。")))
     entrance_ids = {S["id"] for S in entrance}
     others = [S for S in done if S["id"] not in entrance_ids]
-    pages = []      # (出力先, html)
-    body = "\n".join(build_season(S, slug_all, prov=provs.get(S["id"])) for S in seasons if S["id"] in entrance_ids)
-    pages.append((OUTPUT_DIR / "index.html", render_page(
-        title, desc, f"{DOMAIN}{PATH}", None,
-        "高校サッカー 昇格・降格まとめ",
-        "前の年のリーグ最終順位と、次の年の所属チームを並べて、プレミアリーグと9地域のプリンスリーグで起きた入れ替わりを1ページにまとめました。プレミア参入戦（プレーオフ）と、各地域のプリンス参入戦の結果も載せています。",
-        year_nav(seasons, entrance_ids, latest["id"]), legend, body,
-        "※前年の順位は各リーグの公式最終順位、プレミア参入戦はJFA公式、プリンス参入戦は地域ごとに記した出典によります。",
-        CSS_PROV if any(provs.values()) else "")))
     for S in others:
         y0, y1 = (str(S["id"]).split("-") + ["", ""])[:2]
         t = f"高校サッカー 昇格・降格まとめ {y0}→{y1}｜プレミア・プリンスリーグの入れ替わりとプレーオフ結果"
