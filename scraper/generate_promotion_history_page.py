@@ -710,7 +710,7 @@ def sec_provisional(c, out, prov):
                     lb = "2部から昇格"
                 else:
                     lb = "1部から降格"
-                w(f"<li>{team(t['team'])}<span class='prh-sub'>{e(lb)}</span></li>")
+                w(f"<li><span>{team(t['team'])}</span><span class='prh-sub'>{e(lb)}</span></li>")
             w("</ul>")
         w("</div>")
     w("</div><p class='prh-note'>色の帯は行き先（緑＝昇格、赤＝降格、黄＝プレミア参入戦）。色が薄く「見通し」とある行は、いまの順位のまま終わった場合です。全リーグの順位が確定し、参入戦が終わったら、ほかの年と同じ「前の年と次の年を並べる形」に切り替えます。</p>")
