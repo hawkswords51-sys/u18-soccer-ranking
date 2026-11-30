@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-11-30T11:00:36+09:00",
+  "updatedAt": "2026-11-30T12:49:28+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -458,7 +458,7 @@
     },
     "ibaraki": {
       "result": "ok",
-      "result_note": "消化81試合に更新（検算一致）",
+      "result_note": "消化86試合に更新（検算一致）",
       "result_date": "2026-11-30",
       "season": "2026",
       "complete": false,
@@ -594,7 +594,7 @@
       "status": "ok",
       "last_updated": "2026-11-30",
       "result": "ok",
-      "result_note": "消化52試合に更新（検算一致）",
+      "result_note": "消化56試合に更新（検算一致）",
       "result_date": "2026-11-30"
     },
     "kumamoto": {
@@ -635,8 +635,8 @@
       "result_streak": 0,
       "status": "ok",
       "last_updated": "2026-11-30",
-      "result": "ok",
-      "result_note": "消化85試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (協会が星取表を直した（京都橘C が18試合で日程PDFと一致）。KYOTO_HOSHITORI_FIXES の京都橘Cと TEMP_EXCEPTIONS の京都を消すこと)",
       "result_date": "2026-11-30"
     },
     "mie": {
@@ -759,7 +759,7 @@
       "status": "ok",
       "last_updated": "2026-11-30",
       "result": "ok",
-      "result_note": "消化85試合に更新（検算一致）",
+      "result_note": "消化90試合に更新（検算一致）",
       "result_date": "2026-11-30"
     },
     "niigata": {
@@ -806,7 +806,7 @@
     },
     "okayama": {
       "result": "ok",
-      "result_note": "消化70試合に更新（検算一致）",
+      "result_note": "公式消化70 < 現在89（公式側が遅れている。手動の補いあり・退行防止）",
       "result_date": "2026-11-30",
       "season": "2026",
       "complete": false,
@@ -969,7 +969,7 @@
       "status": "ok",
       "last_updated": "2026-11-30",
       "result": "ok",
-      "result_note": "消化80試合に更新（検算一致）",
+      "result_note": "消化85試合に更新（検算一致）",
       "result_date": "2026-11-30"
     },
     "shiga": {
@@ -1160,7 +1160,7 @@
     },
     "yamagata": {
       "result": "ok",
-      "result_note": "消化88試合に更新（検算一致）",
+      "result_note": "消化90試合に更新（検算一致）",
       "result_date": "2026-11-30",
       "season": "2026",
       "complete": false,
@@ -1430,7 +1430,7 @@
     },
     "prince_scorers:prince-tokai": {
       "result": "ok",
-      "note": "試合84・partial1・none1・スコア不一致0",
+      "note": "試合85・partial2・none1・スコア不一致0",
       "date": "2026-11-30",
       "since": ""
     },
