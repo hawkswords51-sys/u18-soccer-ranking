@@ -519,7 +519,7 @@ def render_blocks(blocks, out, ups=None, r1_label="1回戦", final_label="決勝
 
 
 def ptag(kind, text, certainty="confirmed"):
-    """確定＝塗りつぶしの札／暫定＝点線の札（文字の後ろに「（暫定）」）"""
+    """確定＝塗りつぶしの札／暫定＝枠線だけの札（文字の後ろに「（暫定）」）"""
     if certainty == "confirmed":
         return tag(kind, text)
     return f'<span class="prh-tg prh-{kind} prh-pv">{e(text)}（暫定）</span>'
@@ -582,7 +582,7 @@ def sec_provisional(c, out, prov):
     last_prem = max((x["last_day"] for x in prem if x.get("last_day")), default="")
     chg = f"（{_jdate(last_prem)}）" if last_prem else (f"（{when[2]}）" if when else "")
     w(f"<div class='prh-banner'><b>{e(_jdate(prov['as_of']))}時点の順位で作った「いまの見通し」です。</b><br>"
-      f"<span class='prh-sub'>塗りつぶしの札＝もう決まったこと。点線の札（暫定）＝このままの順位で終わり、通常の枠どおりなら、の見通し。"
+      f"<span class='prh-sub'>塗りつぶしの札＝もう決まったこと。枠線だけの札（暫定）＝このままの順位で終わり、通常の枠どおりなら、の見通し。"
       f"降格するチームの数は、プレミアリーグとの入れ替え結果{e(chg)}で変わることがあります。</span>"
       f"<div class='prh-legend prh-blg'><span>{ptag('d', '降格')} 決まり</span><span>{ptag('d', '降格', 'p')} 見通し</span>"
       f"<span>{ptag('p', '参入戦へ')} 出場決定</span><span>{ptag('p', '参入戦へ', 'p')} 出場圏</span></div></div>")
@@ -624,7 +624,7 @@ def sec_provisional(c, out, prov):
         got = sum(len(x.get("teams") or []) for x in ent)
         w(f"<h3 class='prh-h3'>2. プレミア参入戦（プレーオフ）の出場チーム（{got} ／ {tot} 決定）</h3>"
           f"<p class='prh-lead'>{e(P.get('dates', ''))}。{tot}枠のうち{got}枠が決定。"
-          f"{'残りは、いまの順位で出場圏にいるチームを点線で示しています。' if got < tot else ''}</p>"
+          f"{'残りは、いまの順位で出場圏にいるチームを枠線だけの札（暫定）で示しています。' if got < tot else ''}</p>"
           f"<div class='prh-grid prh-g2 prh-ent'>")
         for x in ent:
             have = [t["team"] for t in x.get("teams") or []]
@@ -679,51 +679,79 @@ def sec_provisional(c, out, prov):
 
     # ④ 全リーグの順位と行き先
     w(f"<h3 class='prh-h3'>4. {e(y0)}年の順位と、いまの時点の行き先（全リーグ）</h3>"
-      "<p class='prh-lead'>順位は各リーグの公式順位表（自動更新）です。札の無いチームは、いまの順位なら残留です。</p><div class='prh-grid prh-g2'>")
+      "<p class='prh-lead'>順位は各リーグの公式順位表（自動更新）です。色の帯が無いチームは、いまの順位なら残留です。</p><div class='prh-grid prh-g2'>")
     for x in L:
-        stt = ("<span class='prh-st prh-st-f'>全日程終了</span>" if x["finished"]
-               else f"<span class='prh-st prh-st-o'>{_left_label(x)}</span>")
-        w(f"<div class='prh-card'><h4>{c.league(x['name'])}{stt}</h4><ol class='prh-stl'>")
+        stt = "全日程終了" if x["finished"] else _left_label(x)
+        w(f"<div class='prh-card prh-tcard'><h4>{c.league(x['name'])}<span class='prh-st'>{e(stt)}</span></h4>"
+          "<table class='prh-tbl'><thead><tr><th class='prh-c-rk'>順位</th><th>チーム</th>"
+          "<th class='prh-c-pt'>勝点</th><th class='prh-c-to'>行き先</th></tr></thead><tbody>")
         for t in x["prev"]:
-            tg = ""
+            z, lb = "", ""
             if t.get("how") == "playoff":
-                tg = ptag("p", "参入戦へ", t["certainty"])
+                z, lb = "p", "参入戦"
             elif t.get("zone") == "down":
-                lb = "県へ降格" if t["to"] == PREF_LEAGUE else ("2部へ" if "2部" in t["to"] else "降格")
-                tg = ptag("d", lb, t["certainty"])
+                z, lb = "d", ("県リーグ" if t["to"] == PREF_LEAGUE else ("2部" if "2部" in t["to"] else "降格"))
             elif t.get("zone") == "up":
-                tg = ptag("u", "1部へ", t["certainty"])
-            w(f"<li>{team(t['team'])}<span class='prh-pts'>{t['pts']}</span>{tg}</li>")
-        w("</ol>")
+                z, lb = "u", "1部"
+            cf = t.get("certainty") == "confirmed"
+            cls = f" class='prh-z-{z}{'' if cf else ' prh-zp'}'" if z else ""
+            to = (e(lb) + ("" if cf else "<small>見通し</small>")) if z else ""
+            w(f"<tr{cls}><td class='prh-c-rk'>{t['rank']}</td><td>{team(t['team'])}</td>"
+              f"<td class='prh-c-pt'>{t['pts']}</td><td class='prh-c-to'>{to}</td></tr>")
+        w("</tbody></table>")
         if x["joined"]:
-            w(f"<p class='prh-rd'>{e(y1)}年に入ることが決まったチーム</p><ul class='prh-stl'>")
+            w(f"<p class='prh-rd'>{e(y1)}年に入ることが決まったチーム</p><ul class='prh-join'>")
             for t in x["joined"]:
                 if t.get("from_pref"):
-                    k, lb = "n", f"{t['from_pref']}から昇格"
+                    lb = f"{t['from_pref']}から昇格"
                 elif t["from"].startswith("プレミア"):
-                    k, lb = "d", "プレミアから"
+                    lb = "プレミアから降格"
                 elif "2部" in t["from"]:
-                    k, lb = "u", "2部から"
+                    lb = "2部から昇格"
                 else:
-                    k, lb = "d", "1部から"
-                w(f"<li><b>{team(t['team'])}</b>{tag(k, lb)}</li>")
+                    lb = "1部から降格"
+                w(f"<li>{team(t['team'])}<span class='prh-sub'>{e(lb)}</span></li>")
             w("</ul>")
         w("</div>")
-    w("</div><p class='prh-note'>チーム名の右の数字は勝点。全リーグの順位が確定し、参入戦が終わったら、ほかの年と同じ「前の年と次の年を並べる形」に切り替えます。</p>")
+    w("</div><p class='prh-note'>色の帯は行き先（緑＝昇格、赤＝降格、黄＝プレミア参入戦）。色が薄く「見通し」とある行は、いまの順位のまま終わった場合です。全リーグの順位が確定し、参入戦が終わったら、ほかの年と同じ「前の年と次の年を並べる形」に切り替えます。</p>")
 
 
 # 見通しの部分だけで使う CSS（進行中の season を載せるページにだけ足す。確定年のページは今までのまま）
 CSS_PROV = """
-    .prh-tg.prh-pv{background:var(--bg-white)!important;border:1.5px dashed currentColor;padding:0 6px;}
-    .prh-banner{border:2px solid var(--prh-prog-line);border-radius:10px;background:var(--bg-white);padding:10px 14px;margin:14px 0 4px;line-height:1.7;font-size:.92rem;}
+    /* 進行中の枠だけの見た目（2026-11-30 Kei「もう少し見やすく、AIっぽくなく」）：
+       影・丸い札・太い枠を減らし、順位表は普通の表＋行き先の色の帯にする */
+    .prh-prog{border:none;border-top:3px solid var(--text-dark);border-radius:0;padding:4px 0 8px;background:transparent;}
+    .prh-prog .prh-h2{color:var(--text-dark);border-bottom:none;margin:12px 0 4px;font-size:1.3rem;}
+    .prh-prog .prh-h3{border-bottom:1px solid var(--border-color);color:var(--text-dark);font-size:1.05rem;margin-top:30px;}
+    .prh-prog .prh-card{box-shadow:none;border-radius:4px;}
+    .prh-prog .prh-up,.prh-prog .prh-down{border-left-width:3px;}
+    .prh-prog .prh-tg{border-radius:3px;font-weight:600;padding:0 5px;}
+    .prh-prog .prh-tg.prh-pv{background:transparent!important;border:1px solid currentColor;padding:0 4px;}
+    .prh-prog .prh-entrow{border-radius:4px;}
+    .prh-banner{border-left:3px solid var(--text-light);background:var(--bg-light,rgba(127,127,127,.08));padding:8px 12px;margin:14px 0 4px;line-height:1.7;font-size:.9rem;}
     .prh-banner .prh-sub{white-space:normal;}
-    .prh-blg{margin:8px 0 0;gap:6px 16px;align-items:center;}
-    .prh-st{font-size:.72rem;border-radius:10px;padding:1px 8px;margin-left:8px;font-weight:500;white-space:nowrap;vertical-align:middle;}
-    .prh-st-f{background:var(--prh-u-bg);color:var(--prh-u-fg);}.prh-st-o{background:var(--prh-p-bg);color:var(--prh-p-fg);}
-    .prh-pts{color:var(--text-light);font-size:.76rem;margin-left:4px;}
-    .prh-stl{margin:0;padding-left:1.6em;font-size:.88rem;}.prh-stl li{padding:1px 0;}
-    ul.prh-stl{padding-left:1.1em;}
+    .prh-blg{margin:6px 0 0;gap:4px 14px;align-items:center;}
+    .prh-st{font-size:.74rem;font-weight:400;color:var(--text-light);margin-left:10px;white-space:nowrap;}
     .prh-h4{font-size:.95rem;margin:14px 0 6px;color:var(--text-dark);}
+    .prh-tcard{padding:10px 12px;}
+    .prh-tbl{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums;}
+    .prh-tbl th{font-size:.72rem;font-weight:400;color:var(--text-light);text-align:left;padding:2px 6px 4px;border-bottom:1px solid var(--border-color);}
+    .prh-tbl td{padding:4px 6px;border-bottom:1px solid var(--border-color);}
+    .prh-tbl tr:last-child td{border-bottom:none;}
+    .prh-tbl .prh-c-rk{width:3.2em;white-space:nowrap;text-align:right;padding-right:8px;color:var(--text-light);border-left:4px solid transparent;}
+    .prh-tbl .prh-c-pt{width:3em;text-align:right;}
+    .prh-tbl .prh-c-to{width:6.2em;font-size:.78rem;white-space:nowrap;}
+    .prh-tbl .prh-c-to small{display:block;font-size:.68rem;color:var(--text-light);line-height:1.2;}
+    .prh-tbl tr.prh-z-u td{background:var(--prh-u-bg);}.prh-tbl tr.prh-z-u .prh-c-rk{border-left-color:var(--prh-up-line);}
+    .prh-tbl tr.prh-z-d td{background:var(--prh-d-bg);}.prh-tbl tr.prh-z-d .prh-c-rk{border-left-color:var(--prh-down-line);}
+    .prh-tbl tr.prh-z-p td{background:var(--prh-p-bg);}.prh-tbl tr.prh-z-p .prh-c-rk{border-left-color:var(--prh-prog-line);}
+    .prh-tbl tr.prh-z-u .prh-c-to{color:var(--prh-u-fg);}.prh-tbl tr.prh-z-d .prh-c-to{color:var(--prh-d-fg);}.prh-tbl tr.prh-z-p .prh-c-to{color:var(--prh-p-fg);}
+    .prh-tbl tr.prh-zp td{background:transparent;}
+    .prh-tbl tr.prh-zp .prh-c-rk{border-left-style:dotted;}
+    .prh-tbl tr:not(.prh-zp) .prh-c-to{font-weight:600;}
+    .prh-join{list-style:none;margin:2px 0 0;padding:0;font-size:.86rem;}
+    .prh-join li{padding:3px 0;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border-color);}
+    .prh-join li:last-child{border-bottom:none;}
 """
 
 
@@ -943,7 +971,7 @@ def build_season(S, slug_all=None, relative=True, prov=None):
     prev_year, this_year = (years + ["", ""])[:2]
     if is_in_progress(S):
         out = [f"<section class='prh-season prh-prog' id='season-{e(S.get('id', ''))}'>"
-               f"<h2 class='prh-h2'><i class='fas fa-hourglass-half'></i> {e(S.get('label', ''))}（進行中）</h2>"]
+               f"<h2 class='prh-h2'>{e(S.get('label', ''))}（進行中）</h2>"]
         sec_progress(c, out, prov)
         out.append("</section>")
         return "\n".join(out)
