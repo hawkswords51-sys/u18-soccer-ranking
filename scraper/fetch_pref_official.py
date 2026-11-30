@@ -259,7 +259,13 @@ PREF_OFFICIAL = {
                   "label": "岡山県サッカー協会 公式",
                   "double_round": True,
                   # 公式順位表が存在しないので、順位表は試合から自前計算して代替ゲートで守る
-                  "standings_gate": "self"},
+                  "standings_gate": "self",
+                  # [2026-11-30 Kei決定] 協会PDFが 11/7（70試合）で止まったので、残りを junior-soccer
+                  #   （有志の入力）で補って 89/90 にした（岐阜と同じ形）。協会PDFの消化数が手元より
+                  #   少ない間は、代替ゲート（「既存にあって公式に無い試合」で止まる）に入る前に据え置く。
+                  #   協会PDFが追いついたら通常どおり代替ゲートで照合される（食い違いがあればそこで止まって知らせる。
+                  #   4/12 創志学園×倉敷古城池 は junior-soccer の 1-0 を採用＝協会PDFは 0-1）。
+                  "manual_supplement": True},
                   # ✅ known_bad_existing は 2026-09-07 の移行完了後に削除済み。
                   #    junior-soccer が 2026-04-12「創志学園 vs 倉敷古城池」を 1-0 と
                   #    していたが公式PDFは 0-1（勝敗が逆）。
@@ -6682,6 +6688,11 @@ def process(pref: str, cfg: dict, dry_run: bool) -> str:
 
     # --- 宮崎は公式順位表が画像PDFなので、順位表を自前計算して代替ゲートで守る ---
     if cfg.get("standings_gate") == "self":
+        if cfg.get("manual_supplement"):
+            off_played = sum(1 for m in matches if m.get("hs") is not None)
+            if off_played < cur_played:
+                return (f"[据え置き] {slug}: 公式消化{off_played} < 現在{cur_played}"
+                        f"（公式側が遅れている。手動の補いあり・退行防止）")
         standings = standings_from_matches(matches, site_names)
         ng = self_check_gate(data, standings, matches, site_names,
                              cfg.get("known_bad_existing"))
