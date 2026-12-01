@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-01T18:48:01+09:00",
+  "updatedAt": "2026-12-01T20:18:47+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -805,8 +805,8 @@
       "last_updated": "2026-12-01"
     },
     "okayama": {
-      "result": "ok",
-      "result_note": "公式消化70 < 現在89（公式側が遅れている。手動の補いあり・退行防止）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (PDF冒頭の版日付が読めない)",
       "result_date": "2026-12-01",
       "season": "2026",
       "complete": false,
