@@ -104,9 +104,12 @@ TEMP_EXCEPTIONS: dict[str, str] = {
     "saitama": ("2026-09-27 追加：日程・結果PDFの 9/23 浦和学院 3-0 成徳深谷 を 0-3 に置き換え（SAITAMA_SCHEDULE_FIXES。"
                 "星取表と試合中の速報が 成徳深谷 3-0）→ 外す条件＝日程・結果PDFがこの試合を 0-3 に直したら"
                 "（直ると read_saitama が止まって知らせる）"),
-    "kyoto": ("2026-09-28 追加：9/24版の協会PDFの食い違い2か所を名指しで補正。①日程PDFの 9/20 大谷A 2-0 京都橘C を 0-2 に"
-              "（KYOTO_SCHEDULE_FIXES。星取表と京都橘の公式サイトが 京都橘 2-0）②星取表の京都橘Cの行に 9/23 東山B 1-0 京都橘C の"
-              "負けを足す（KYOTO_HOSHITORI_FIXES。記入漏れ）→ 外す条件＝協会がそれぞれのPDFを直したら（直ると read_kyoto が止まって知らせる）"),
+    "kyoto": ("①2026-09-28 追加：9/24版の協会日程PDFの 9/20 大谷A 2-0 京都橘C を 0-2 に名指しで補正"
+              "（KYOTO_SCHEDULE_FIXES。星取表と京都橘の公式サイトが 京都橘 2-0）"
+              "→ 外す条件＝協会が日程PDFを直したら（直ると read_kyoto が止まって知らせる）。"
+              "②2026-12-01 追加：11/30版の星取表で京都橘Cの行の 9/23 東山B戦が ● 1-2（正しくは 0-1。同じ表の東山Bの行・日程PDF・"
+              "京都橘の公式サイトが 1-0）→ 京都橘Cの得点・失点を1ずつ引く（KYOTO_HOSHITORI_FIXES）"
+              "→ 外す条件＝協会が星取表のこのマスを直したら（直ると read_kyoto が止まって知らせる）"),
     "nara": ("2026-11-08 追加（10/03の補正の向きを逆に直した）：①日程表の第15節 9/26 生駒 4-0 畝傍 を 0-4 に置き換え"
              "（NARA_SCHEDULE_FIXES。1部星取表と畝傍高校サッカー部の公式が 畝傍 4-0。奈良新聞は左右を逆に載せていた）"
              "→ 外す条件＝協会が日程表のこの試合を 生駒0-4畝傍 に直したら（直ると read_nara が止まって知らせる）。"
@@ -5009,12 +5012,15 @@ KYOTO_SCHEDULE_FIXES = [
                 "京都橘高校サッカー部の公式サイト（9/21掲載）も 京都橘 2(1-0 1-0)0 大谷・得点者 西岡功大/児玉智大")},
 ]
 
-# 京都：星取表の記入漏れを名指しで補う（2026-09-28）。「公式に足りない分」を足す
+# 京都：星取表の誤り（記入漏れ・マスの誤記）を名指しで補正する（2026-09-28 新設・2026-12-01 一般化）
 KYOTO_HOSHITORI_FIXES = {
+    # 2026-09-28〜12-01：京都橘Cの行に 9/23 東山B 1-0 京都橘C が未記入（記入漏れ）→ 協会が11/30版で直したので外した。
+    # 2026-12-01 追加：11/30版で直した京都橘Cの行の 9/23 東山B戦のマスが「● 1-2」になった（正しくは ● 0-1）。
     "京都橘C": {"match": {"md": 14, "date": "2026-09-23", "home": "東山B", "away": "京都橘C", "score": (1, 0)},
-               "add": {"played": 1, "lost": 1, "ga": 1},
-               "reason": ("9/24版の星取表で、9/23 東山B 1-0 京都橘C が東山Bの行には入っているのに京都橘Cの行が未記入"
-                          "（京都橘Cだけ13試合）。日程PDFと京都橘高校サッカー部の公式サイト（9/24掲載・0(0-0 0-1)1）は 1-0")},
+               "add": {"gf": -1, "ga": -1},
+               "reason": ("11/30版の星取表で、京都橘Cの行の 9/23 東山B戦のマスが ● 1-2（得点25・失点27）。同じ星取表の"
+                          "東山Bの行は ○ 1-0、日程PDFも 東山B 1-0 京都橘C、京都橘高校サッカー部の公式サイト（9/24掲載）も"
+                          " 0(0-0 0-1)1。勝敗は合っているので得点・失点を1ずつ引く")},
 }
 
 
@@ -5039,10 +5045,10 @@ def _kyoto_fix_schedule(matches: list[dict]) -> None:
 
 
 def _kyoto_fix_hoshitori(standings: dict, played: list[dict]) -> None:
-    """KYOTO_HOSHITORI_FIXES を星取表の順位表に当てる。記入漏れが名指しのチーム側だけ・ちょうど1試合のときだけ足す。
-    協会が直したら止めて「台帳から消せ」と知らせる。勝点・順位は動かさない。"""
-    def n_played(team):
-        return sum(1 for m in played if team in (m["home"], m["away"]))
+    """KYOTO_HOSHITORI_FIXES を星取表の順位表に当てる。
+    名指しの試合が日程PDFにあり、名指しチームの行が「日程PDFからの計算値 − add」とちょうど一致するときだけ add を足す。
+    協会が直した（行が計算値と一致）ら止めて「台帳から消せ」と知らせる。勝点・順位は動かさない。"""
+    keys = ("played", "won", "drawn", "lost", "gf", "ga")
     for team, fx in KYOTO_HOSHITORI_FIXES.items():
         mt = fx["match"]
         hit = [m for m in played if m["md"] == mt["md"] and m["date"] == mt["date"]
@@ -5050,22 +5056,28 @@ def _kyoto_fix_hoshitori(standings: dict, played: list[dict]) -> None:
         if len(hit) != 1:
             raise RuntimeError(f"KYOTO_HOSHITORI_FIXES の {mt['date']} {mt['home']} {mt['score']} {mt['away']} が"
                                f"日程PDFの消化済みに{len(hit)}件（1件のはず）")
-        other = mt["home"] if mt["away"] == team else mt["away"]
-        if team not in standings or other not in standings:
-            raise RuntimeError(f"KYOTO_HOSHITORI_FIXES の {team}／{other} が星取表に無い")
-        if standings[other]["played"] != n_played(other):
-            raise RuntimeError(f"星取表の {other} が{standings[other]['played']}試合・日程PDFは{n_played(other)}試合"
-                               f"（記入漏れが {team} 側だけという前提が崩れた）")
-        have, want = standings[team]["played"], n_played(team)
-        if have == want:
-            raise RuntimeError(f"協会が星取表を直した（{team} が{have}試合で日程PDFと一致）。"
-                               f"KYOTO_HOSHITORI_FIXES の{team}と TEMP_EXCEPTIONS の京都を消すこと")
-        if have != want - 1:
-            raise RuntimeError(f"星取表の {team} が{have}試合・日程PDFは{want}試合（差が1でない）")
+        if team not in standings:
+            raise RuntimeError(f"KYOTO_HOSHITORI_FIXES の {team} が星取表に無い")
+        calc = dict.fromkeys(keys, 0)
+        for m in played:
+            if team not in (m["home"], m["away"]):
+                continue
+            mine, theirs = (m["hs"], m["as"]) if m["home"] == team else (m["as"], m["hs"])
+            calc["played"] += 1
+            calc["gf"] += mine
+            calc["ga"] += theirs
+            calc["won" if mine > theirs else "drawn" if mine == theirs else "lost"] += 1
+        have = {k: standings[team][k] for k in keys}
+        if have == calc:
+            raise RuntimeError(f"協会が星取表を直した（{team} の行が日程PDFと一致）。"
+                               f"KYOTO_HOSHITORI_FIXES の{team}と TEMP_EXCEPTIONS の京都の該当部分を消すこと")
+        expect = {k: calc[k] - fx["add"].get(k, 0) for k in keys}
+        if have != expect:
+            raise RuntimeError(f"星取表の {team} の行 {have} が、登録した誤り {expect} とも日程PDF {calc} とも違う")
         for k, v in fx["add"].items():
             standings[team][k] += v
-        print(f"       （京都: 星取表の {team} に {mt['date']} {mt['home']} {mt['score'][0]}-{mt['score'][1]} {mt['away']} を"
-              f"足した（記入漏れ・KYOTO_HOSHITORI_FIXES））")
+        print(f"       （京都: 星取表の {team} の行を {fx['add']} 補正（{mt['date']} {mt['home']} "
+              f"{mt['score'][0]}-{mt['score'][1]} {mt['away']} のマスの誤記・KYOTO_HOSHITORI_FIXES））")
 
 
 def read_kyoto(cfg: dict) -> tuple[dict, list[dict]]:
