@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-01T09:27:45+09:00",
+  "updatedAt": "2026-12-01T09:50:26+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -222,7 +222,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "last_updated": "2026-11-30"
     },
     "aomori": {
@@ -243,7 +243,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化72試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "last_updated": "2026-11-30"
     },
     "chiba": {
@@ -286,7 +286,7 @@
       "last_updated": "2026-11-30",
       "result": "ok",
       "result_note": "消化80試合に更新（検算一致）",
-      "result_date": "2026-11-30"
+      "result_date": "2026-12-01"
     },
     "fukui": {
       "season": "2026",
@@ -306,13 +306,13 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "last_updated": "2026-11-30"
     },
     "fukuoka": {
       "result": "ok",
       "result_note": "消化87試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -349,7 +349,7 @@
       "last_updated": "2026-11-30",
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-11-30"
+      "result_date": "2026-12-01"
     },
     "gifu": {
       "season": "2026",
@@ -369,13 +369,13 @@
       "status": "ok",
       "result": "ok",
       "result_note": "公式消化55 < 現在88（公式側が遅れている。退行防止）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "last_updated": "2026-11-24"
     },
     "gunma": {
       "result": "ok",
       "result_note": "消化85試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -396,7 +396,7 @@
     "hiroshima": {
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -417,7 +417,7 @@
     "hokkaido": {
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -453,13 +453,13 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化85試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "last_updated": "2026-11-30"
     },
     "ibaraki": {
       "result": "ok",
       "result_note": "消化86試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -558,7 +558,7 @@
     "kanagawa": {
       "result": "ok",
       "result_note": "消化75試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -595,7 +595,7 @@
       "last_updated": "2026-11-30",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-11-30"
+      "result_date": "2026-12-01"
     },
     "kumamoto": {
       "result": "fetch_error",
@@ -635,9 +635,9 @@
       "result_streak": 1,
       "status": "warn",
       "last_updated": "2026-11-30",
-      "result": "fetch_error",
-      "result_note": "取得失敗 (協会が星取表を直した（京都橘C が18試合で日程PDFと一致）。KYOTO_HOSHITORI_FIXES の京都橘Cと TEMP_EXCEPTIONS の京都を消すこと)",
-      "result_date": "2026-11-30"
+      "result": "ok",
+      "result_note": "消化90試合に更新（検算一致）",
+      "result_date": "2026-12-01"
     },
     "mie": {
       "season": "2026",
@@ -657,7 +657,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "last_updated": "2026-11-30"
     },
     "miyagi": {
@@ -681,7 +681,7 @@
     "miyazaki": {
       "result": "ok",
       "result_note": "消化89試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -717,7 +717,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "last_updated": "2026-11-30"
     },
     "nagasaki": {
@@ -760,7 +760,7 @@
       "last_updated": "2026-11-30",
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-11-30"
+      "result_date": "2026-12-01"
     },
     "niigata": {
       "season": "2026",
@@ -780,7 +780,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "last_updated": "2026-11-30"
     },
     "oita": {
@@ -801,13 +801,13 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化80試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "last_updated": "2026-11-30"
     },
     "okayama": {
       "result": "ok",
       "result_note": "公式消化70 < 現在89（公式側が遅れている。手動の補いあり・退行防止）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -828,7 +828,7 @@
     "okinawa": {
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -865,7 +865,7 @@
       "last_updated": "2026-11-30",
       "result": "ok",
       "result_note": "消化85試合に更新（検算一致）",
-      "result_date": "2026-11-30"
+      "result_date": "2026-12-01"
     },
     "osaka-2a": {
       "season": "2026",
@@ -886,7 +886,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化55試合に更新（検算一致）",
-      "result_date": "2026-11-30"
+      "result_date": "2026-12-01"
     },
     "osaka-2b": {
       "season": "2026",
@@ -907,7 +907,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-11-30"
+      "result_date": "2026-12-01"
     },
     "osaka-2c": {
       "season": "2026",
@@ -928,12 +928,12 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化55試合に更新（検算一致）",
-      "result_date": "2026-11-30"
+      "result_date": "2026-12-01"
     },
     "saga": {
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -970,12 +970,12 @@
       "last_updated": "2026-11-30",
       "result": "ok",
       "result_note": "消化85試合に更新（検算一致）",
-      "result_date": "2026-11-30"
+      "result_date": "2026-12-01"
     },
     "shiga": {
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -996,7 +996,7 @@
     "shimane": {
       "result": "ok",
       "result_note": "消化53試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -1035,7 +1035,7 @@
     "tochigi": {
       "result": "ok",
       "result_note": "消化83試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -1071,13 +1071,13 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化89試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "last_updated": "2026-11-30"
     },
     "tokyo": {
       "result": "ok",
       "result_note": "消化84試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -1119,7 +1119,7 @@
     "toyama": {
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -1156,12 +1156,12 @@
       "last_updated": "2026-11-30",
       "result": "ok",
       "result_note": "消化88試合に更新（検算一致）",
-      "result_date": "2026-11-30"
+      "result_date": "2026-12-01"
     },
     "yamagata": {
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -1182,7 +1182,7 @@
     "yamaguchi": {
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -1218,7 +1218,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化52試合に更新（検算一致）",
-      "result_date": "2026-11-30",
+      "result_date": "2026-12-01",
       "last_updated": "2026-11-30"
     },
     "_meta": {
