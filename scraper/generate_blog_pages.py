@@ -1224,6 +1224,7 @@ MEDICAL_HUB_THEMES = [
             "exercise-induced-bronchoconstriction-2026",
             "2026-05-22-pre-match-sleep-strategy",
             "after-retirement-2026",
+            "return-to-play-after-illness-2026",
         ],
     ),
 ]
