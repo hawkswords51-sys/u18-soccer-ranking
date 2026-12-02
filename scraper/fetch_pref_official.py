@@ -136,6 +136,10 @@ TEMP_EXCEPTIONS: dict[str, str] = {
                  "全試合集計（第18節 桐蔭 9-0 新宮 まで）でも130。新宮は全日程終了で今後も不変。"
                  "「##」のときだけ WAKAYAMA_HOSHITORI_FIXES で名指し補正する → 外す条件＝協会がPDFの失点を130に"
                  "直したら（直ると read_wakayama が止まって知らせる）"),
+    "okayama": ("2026-12-02 追加（Kei決定）：協会PDF 12/1版（全90試合確定版）の対戦表3ページ目の "
+                "第2節 4/12 創志学園 0-1 古城池 を 1-0 に名指しで補正（OKAYAMA_SCHEDULE_FIXES。"
+                "同じPDF 1ページ目の公式星取表と最終順位表（創志学園 勝点32・3位／古城池 勝点10・9位）が 1-0）"
+                "→ 外す条件＝協会が対戦表のこの試合を 1-0 に直したら（直ると read_okayama が止まって知らせる）"),
 }
 
 
@@ -261,14 +265,12 @@ PREF_OFFICIAL = {
                   "source": "http://okayama-fa.or.jp/2022/2-2",
                   "label": "岡山県サッカー協会 公式",
                   "double_round": True,
-                  # 公式順位表が存在しないので、順位表は試合から自前計算して代替ゲートで守る
-                  "standings_gate": "self",
-                  # [2026-11-30 Kei決定] 協会PDFが 11/7（70試合）で止まったので、残りを junior-soccer
-                  #   （有志の入力）で補って 89/90 にした（岐阜と同じ形）。協会PDFの消化数が手元より
-                  #   少ない間は、代替ゲート（「既存にあって公式に無い試合」で止まる）に入る前に据え置く。
-                  #   協会PDFが追いついたら通常どおり代替ゲートで照合される（食い違いがあればそこで止まって知らせる。
-                  #   4/12 創志学園×倉敷古城池 は junior-soccer の 1-0 を採用＝協会PDFは 0-1）。
-                  "manual_supplement": True},
+                  # 公式順位表が存在しない前提で自前計算＋代替ゲートで守る（最終版PDFには星取表も付くが、
+                  # 途中版は対戦表のみのため self ゲートを維持する）
+                  "standings_gate": "self"},
+                  # ✅ [2026-12-02] manual_supplement は解除済み。協会PDFが 12/1版で全90試合確定まで追いついたため。
+                  #    4/12 創志学園×倉敷古城池 は同じPDF 1ページ目の公式星取表・最終順位表で 1-0 が確定しており、
+                  #    対戦表3ページ目の 0-1 を OKAYAMA_SCHEDULE_FIXES で名指し補正する。
                   # ✅ known_bad_existing は 2026-09-07 の移行完了後に削除済み。
                   #    junior-soccer が 2026-04-12「創志学園 vs 倉敷古城池」を 1-0 と
                   #    していたが公式PDFは 0-1（勝敗が逆）。
@@ -2293,6 +2295,35 @@ _OKAYAMA_HEAD_MD_DATE = re.compile(r"^(\d{1,2})\s+(\d{1,2})月(\d{1,2})日")
 _OKAYAMA_HEAD_DATE = re.compile(r"^(\d{1,2})月(\d{1,2})日")
 _OKAYAMA_ONLY_DATE = re.compile(r"^(\d{1,2})月(\d{1,2})日$")
 
+# 岡山：対戦表PDFの結果を同じPDFの公式星取表・最終順位表に合わせて名指しで直す
+#   （2026-12-02 Kei決定。KYOTO_SCHEDULE_FIXES / HYOGO_SCHEDULE_FIXES と同じ当て方）
+#   チーム名は対戦表PDFの表記（空白除去後・PREF_ALIAS で読み替える前）。
+OKAYAMA_SCHEDULE_FIXES = [
+    {"date": "2026-04-12", "home": "創志学園", "away": "古城池", "pdf": (0, 1), "fixed": (1, 0),
+     "reason": ("協会PDF 12/1版（全90試合確定版）の対戦表3ページ目（第2節）は 創志学園 0-1 古城池 だが、"
+                "同じPDF 1ページ目の公式星取表と最終順位表（創志学園 勝点32・9勝5分4敗・3位／古城池 勝点10・3勝1分14敗・9位）は 1-0。"
+                "公式星取表・最終順位表に合わせて 1-0 として扱う")},
+]
+
+
+def _okayama_fix_schedule(matches: list[dict]) -> None:
+    """OKAYAMA_SCHEDULE_FIXES を対戦表PDFの行に当てる。左右はPDFのまま、スコアだけ置き換える。
+    協会が対戦表PDFを直したら止めて「台帳から消せ」と知らせる。別の値になっていても止める。"""
+    for fx in OKAYAMA_SCHEDULE_FIXES:
+        hit = [m for m in matches if m["date"] == fx["date"] and m["home"] == fx["home"] and m["away"] == fx["away"]]
+        if len(hit) != 1:
+            raise RuntimeError(f"OKAYAMA_SCHEDULE_FIXES の {fx['date']} {fx['home']}×{fx['away']} が対戦表PDFに{len(hit)}件")
+        got = (hit[0]["hs"], hit[0]["as"])
+        if got == tuple(fx["fixed"]):
+            raise RuntimeError(f"協会が対戦表PDFを直した（{fx['date']} {fx['home']}×{fx['away']} が {got}）。"
+                               f"OKAYAMA_SCHEDULE_FIXES のこの行と TEMP_EXCEPTIONS の岡山を消すこと")
+        if got != tuple(fx["pdf"]):
+            raise RuntimeError(f"対戦表PDFの {fx['date']} {fx['home']}×{fx['away']} が {got}"
+                               f"（誤りとして登録した {fx['pdf']} でも正しい値 {fx['fixed']} でもない）")
+        hit[0]["hs"], hit[0]["as"] = fx["fixed"]
+        print(f"       （岡山: 対戦表PDFの {fx['date']} {fx['home']}×{fx['away']} を {fx['pdf']} → {fx['fixed']} に補正"
+              f"（OKAYAMA_SCHEDULE_FIXES・公式星取表に合わせる））")
+
 
 def _okayama_pdf_url(cfg: dict) -> str:
     """入口ページから、その年度のリーグ戦PDFのURLを辿る。"""
@@ -2313,8 +2344,22 @@ def read_okayama(cfg: dict) -> tuple[dict, list[dict]]:
     time.sleep(SLEEP)
 
     with pdf_source.open_pdf(content) as pdf:
-        lines = [ln for pg in pdf.pages for ln in _okayama_rows(pg)]
-        version = pdf_source.version_date(pdf.pages[0].extract_text() or "")
+        # [2026-12-02] 12/1版（最終版）PDFは先頭に県1部・県2部の星取表2ページが付き、
+        #   対戦表は3〜5ページ目になった（版日付も対戦表ページの右上にある）。
+        #   「県1部対戦表」を含むページだけを読むことで、星取表なしの3ページ版でも
+        #   星取表付きの5ページ版でも同じロジックで読める。
+        match_pages = [
+            pg for pg in pdf.pages
+            if "県1部対戦表" in re.sub(r"\s+", "", unicodedata.normalize("NFKC", pg.extract_text() or ""))
+        ]
+        if not match_pages:
+            raise RuntimeError("PDF内に「県1部対戦表」のページが見つからない")
+        lines = [ln for pg in match_pages for ln in _okayama_rows(pg)]
+        version = None
+        for pg in match_pages:
+            version = pdf_source.version_date(pg.extract_text() or "")
+            if version:
+                break
     if not version:
         raise RuntimeError("PDF冒頭の版日付が読めない")
 
@@ -2348,6 +2393,8 @@ def read_okayama(cfg: dict) -> tuple[dict, list[dict]]:
 
     for x in matches:
         x["date"] = x.pop("_own") or md_date.get(x["md"], "")
+
+    _okayama_fix_schedule(matches)
 
     # ✅ 版日付ガード。日付の割り当てが壊れたことを検知する唯一の手がかり。
     future = [x for x in matches
