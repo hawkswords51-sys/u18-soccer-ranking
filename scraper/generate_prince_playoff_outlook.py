@@ -21,6 +21,9 @@
       （リーグ内で昇格圏に届く／降格圏から残留できる／プレミア参入戦に出場確定・暫定出場）→「ただし…出場の可能性」
     ・出場なのに、上のチームが上のリーグから行き先のリーグへ落ちてくる可能性がある →「降格した場合は繰り下げ」
     「届く可能性」は 勝点＋3×残り試合 ≧ 境目のチームの今の勝点 で見る（直接対決などの細かい計算はしない）。
+  [2026-12-02 Kei 指摘] 上のチームがプレミア／プリンスから県リーグへ落ちる見込みなら、下のチームも繰り下げる
+    （下のチームは上のチームより上のリーグに入れない。例：玉野光南がプリンス中国10位で降格→玉野光南Bは出場できない）。
+    以前は「要確認」の注記を付けて出場のままにしていた。残留の可能性があれば「ただし…残留すれば出場の可能性」を付ける。
     プレミア参入戦の出場は、同じページの16枠の表（手書きの確定＋暫定）と同じ判定。結果は yml の premier_playoff_results。
 """
 import json
@@ -59,7 +62,7 @@ _SECOND_RE = re.compile(r"(?:\s?(?:2nd|3rd|4th|セカンド|サード|Ⅱ|Ⅲ|II
 NOTE_BLOCK = "※Aチームが同じリーグにいるため繰り下げ"
 NOTE_BLOCK_HSE = "※Aチームが同じリーグにいるため出場資格なし（枠の扱いは公式発表待ち）"
 NOTE_PROMO = "※Aチームが昇格圏のため出場可（このまま終わった場合）"
-NOTE_PREFDOWN = "※Aチームが県リーグ降格圏のため扱いは要確認"
+NOTE_PREFDOWN = "※Aチームが県リーグへ降格するため出場できない"
 NOTE_HSE17 = "※Aチームが2部へ降格した場合は昇格できません（要項17条）"
 NOTE_PREMIER_UP = "※Aチームがプレミアに昇格したため出場可"
 
@@ -235,7 +238,7 @@ class World:
             raise NeedsCheck(f"{pref}: 下のチーム「{team}」が対応表（second_teams）に無い")
         dest, key = region["dest"], region["key"]
         ladder = self.conf["ladders"][key]
-        notes, blocked, conds = [], [], []
+        notes, blocked, blocked_down, conds = [], [], [], []
         for up in uppers:
             if up not in self.upper:
                 raise NeedsCheck(f"{pref}: 「{team}」の上のチーム「{up}」がプレミア／プリンスの順位表に無い")
@@ -248,8 +251,9 @@ class World:
                 more = "" if now == nxt else f"＝来季{LEAGUE_LABEL[dest]}の見込み"
                 blocked.append(f"{up}は{why}{more}")
                 conds += self.conditions(up, now, nxt, ladder)
-            elif nxt == "pref":
-                notes.append(f"{NOTE_PREFDOWN}（{up}は{why}）")
+            elif nxt == "pref":                    # 上のチームが県リーグへ落ちる＝下のチームは上に行けない（2026-12-02）
+                blocked_down.append(f"{up}は{why}")
+                conds += self.conditions(up, now, nxt, ladder)
             elif now == dest and nxt != dest:      # ここに来るのは昇格だけ（降格の行き先 pref は上で処理済み）
                 if self.promo_clinched(up):        # 昇格が決まったら「このまま終わった場合」を付けない
                     _s, _r, _n = self.upper[up]
@@ -264,6 +268,13 @@ class World:
                     k, gap = c
                     gap_s = "同勝点" if gap == 0 else f"{gap}差"
                     notes.append(f"※Aチームが降格圏まで{gap_s}のため、降格した場合は繰り下げ（{up}は{why}）")
+        if blocked_down:
+            if blocked or len(blocked_down) > 1:
+                raise NeedsCheck(f"{pref}: 「{team}」は上のチームが2つ以上あり、繰り下げの書き方を決められない")
+            note = NOTE_PREFDOWN + "（" + blocked_down[0] + "。BチームはAチームより上のリーグに入れない）"
+            if conds:
+                return "blocked_cond", [note + "。" + "。".join(conds)]
+            return "blocked", [note]
         if blocked:
             if conds and len(blocked) > 1:
                 raise NeedsCheck(f"{pref}: 「{team}」は上のチーム2つが同じリーグにいて、条件つきの書き方を決められない")
@@ -509,7 +520,8 @@ def build(w: World) -> str:
         f'        <p class="ih-note"><strong>{today.month}月{today.day}日時点の県1部の順位による暫定です。</strong>'
         '各県の代表の決め方や枠の数は年度・県によって異なることがあり、公式発表を優先します。'
         '同じ学校・クラブのチームは同じリーグに入れないため、上のチームの来季のリーグを今の順位で見積もり、'
-        '行き先と同じリーグになるセカンドチームは次の順位に繰り下げています（上のチームが行き先と違うリーグなら出場できます）。'
+        '行き先と同じリーグになるセカンドチームは次の順位に繰り下げています（上のチームが行き先より上のリーグなら出場できます）。'
+        'また、セカンドチームは上のチームより上のリーグに入れないため、上のチームが県リーグへ降格する場合も繰り下げています。'
         '上のチームの昇格・降格や12月のプレミア参入戦の結果しだいで繰り下げが変わる場合は、その条件を書いています。</p>\n'
         f"        {STYLE}\n        " + "\n        ".join(parts) + "\n      </section>\n"
     )
