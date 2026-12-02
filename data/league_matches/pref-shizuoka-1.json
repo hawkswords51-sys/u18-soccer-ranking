@@ -3,7 +3,7 @@
   "season": "2026",
   "source": "https://junior-soccer.jp/tokai/shizuoka/league/table/163487",
   "sourceName": "静岡少年サッカー応援団（junior-soccer.jp）",
-  "lastUpdated": "2026-11-29",
+  "lastUpdated": "2026-12-02",
   "teams": [
     {
       "name": "飛龍",
@@ -49,6 +49,18 @@
   "official_standings": [
     {
       "rank": 1,
+      "team": "飛龍",
+      "points": 36,
+      "played": 17,
+      "won": 10,
+      "drawn": 6,
+      "lost": 1,
+      "gf": 32,
+      "ga": 9,
+      "gd": 23
+    },
+    {
+      "rank": 2,
       "team": "常葉大橘",
       "points": 36,
       "played": 17,
@@ -60,40 +72,28 @@
       "gd": 19
     },
     {
-      "rank": 2,
-      "team": "飛龍",
-      "points": 35,
-      "played": 16,
-      "won": 10,
-      "drawn": 5,
-      "lost": 1,
-      "gf": 32,
-      "ga": 9,
-      "gd": 23
-    },
-    {
       "rank": 3,
       "team": "磐田東",
-      "points": 28,
-      "played": 16,
-      "won": 7,
+      "points": 31,
+      "played": 17,
+      "won": 8,
       "drawn": 7,
       "lost": 2,
-      "gf": 29,
-      "ga": 13,
-      "gd": 16
+      "gf": 31,
+      "ga": 14,
+      "gd": 17
     },
     {
       "rank": 4,
       "team": "浜松開誠館②",
-      "points": 28,
-      "played": 16,
-      "won": 8,
+      "points": 31,
+      "played": 17,
+      "won": 9,
       "drawn": 4,
       "lost": 4,
-      "gf": 27,
-      "ga": 13,
-      "gd": 14
+      "gf": 31,
+      "ga": 15,
+      "gd": 16
     },
     {
       "rank": 5,
@@ -122,10 +122,10 @@
     {
       "rank": 7,
       "team": "藤枝明誠②",
-      "points": 21,
-      "played": 16,
+      "points": 22,
+      "played": 17,
       "won": 6,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 7,
       "gf": 22,
       "ga": 23,
@@ -147,25 +147,25 @@
       "rank": 9,
       "team": "日大三島",
       "points": 7,
-      "played": 16,
+      "played": 17,
       "won": 2,
       "drawn": 1,
-      "lost": 13,
-      "gf": 12,
-      "ga": 59,
-      "gd": -47
+      "lost": 14,
+      "gf": 14,
+      "ga": 63,
+      "gd": -49
     },
     {
       "rank": 10,
       "team": "科学技術",
       "points": 1,
-      "played": 16,
+      "played": 17,
       "won": 0,
       "drawn": 1,
-      "lost": 15,
-      "gf": 5,
-      "ga": 42,
-      "gd": -37
+      "lost": 16,
+      "gf": 6,
+      "ga": 44,
+      "gd": -38
     }
   ],
   "matches": [
@@ -558,12 +558,12 @@
     },
     {
       "md": 0,
-      "date": "",
-      "home": "浜松開誠館②",
-      "hs": null,
-      "as": null,
-      "away": "日大三島",
-      "status": "scheduled"
+      "date": "2026-11-29",
+      "home": "日大三島",
+      "hs": 2,
+      "as": 4,
+      "away": "浜松開誠館②",
+      "status": "played"
     },
     {
       "md": 0,
@@ -576,12 +576,12 @@
     },
     {
       "md": 0,
-      "date": "",
-      "home": "藤枝明誠②",
-      "hs": null,
-      "as": null,
-      "away": "飛龍",
-      "status": "scheduled"
+      "date": "2026-11-29",
+      "home": "飛龍",
+      "hs": 0,
+      "as": 0,
+      "away": "藤枝明誠②",
+      "status": "played"
     },
     {
       "md": 0,
@@ -918,12 +918,12 @@
     },
     {
       "md": 0,
-      "date": "",
-      "home": "科学技術",
-      "hs": null,
-      "as": null,
-      "away": "磐田東",
-      "status": "scheduled"
+      "date": "2026-11-29",
+      "home": "磐田東",
+      "hs": 2,
+      "as": 1,
+      "away": "科学技術",
+      "status": "played"
     },
     {
       "md": 0,

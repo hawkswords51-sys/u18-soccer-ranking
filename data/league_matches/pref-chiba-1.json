@@ -3,7 +3,7 @@
   "season": "2026",
   "source": "https://www.goalnote.net/detail-standings.php?tid=18441",
   "sourceName": "千葉県サッカー協会 公式（GoalNote）",
-  "lastUpdated": "2026-11-28",
+  "lastUpdated": "2026-12-02",
   "teams": [
     {
       "name": "市立船橋B",
@@ -50,14 +50,14 @@
     {
       "rank": 1,
       "team": "市立船橋B",
-      "points": 37,
-      "played": 16,
-      "won": 12,
+      "points": 40,
+      "played": 17,
+      "won": 13,
       "drawn": 1,
       "lost": 3,
-      "gf": 34,
+      "gf": 35,
       "ga": 18,
-      "gd": 16
+      "gd": 17
     },
     {
       "rank": 2,
@@ -75,61 +75,61 @@
       "rank": 3,
       "team": "八千代",
       "points": 35,
-      "played": 16,
+      "played": 17,
       "won": 11,
       "drawn": 2,
-      "lost": 3,
+      "lost": 4,
       "gf": 39,
-      "ga": 19,
-      "gd": 20
+      "ga": 20,
+      "gd": 19
     },
     {
       "rank": 4,
       "team": "流経大柏C",
       "points": 34,
-      "played": 16,
+      "played": 17,
       "won": 10,
       "drawn": 4,
-      "lost": 2,
+      "lost": 3,
       "gf": 36,
-      "ga": 20,
-      "gd": 16
+      "ga": 21,
+      "gd": 15
     },
     {
       "rank": 5,
       "team": "習志野",
-      "points": 24,
-      "played": 16,
+      "points": 25,
+      "played": 17,
       "won": 7,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 6,
-      "gf": 33,
-      "ga": 20,
+      "gf": 35,
+      "ga": 22,
       "gd": 13
     },
     {
       "rank": 6,
       "team": "専修大松戸",
-      "points": 22,
-      "played": 16,
-      "won": 6,
+      "points": 25,
+      "played": 17,
+      "won": 7,
       "drawn": 4,
       "lost": 6,
-      "gf": 30,
+      "gf": 33,
       "ga": 27,
-      "gd": 3
+      "gd": 6
     },
     {
       "rank": 7,
       "team": "レイソルU-18B",
-      "points": 19,
-      "played": 16,
-      "won": 6,
+      "points": 22,
+      "played": 17,
+      "won": 7,
       "drawn": 1,
       "lost": 9,
-      "gf": 22,
+      "gf": 23,
       "ga": 36,
-      "gd": -14
+      "gd": -13
     },
     {
       "rank": 8,
@@ -146,26 +146,26 @@
     {
       "rank": 9,
       "team": "東京学館浦安",
-      "points": 10,
-      "played": 16,
+      "points": 11,
+      "played": 17,
       "won": 3,
-      "drawn": 1,
+      "drawn": 2,
       "lost": 12,
-      "gf": 17,
-      "ga": 42,
+      "gf": 19,
+      "ga": 44,
       "gd": -25
     },
     {
       "rank": 10,
       "team": "拓大紅陵",
       "points": 1,
-      "played": 16,
+      "played": 17,
       "won": 0,
       "drawn": 1,
-      "lost": 15,
+      "lost": 16,
       "gf": 7,
-      "ga": 52,
-      "gd": -45
+      "ga": 55,
+      "gd": -48
     }
   ],
   "matches": [
@@ -438,12 +438,13 @@
     },
     {
       "md": 0,
-      "date": "",
+      "date": "2026-11-29",
       "home": "流経大柏C",
-      "hs": null,
-      "as": null,
+      "hs": 0,
+      "as": 1,
       "away": "市立船橋B",
-      "status": "scheduled"
+      "status": "played",
+      "venue": "流経大柏高校"
     },
     {
       "md": 0,
@@ -725,12 +726,13 @@
     },
     {
       "md": 0,
-      "date": "",
+      "date": "2026-11-29",
       "home": "レイソルU-18B",
-      "hs": null,
-      "as": null,
+      "hs": 1,
+      "as": 0,
       "away": "八千代",
-      "status": "scheduled"
+      "status": "played",
+      "venue": "ゼロワットパワーフィールド柏"
     },
     {
       "md": 0,
@@ -924,12 +926,13 @@
     },
     {
       "md": 0,
-      "date": "",
+      "date": "2026-11-29",
       "home": "東京学館浦安",
-      "hs": null,
-      "as": null,
+      "hs": 2,
+      "as": 2,
       "away": "習志野",
-      "status": "scheduled"
+      "status": "played",
+      "venue": "東京学館浦安高校"
     },
     {
       "md": 0,
@@ -1023,12 +1026,13 @@
     },
     {
       "md": 0,
-      "date": "",
+      "date": "2026-11-29",
       "home": "拓大紅陵",
-      "hs": null,
-      "as": null,
+      "hs": 0,
+      "as": 3,
       "away": "専修大松戸",
-      "status": "scheduled"
+      "status": "played",
+      "venue": "江川総合運動場"
     },
     {
       "md": 0,
@@ -1064,12 +1068,12 @@
   "source_standings": [
     {
       "team": "市立船橋B",
-      "pts": 37,
-      "played": 16,
-      "won": 12,
+      "pts": 40,
+      "played": 17,
+      "won": 13,
       "drawn": 1,
       "lost": 3,
-      "gf": 34,
+      "gf": 35,
       "ga": 18
     },
     {
@@ -1085,51 +1089,51 @@
     {
       "team": "八千代",
       "pts": 35,
-      "played": 16,
+      "played": 17,
       "won": 11,
       "drawn": 2,
-      "lost": 3,
+      "lost": 4,
       "gf": 39,
-      "ga": 19
+      "ga": 20
     },
     {
       "team": "流経大柏C",
       "pts": 34,
-      "played": 16,
+      "played": 17,
       "won": 10,
       "drawn": 4,
-      "lost": 2,
+      "lost": 3,
       "gf": 36,
-      "ga": 20
+      "ga": 21
     },
     {
       "team": "習志野",
-      "pts": 24,
-      "played": 16,
+      "pts": 25,
+      "played": 17,
       "won": 7,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 6,
-      "gf": 33,
-      "ga": 20
+      "gf": 35,
+      "ga": 22
     },
     {
       "team": "専修大松戸",
-      "pts": 22,
-      "played": 16,
-      "won": 6,
+      "pts": 25,
+      "played": 17,
+      "won": 7,
       "drawn": 4,
       "lost": 6,
-      "gf": 30,
+      "gf": 33,
       "ga": 27
     },
     {
       "team": "レイソルU-18B",
-      "pts": 19,
-      "played": 16,
-      "won": 6,
+      "pts": 22,
+      "played": 17,
+      "won": 7,
       "drawn": 1,
       "lost": 9,
-      "gf": 22,
+      "gf": 23,
       "ga": 36
     },
     {
@@ -1144,23 +1148,23 @@
     },
     {
       "team": "東京学館浦安",
-      "pts": 10,
-      "played": 16,
+      "pts": 11,
+      "played": 17,
       "won": 3,
-      "drawn": 1,
+      "drawn": 2,
       "lost": 12,
-      "gf": 17,
-      "ga": 42
+      "gf": 19,
+      "ga": 44
     },
     {
       "team": "拓大紅陵",
       "pts": 1,
-      "played": 16,
+      "played": 17,
       "won": 0,
       "drawn": 1,
-      "lost": 15,
+      "lost": 16,
       "gf": 7,
-      "ga": 52
+      "ga": 55
     }
   ]
 }
