@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-02T22:57:05+09:00",
+  "updatedAt": "2026-12-02T23:18:23+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -805,8 +805,8 @@
       "last_updated": "2026-12-02"
     },
     "okayama": {
-      "result": "fetch_error",
-      "result_note": "取得失敗 (PDF冒頭の版日付が読めない)",
+      "result": "ok",
+      "result_note": "消化90試合に更新（検算一致）",
       "result_date": "2026-12-02",
       "season": "2026",
       "complete": false,
