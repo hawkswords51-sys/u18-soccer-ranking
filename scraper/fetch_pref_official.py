@@ -140,6 +140,11 @@ TEMP_EXCEPTIONS: dict[str, str] = {
                 "第2節 4/12 創志学園 0-1 古城池 を 1-0 に名指しで補正（OKAYAMA_SCHEDULE_FIXES。"
                 "同じPDF 1ページ目の公式星取表と最終順位表（創志学園 勝点32・3位／古城池 勝点10・9位）が 1-0）"
                 "→ 外す条件＝協会が対戦表のこの試合を 1-0 に直したら（直ると read_okayama が止まって知らせる）"),
+    "hokkaido": ("2026-12-04 追加（Kei決定）：kawakitanet（有志運営）の誤入力4試合を北海道サッカー協会 公式の最終星取表に"
+                 "合わせて名指しで補正（HOKKAIDO_SCHEDULE_FIXES：7/11 東海大札幌 0-0→1-2 札幌創成、9/19 東海大札幌 0-0→1-1 VITA、"
+                 "10/3 札幌創成 4-0→2-0 札幌第一、4/19 旭川実2nd 3-1 VITA→VITA 1-3 旭川実2nd）し、順位表も東海大札幌・札幌創成・"
+                 "札幌第一の3チームを公式値で補正（HOKKAIDO_STANDINGS_FIXES）"
+                 "→ 外す条件＝kawakitanet が直したら（直ると read_hokkaido が止まって知らせる）"),
 }
 
 
@@ -2738,6 +2743,162 @@ def _hkd_text(s: str) -> str:
     return re.sub(r"[\s　]+", " ", _HKD_TAG_RE.sub("", s or "")).strip()
 
 
+# 北海道：kawakitanet（有志運営）の誤入力4試合を、北海道サッカー協会 公式の最終星取表に合わせて名指しで直す（2026-12-04）
+#   キーは出典の固有ID `srcId`（game_num）。NARA_SCHEDULE_FIXES / KYOTO_SCHEDULE_FIXES と同じ当て方。
+#   kawakitanet 側が直ったら止めて「HOKKAIDO_SCHEDULE_FIXES と TEMP_EXCEPTIONS の北海道を消せ」と知らせる。
+HOKKAIDO_SCHEDULE_FIXES = [
+    {"srcId": "288853", "date": "2026-07-11", "home": "東海大札幌", "away": "札幌創成",
+     "pdf": (0, 0), "fixed": (1, 2),
+     "reason": "2026-12-04 公式の最終星取表と照合（kawakitanet は 0-0 のまま、公式は 東海大札幌 1-2 札幌創成）"},
+    {"srcId": "290469", "date": "2026-09-19", "home": "東海大札幌", "away": "VITA U-18",
+     "pdf": (0, 0), "fixed": (1, 1),
+     "reason": "2026-12-04 公式の最終星取表と照合（kawakitanet は 0-0 のまま、公式は 東海大札幌 1-1 旭実FC VITA）"},
+    {"srcId": "291222", "date": "2026-10-03", "home": "札幌創成", "away": "札幌第一",
+     "pdf": (4, 0), "fixed": (2, 0),
+     "reason": "2026-12-04 公式の最終星取表と照合（kawakitanet は 4-0、公式は 札幌創成 2-0 札幌第一）"},
+    {"srcId": "285772", "date": "2026-04-19", "home": "旭川実2nd", "away": "VITA U-18",
+     "pdf": (3, 1), "fixed": (1, 3), "swap": True,
+     "reason": "2026-12-04 公式の最終星取表と照合（ホームとアウェーの取り違え。公式は VITA ホーム 1-3 旭川実2nd。会場欄は触らない）"},
+]
+
+# 北海道：公式の最終順位表（2026-12-04 確認・kawakitanet のチーム表記）。
+#   kawakitanet の順位表は誤入力の試合から計算されているため、東海大札幌・札幌創成・札幌第一の3チームだけ食い違う。
+HOKKAIDO_OFFICIAL_STANDINGS = {
+    "札幌創成":          {"pts": 33, "gd": 20,  "rank": 1},
+    "東海大札幌":        {"pts": 30, "gd": 26,  "rank": 2},
+    "旭川実2nd":         {"pts": 26, "gd": 9,   "rank": 3},
+    "とわの森三愛":      {"pts": 25, "gd": 12,  "rank": 4},
+    "VITA U-18":         {"pts": 14, "gd": -5,  "rank": 5},
+    "札幌大谷2nd":       {"pts": 13, "gd": -13, "rank": 6},
+    "札幌第一":          {"pts": 8,  "gd": -28, "rank": 7},
+    "北海道大谷室蘭2nd": {"pts": 7,  "gd": -21, "rank": 8},
+}
+HOKKAIDO_STANDINGS_FIXES = {
+    "東海大札幌": {"pdf": {"pts": 31, "gd": 27,  "rank": 1}, "fixed": HOKKAIDO_OFFICIAL_STANDINGS["東海大札幌"]},
+    "札幌創成":   {"pdf": {"pts": 31, "gd": 21,  "rank": 2}, "fixed": HOKKAIDO_OFFICIAL_STANDINGS["札幌創成"]},
+    "札幌第一":   {"pdf": {"pts": 8,  "gd": -30, "rank": 7}, "fixed": HOKKAIDO_OFFICIAL_STANDINGS["札幌第一"]},
+}
+
+
+def _hokkaido_fix_schedule(matches: list[dict]) -> None:
+    """HOKKAIDO_SCHEDULE_FIXES を試合一覧に当てる（srcId で1件に特定）。
+    kawakitanet が直ったら止めて「台帳から消せ」と知らせる。"""
+    for fx in HOKKAIDO_SCHEDULE_FIXES:
+        hit = [m for m in matches if m.get("srcId") == fx["srcId"]]
+        if len(hit) != 1:
+            raise RuntimeError(
+                f"HOKKAIDO_SCHEDULE_FIXES の srcId={fx['srcId']} ({fx['date']} {fx['home']}×{fx['away']}) "
+                f"が試合一覧に{len(hit)}件"
+            )
+        m = hit[0]
+        if m["date"] != fx["date"]:
+            raise RuntimeError(
+                f"HOKKAIDO_SCHEDULE_FIXES の srcId={fx['srcId']} の日付が {m['date']}（登録は {fx['date']}）"
+            )
+        if fx.get("swap"):
+            cur = (m["home"], m["away"], m["hs"], m["as"])
+            want_fixed = (fx["away"], fx["home"], fx["fixed"][0], fx["fixed"][1])
+            want_pdf = (fx["home"], fx["away"], fx["pdf"][0], fx["pdf"][1])
+            if cur == want_fixed:
+                raise RuntimeError(
+                    f"kawakitanetが直った（srcId={fx['srcId']} {fx['date']} {m['home']} {m['hs']}-{m['as']} {m['away']}）。"
+                    f"HOKKAIDO_SCHEDULE_FIXES のこの行と TEMP_EXCEPTIONS の北海道を消すこと"
+                )
+            if cur != want_pdf:
+                raise RuntimeError(
+                    f"kawakitanet の srcId={fx['srcId']} ({fx['date']}) が {cur}"
+                    f"（誤りとして登録した {want_pdf} でも正しい値 {want_fixed} でもない）"
+                )
+            m["home"], m["away"] = fx["away"], fx["home"]
+            m["hs"], m["as"] = fx["fixed"]
+            print(
+                f"       （北海道: kawakitanet の srcId={fx['srcId']} {fx['date']} "
+                f"{fx['home']} {fx['pdf'][0]}-{fx['pdf'][1]} {fx['away']} → "
+                f"{fx['away']} {fx['fixed'][0]}-{fx['fixed'][1]} {fx['home']} に補正（HOKKAIDO_SCHEDULE_FIXES））"
+            )
+        else:
+            if (m["home"], m["away"]) != (fx["home"], fx["away"]):
+                raise RuntimeError(
+                    f"HOKKAIDO_SCHEDULE_FIXES の srcId={fx['srcId']} の対戦が {m['home']}×{m['away']}"
+                    f"（登録は {fx['home']}×{fx['away']}）"
+                )
+            got = (m["hs"], m["as"])
+            if got == tuple(fx["fixed"]):
+                raise RuntimeError(
+                    f"kawakitanetが直った（srcId={fx['srcId']} {fx['date']} {fx['home']}×{fx['away']} が {got}）。"
+                    f"HOKKAIDO_SCHEDULE_FIXES のこの行と TEMP_EXCEPTIONS の北海道を消すこと"
+                )
+            if got != tuple(fx["pdf"]):
+                raise RuntimeError(
+                    f"kawakitanet の srcId={fx['srcId']} ({fx['date']} {fx['home']}×{fx['away']}) が {got}"
+                    f"（誤りとして登録した {fx['pdf']} でも正しい値 {fx['fixed']} でもない）"
+                )
+            m["hs"], m["as"] = fx["fixed"]
+            print(
+                f"       （北海道: kawakitanet の srcId={fx['srcId']} {fx['date']} "
+                f"{fx['home']}×{fx['away']} を {fx['pdf']} → {fx['fixed']} に補正（HOKKAIDO_SCHEDULE_FIXES））"
+            )
+
+
+def _hokkaido_fix_standings(standings: dict, matches: list[dict]) -> dict:
+    """HOKKAIDO_STANDINGS_FIXES を順位表に当てる。
+    補正後の試合から計算した勝点・得失点差・順位が HOKKAIDO_OFFICIAL_STANDINGS と全8チーム一致し、
+    かつ出典の順位表との差が HOKKAIDO_STANDINGS_FIXES の3チーム（東海大札幌・札幌創成・札幌第一）の
+    既知の誤り値だけのときに限り、公式値で上書きする。出典が直ったら止めて知らせる。"""
+    if set(standings) != set(HOKKAIDO_OFFICIAL_STANDINGS):
+        raise RuntimeError(
+            f"HOKKAIDO_STANDINGS_FIXES: 順位表のチーム集合が想定と違う "
+            f"{sorted(set(standings) ^ set(HOKKAIDO_OFFICIAL_STANDINGS))}"
+        )
+    # 補正後の試合から計算した勝点・得失点差・順位が公式表と全チーム一致するか確認
+    calc_raw = standings_from_matches(matches, list(HOKKAIDO_OFFICIAL_STANDINGS))
+    ranked = sorted(
+        calc_raw,
+        key=lambda t: (-calc_raw[t]["pts"], -(calc_raw[t]["gf"] - calc_raw[t]["ga"]), -calc_raw[t]["gf"]),
+    )
+    calc = {
+        t: {"pts": calc_raw[t]["pts"], "gd": calc_raw[t]["gf"] - calc_raw[t]["ga"], "rank": i}
+        for i, t in enumerate(ranked, 1)
+    }
+    if calc != HOKKAIDO_OFFICIAL_STANDINGS:
+        raise RuntimeError(
+            f"HOKKAIDO_STANDINGS_FIXES: 補正後の試合から計算した順位表が公式値と一致しない: {calc}"
+        )
+    # 出典側がすでに公式値と全8チーム一致していたら「直った」で止める
+    if standings == HOKKAIDO_OFFICIAL_STANDINGS:
+        raise RuntimeError(
+            "kawakitanetの順位表が公式と一致した（直った）。"
+            "HOKKAIDO_SCHEDULE_FIXES / HOKKAIDO_STANDINGS_FIXES と TEMP_EXCEPTIONS の北海道を消すこと"
+        )
+    # 名指し3チームは登録済みの誤り値、残り5チームは公式値と完全一致していることを検証
+    for team, official in HOKKAIDO_OFFICIAL_STANDINGS.items():
+        have = standings[team]
+        if team in HOKKAIDO_STANDINGS_FIXES:
+            fx = HOKKAIDO_STANDINGS_FIXES[team]
+            if have == fx["fixed"]:
+                raise RuntimeError(
+                    f"kawakitanetの順位表で {team} が直った（{have}）。"
+                    f"HOKKAIDO_STANDINGS_FIXES と TEMP_EXCEPTIONS の北海道を見直すこと"
+                )
+            if have != fx["pdf"]:
+                raise RuntimeError(
+                    f"kawakitanet の順位表 {team} が {have}"
+                    f"（誤りとして登録した {fx['pdf']} でも公式値 {fx['fixed']} でもない）"
+                )
+        elif have != official:
+            raise RuntimeError(
+                f"kawakitanet の順位表 {team} が {have}（公式値 {official} と想定外の差）"
+            )
+    for team, fx in HOKKAIDO_STANDINGS_FIXES.items():
+        print(
+            f"       （北海道: kawakitanet 順位表の {team} を "
+            f"rank={fx['pdf']['rank']} pts={fx['pdf']['pts']} gd={fx['pdf']['gd']:+d} → "
+            f"rank={fx['fixed']['rank']} pts={fx['fixed']['pts']} gd={fx['fixed']['gd']:+d} に補正"
+            f"（HOKKAIDO_STANDINGS_FIXES））"
+        )
+    return {t: dict(v) for t, v in HOKKAIDO_OFFICIAL_STANDINGS.items()}
+
+
 def read_hokkaido(cfg: dict) -> tuple[dict, list[dict]]:
     base = "https://www.kawakitanet.com/league_soccer"
     q = f"pref_cd=1&gameid={cfg['gameid']}"
@@ -2790,6 +2951,11 @@ def read_hokkaido(cfg: dict) -> tuple[dict, list[dict]]:
         raise RuntimeError(f"順位表が{len(standings)}チーム（{n}チームのはず）")
     if sum(v["gd"] for v in standings.values()) != 0:
         raise RuntimeError("順位表の得失点差の合計が0でない（読み取りの誤り、または出典の誤り）")
+
+    _hokkaido_fix_schedule(matches)
+    standings = _hokkaido_fix_standings(standings, matches)
+    if sum(v["gd"] for v in standings.values()) != 0:
+        raise RuntimeError("補正後の順位表の得失点差の合計が0でない")
     return standings, matches
 
 
