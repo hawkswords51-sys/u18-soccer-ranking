@@ -58,10 +58,10 @@
     {
       "rank": 1,
       "team": "ヴィッセル神戸U-18",
-      "pts": 42,
-      "played": 20,
+      "pts": 43,
+      "played": 21,
       "won": 13,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 4,
       "gf": 45,
       "ga": 29,
@@ -83,13 +83,13 @@
       "rank": 3,
       "team": "名古屋グランパスU-18",
       "pts": 38,
-      "played": 20,
+      "played": 21,
       "won": 11,
       "drawn": 5,
-      "lost": 4,
-      "gf": 48,
-      "ga": 32,
-      "gd": 16
+      "lost": 5,
+      "gf": 49,
+      "ga": 34,
+      "gd": 15
     },
     {
       "rank": 4,
@@ -129,6 +129,18 @@
     },
     {
       "rank": 7,
+      "team": "ガンバ大阪ユース",
+      "pts": 30,
+      "played": 21,
+      "won": 8,
+      "drawn": 6,
+      "lost": 7,
+      "gf": 34,
+      "ga": 37,
+      "gd": -3
+    },
+    {
+      "rank": 8,
       "team": "米子北",
       "pts": 28,
       "played": 21,
@@ -138,18 +150,6 @@
       "gf": 44,
       "ga": 33,
       "gd": 11
-    },
-    {
-      "rank": 8,
-      "team": "ガンバ大阪ユース",
-      "pts": 27,
-      "played": 20,
-      "won": 7,
-      "drawn": 6,
-      "lost": 7,
-      "gf": 32,
-      "ga": 36,
-      "gd": -4
     },
     {
       "rank": 9,
@@ -166,10 +166,10 @@
     {
       "rank": 10,
       "team": "東山",
-      "pts": 21,
-      "played": 20,
+      "pts": 22,
+      "played": 21,
       "won": 6,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 11,
       "gf": 25,
       "ga": 33,
@@ -3789,23 +3789,43 @@
       "md": 21,
       "date": "2026-12-05",
       "home": "ガンバ大阪ユース",
-      "hs": null,
-      "as": null,
+      "hs": 2,
+      "as": 1,
       "away": "名古屋グランパスU-18",
-      "status": "scheduled",
+      "status": "played",
       "venue": "OFA万博フットボールセンター グラウンドB",
-      "kickoff": "13:00"
+      "kickoff": "13:00",
+      "reportUrl": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/west/schedule_result/pdf/m2108.pdf",
+      "homeScorers": [
+        {
+          "minute": "31",
+          "name": "早﨑 雅哉アレキサンダー"
+        },
+        {
+          "minute": "65",
+          "name": "早﨑 雅哉アレキサンダー"
+        }
+      ],
+      "awayScorers": [
+        {
+          "minute": "40",
+          "name": "足立 惺洋"
+        }
+      ]
     },
     {
       "md": 21,
       "date": "2026-12-05",
       "home": "ヴィッセル神戸U-18",
-      "hs": null,
-      "as": null,
+      "hs": 0,
+      "as": 0,
       "away": "東山",
-      "status": "scheduled",
+      "status": "played",
       "venue": "いぶきの森球技場(人工芝)",
-      "kickoff": "13:00"
+      "kickoff": "13:00",
+      "reportUrl": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/west/schedule_result/pdf/m2109.pdf",
+      "homeScorers": [],
+      "awayScorers": []
     },
     {
       "md": 21,
@@ -3817,6 +3837,7 @@
       "status": "played",
       "venue": "どらドラパーク米子陸上競技場",
       "kickoff": "11:00",
+      "reportUrl": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/west/schedule_result/pdf/m2107.pdf",
       "homeScorers": [
         {
           "minute": "12",
