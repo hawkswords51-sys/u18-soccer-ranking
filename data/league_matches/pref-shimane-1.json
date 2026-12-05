@@ -66,26 +66,26 @@
     {
       "rank": 3,
       "team": "明誠",
-      "points": 25,
-      "played": 13,
-      "won": 8,
+      "points": 28,
+      "played": 14,
+      "won": 9,
       "drawn": 1,
       "lost": 4,
-      "gf": 38,
-      "ga": 26,
-      "gd": 12
+      "gf": 40,
+      "ga": 27,
+      "gd": 13
     },
     {
       "rank": 4,
       "team": "開星",
       "points": 24,
-      "played": 13,
+      "played": 14,
       "won": 7,
       "drawn": 3,
-      "lost": 3,
-      "gf": 30,
-      "ga": 17,
-      "gd": 13
+      "lost": 4,
+      "gf": 31,
+      "ga": 19,
+      "gd": 12
     },
     {
       "rank": 5,
@@ -102,14 +102,14 @@
     {
       "rank": 6,
       "team": "出雲",
-      "points": 11,
-      "played": 13,
-      "won": 3,
+      "points": 14,
+      "played": 14,
+      "won": 4,
       "drawn": 2,
       "lost": 8,
-      "gf": 13,
-      "ga": 28,
-      "gd": -15
+      "gf": 17,
+      "ga": 31,
+      "gd": -14
     },
     {
       "rank": 7,
@@ -127,13 +127,13 @@
       "rank": 8,
       "team": "松江商業",
       "points": 0,
-      "played": 13,
+      "played": 14,
       "won": 0,
       "drawn": 0,
-      "lost": 13,
-      "gf": 4,
-      "ga": 66,
-      "gd": -62
+      "lost": 14,
+      "gf": 7,
+      "ga": 70,
+      "gd": -63
     }
   ],
   "matches": [
@@ -369,12 +369,13 @@
     },
     {
       "md": 0,
-      "date": "",
-      "home": "開星",
-      "hs": null,
-      "as": null,
-      "away": "明誠",
-      "status": "scheduled"
+      "date": "2026-12-05",
+      "home": "明誠",
+      "hs": 2,
+      "as": 1,
+      "away": "開星",
+      "status": "played",
+      "venue": "中海"
     },
     {
       "md": 0,
@@ -548,12 +549,13 @@
     },
     {
       "md": 0,
-      "date": "",
-      "home": "出雲",
-      "hs": null,
-      "as": null,
-      "away": "松江商業",
-      "status": "scheduled"
+      "date": "2026-12-05",
+      "home": "松江商業",
+      "hs": 3,
+      "as": 4,
+      "away": "出雲",
+      "status": "played",
+      "venue": "出雲工業"
     },
     {
       "md": 0,
@@ -718,23 +720,23 @@
     },
     {
       "team": "明誠",
-      "won": 8,
+      "won": 9,
       "lost": 4,
       "drawn": 1,
-      "pts": 25,
-      "gf": 38,
-      "ga": 26,
-      "played": 13
+      "pts": 28,
+      "gf": 40,
+      "ga": 27,
+      "played": 14
     },
     {
       "team": "開星",
       "won": 7,
-      "lost": 3,
+      "lost": 4,
       "drawn": 3,
       "pts": 24,
-      "gf": 30,
-      "ga": 17,
-      "played": 13
+      "gf": 31,
+      "ga": 19,
+      "played": 14
     },
     {
       "team": "大社B",
@@ -748,13 +750,13 @@
     },
     {
       "team": "出雲",
-      "won": 3,
+      "won": 4,
       "lost": 8,
       "drawn": 2,
-      "pts": 11,
-      "gf": 13,
-      "ga": 28,
-      "played": 13
+      "pts": 14,
+      "gf": 17,
+      "ga": 31,
+      "played": 14
     },
     {
       "team": "出雲工業",
@@ -769,12 +771,12 @@
     {
       "team": "松江商業",
       "won": 0,
-      "lost": 13,
+      "lost": 14,
       "drawn": 0,
       "pts": 0,
-      "gf": 4,
-      "ga": 66,
-      "played": 13
+      "gf": 7,
+      "ga": 70,
+      "played": 14
     }
   ]
 }
