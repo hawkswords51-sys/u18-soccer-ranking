@@ -106,14 +106,14 @@
     {
       "rank": 5,
       "team": "前橋育英",
-      "pts": 31,
-      "played": 20,
-      "won": 9,
+      "pts": 34,
+      "played": 21,
+      "won": 10,
       "drawn": 4,
       "lost": 7,
-      "gf": 32,
-      "ga": 26,
-      "gd": 6
+      "gf": 39,
+      "ga": 28,
+      "gd": 11
     },
     {
       "rank": 6,
@@ -131,13 +131,13 @@
       "rank": 7,
       "team": "帝京長岡",
       "pts": 26,
-      "played": 20,
+      "played": 21,
       "won": 8,
       "drawn": 2,
-      "lost": 10,
-      "gf": 43,
-      "ga": 40,
-      "gd": 3
+      "lost": 11,
+      "gf": 45,
+      "ga": 47,
+      "gd": -2
     },
     {
       "rank": 8,
@@ -154,14 +154,14 @@
     {
       "rank": 9,
       "team": "昌平",
-      "pts": 19,
-      "played": 20,
-      "won": 5,
+      "pts": 22,
+      "played": 21,
+      "won": 6,
       "drawn": 4,
       "lost": 11,
-      "gf": 31,
-      "ga": 49,
-      "gd": -18
+      "gf": 33,
+      "ga": 50,
+      "gd": -17
     },
     {
       "rank": 10,
@@ -179,13 +179,13 @@
       "rank": 11,
       "team": "ベガルタ仙台ユース",
       "pts": 15,
-      "played": 20,
+      "played": 21,
       "won": 3,
       "drawn": 6,
-      "lost": 11,
-      "gf": 18,
-      "ga": 51,
-      "gd": -33
+      "lost": 12,
+      "gf": 19,
+      "ga": 53,
+      "gd": -34
     },
     {
       "rank": 12,
@@ -3803,23 +3803,79 @@
       "md": 21,
       "date": "2026-12-05",
       "home": "前橋育英",
-      "hs": null,
-      "as": null,
+      "hs": 7,
+      "as": 2,
       "away": "帝京長岡",
-      "status": "scheduled",
+      "status": "played",
       "venue": "前橋育英高校高崎グラウンド(人工芝)",
-      "kickoff": "11:00"
+      "kickoff": "11:00",
+      "homeScorers": [
+        {
+          "minute": "3",
+          "name": "結城 快成"
+        },
+        {
+          "minute": "18",
+          "name": "結城 快成"
+        },
+        {
+          "minute": "19",
+          "name": "安藤 大地"
+        },
+        {
+          "minute": "22",
+          "name": "佐々木 悠太"
+        },
+        {
+          "minute": "69",
+          "name": "笹 蒼尉"
+        },
+        {
+          "minute": "74",
+          "name": "関 蒼葉"
+        },
+        {
+          "minute": "78",
+          "name": "韮澤 海成"
+        }
+      ],
+      "awayScorers": [
+        {
+          "minute": "11",
+          "name": "秋山 陽登"
+        },
+        {
+          "minute": "90+4",
+          "name": "霧生 海伊"
+        }
+      ]
     },
     {
       "md": 21,
       "date": "2026-12-05",
       "home": "昌平",
-      "hs": null,
-      "as": null,
+      "hs": 2,
+      "as": 1,
       "away": "ベガルタ仙台ユース",
-      "status": "scheduled",
+      "status": "played",
       "venue": "昌平高校グラウンド(人工芝)",
-      "kickoff": "11:00"
+      "kickoff": "11:00",
+      "homeScorers": [
+        {
+          "minute": "34",
+          "name": "飯島 碧大"
+        },
+        {
+          "minute": "57",
+          "name": "松本 太佑"
+        }
+      ],
+      "awayScorers": [
+        {
+          "minute": "67",
+          "name": "佐々木 亮"
+        }
+      ]
     },
     {
       "md": 21,

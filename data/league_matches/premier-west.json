@@ -118,25 +118,25 @@
     {
       "rank": 6,
       "team": "大津",
-      "pts": 31,
-      "played": 20,
+      "pts": 32,
+      "played": 21,
       "won": 10,
-      "drawn": 1,
+      "drawn": 2,
       "lost": 9,
-      "gf": 31,
-      "ga": 26,
+      "gf": 32,
+      "ga": 27,
       "gd": 5
     },
     {
       "rank": 7,
       "team": "米子北",
-      "pts": 27,
-      "played": 20,
+      "pts": 28,
+      "played": 21,
       "won": 8,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 9,
-      "gf": 43,
-      "ga": 32,
+      "gf": 44,
+      "ga": 33,
       "gd": 11
     },
     {
@@ -3811,12 +3811,24 @@
       "md": 21,
       "date": "2026-12-05",
       "home": "米子北",
-      "hs": null,
-      "as": null,
+      "hs": 1,
+      "as": 1,
       "away": "大津",
-      "status": "scheduled",
+      "status": "played",
       "venue": "どらドラパーク米子陸上競技場",
-      "kickoff": "11:00"
+      "kickoff": "11:00",
+      "homeScorers": [
+        {
+          "minute": "12",
+          "name": "大原 暁"
+        }
+      ],
+      "awayScorers": [
+        {
+          "minute": "64",
+          "name": "山本 翼"
+        }
+      ]
     },
     {
       "md": 21,
