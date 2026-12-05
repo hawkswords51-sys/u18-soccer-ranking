@@ -52,7 +52,7 @@
       "expected": "jfa",
       "actual": "jfa",
       "reason": "",
-      "matchesPlayed": 85,
+      "matchesPlayed": 90,
       "venueCount": 90,
       "venueCountPrev": 90,
       "consecutiveFallback": 0,
@@ -64,7 +64,7 @@
       "expected": "jfa",
       "actual": "jfa",
       "reason": "",
-      "matchesPlayed": 85,
+      "matchesPlayed": 90,
       "venueCount": 90,
       "venueCountPrev": 90,
       "consecutiveFallback": 0,
@@ -98,9 +98,9 @@
     },
     "prince-tokai": {
       "expected": "jfa",
-      "actual": "koko",
-      "reason": "検算不一致 ['三重.試合 日程から計算17≠順位表18', '三重.分 日程から計算2≠順位表3', '三重.得点 日程から計算21≠順位表23'] …（据え置き）",
-      "matchesPlayed": 85,
+      "actual": "jfa",
+      "reason": "",
+      "matchesPlayed": 90,
       "venueCount": 90,
       "venueCountPrev": 90,
       "consecutiveFallback": 0,
@@ -112,7 +112,7 @@
       "expected": "jfa",
       "actual": "jfa",
       "reason": "",
-      "matchesPlayed": 89,
+      "matchesPlayed": 90,
       "venueCount": 90,
       "venueCountPrev": 90,
       "consecutiveFallback": 0,
@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-05T17:15:42+09:00",
+  "updatedAt": "2026-12-05T17:19:56+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -1256,7 +1256,7 @@
     },
     "team_season:avispa-fukuoka-u18": {
       "result": "ok",
-      "note": "試合21・選手31（新規取得1）",
+      "note": "試合21・選手31（新規取得0）",
       "date": "2026-12-05",
       "since": ""
     },
@@ -1292,7 +1292,7 @@
     },
     "team_season:kamimura-gakuen": {
       "result": "ok",
-      "note": "試合21・選手30（新規取得1）",
+      "note": "試合21・選手30（新規取得0）",
       "date": "2026-12-05",
       "since": ""
     },
@@ -1406,13 +1406,13 @@
     },
     "prince_scorers:prince-kanto-1": {
       "result": "ok",
-      "note": "試合85・partial1・none8・スコア不一致0",
+      "note": "試合90・partial1・none8・スコア不一致0",
       "date": "2026-12-05",
       "since": ""
     },
     "prince_scorers:prince-kanto-2": {
       "result": "ok",
-      "note": "試合85・partial0・none0・スコア不一致0",
+      "note": "試合90・partial0・none0・スコア不一致0",
       "date": "2026-12-05",
       "since": ""
     },
@@ -1430,13 +1430,13 @@
     },
     "prince_scorers:prince-tokai": {
       "result": "ok",
-      "note": "試合85・partial2・none1・スコア不一致0",
+      "note": "試合90・partial2・none2・スコア不一致0",
       "date": "2026-12-05",
       "since": ""
     },
     "prince_scorers:prince-kansai-1": {
       "result": "ok",
-      "note": "試合89・partial0・none0・スコア不一致0",
+      "note": "試合90・partial0・none0・スコア不一致0",
       "date": "2026-12-05",
       "since": ""
     },
