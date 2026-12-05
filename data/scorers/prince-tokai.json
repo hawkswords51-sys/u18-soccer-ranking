@@ -2,7 +2,7 @@
   "league": "高円宮杯 JFA U-18 プリンスリーグ 2026 東海 得点ランキング",
   "season": "2026",
   "source": "https://web.gekisaka.jp/pickup/detail/?448176-448176-fl",
-  "lastUpdated": "2026-11-30",
+  "lastUpdated": "2026-12-05",
   "note": "3得点以上の選手のうち上位20名を掲載（20位と同点の選手は一部省略する場合があります）。得点者は出典掲載分の集計で、一部試合は得点者未掲載のため選手合計がチーム総得点と一致しない場合があります。表記はJFA公式の試合記録に合わせて補正。",
   "scorers": [
     {
@@ -128,22 +128,58 @@
   ],
   "coverage": [
     {
+      "team": "静学",
+      "attributed": 56,
+      "gf": 58,
+      "missing": 2
+    },
+    {
+      "team": "開誠館",
+      "attributed": 36,
+      "gf": 42,
+      "missing": 6
+    },
+    {
+      "team": "帝京可児",
+      "attributed": 31,
+      "gf": 33,
+      "missing": 2
+    },
+    {
       "team": "清水",
       "attributed": 30,
       "gf": 32,
       "missing": 2
     },
     {
+      "team": "富士",
+      "attributed": 25,
+      "gf": 29,
+      "missing": 4
+    },
+    {
       "team": "藤枝東",
       "attributed": 26,
-      "gf": 27,
+      "gf": 28,
+      "missing": 2
+    },
+    {
+      "team": "藤枝明誠",
+      "attributed": 22,
+      "gf": 23,
       "missing": 1
     },
     {
       "team": "三重",
       "attributed": 20,
-      "gf": 21,
-      "missing": 1
+      "gf": 23,
+      "missing": 3
+    },
+    {
+      "team": "名電",
+      "attributed": 17,
+      "gf": 19,
+      "missing": 2
     }
   ]
 }
