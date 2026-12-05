@@ -6,16 +6,20 @@
   "lastUpdated": "2026-12-05",
   "teams": [
     {
-      "name": "前橋育英B",
-      "short": "前橋育英B"
-    },
-    {
       "name": "健大高崎",
       "short": "健大高崎"
     },
     {
+      "name": "前橋育英B",
+      "short": "前橋育英B"
+    },
+    {
       "name": "常磐",
       "short": "常磐"
+    },
+    {
+      "name": "桐生第一B",
+      "short": "桐生第一B"
     },
     {
       "name": "前橋商業",
@@ -24,10 +28,6 @@
     {
       "name": "伊勢崎工業",
       "short": "伊勢崎工業"
-    },
-    {
-      "name": "桐生第一B",
-      "short": "桐生第一B"
     },
     {
       "name": "高経大附属",
@@ -49,223 +49,151 @@
   "official_standings": [
     {
       "rank": 1,
-      "team": "前橋育英B",
-      "points": 48,
-      "played": 17,
+      "team": "健大高崎",
+      "points": 49,
+      "played": 18,
       "won": 16,
-      "drawn": 0,
+      "drawn": 1,
       "lost": 1,
-      "gf": 83,
-      "ga": 13,
-      "gd": 70
+      "gf": 74,
+      "ga": 11,
+      "gd": 63
     },
     {
       "rank": 2,
-      "team": "健大高崎",
-      "points": 46,
-      "played": 17,
-      "won": 15,
-      "drawn": 1,
-      "lost": 1,
-      "gf": 72,
-      "ga": 10,
-      "gd": 62
+      "team": "前橋育英B",
+      "points": 48,
+      "played": 18,
+      "won": 16,
+      "drawn": 0,
+      "lost": 2,
+      "gf": 84,
+      "ga": 15,
+      "gd": 69
     },
     {
       "rank": 3,
       "team": "常磐",
-      "points": 33,
-      "played": 17,
+      "points": 34,
+      "played": 18,
       "won": 10,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 4,
-      "gf": 25,
-      "ga": 31,
+      "gf": 26,
+      "ga": 32,
       "gd": -6
     },
     {
       "rank": 4,
-      "team": "前橋商業",
+      "team": "桐生第一B",
       "points": 24,
-      "played": 17,
+      "played": 18,
       "won": 7,
       "drawn": 3,
-      "lost": 7,
-      "gf": 31,
-      "ga": 26,
-      "gd": 5
+      "lost": 8,
+      "gf": 40,
+      "ga": 28,
+      "gd": 12
     },
     {
       "rank": 5,
-      "team": "伊勢崎工業",
-      "points": 23,
-      "played": 17,
-      "won": 6,
-      "drawn": 5,
-      "lost": 6,
-      "gf": 16,
-      "ga": 26,
-      "gd": -10
+      "team": "前橋商業",
+      "points": 24,
+      "played": 18,
+      "won": 7,
+      "drawn": 3,
+      "lost": 8,
+      "gf": 33,
+      "ga": 29,
+      "gd": 4
     },
     {
       "rank": 6,
-      "team": "桐生第一B",
-      "points": 21,
-      "played": 17,
+      "team": "伊勢崎工業",
+      "points": 24,
+      "played": 18,
       "won": 6,
-      "drawn": 3,
-      "lost": 8,
-      "gf": 37,
-      "ga": 28,
-      "gd": 9
+      "drawn": 6,
+      "lost": 6,
+      "gf": 17,
+      "ga": 27,
+      "gd": -10
     },
     {
       "rank": 7,
       "team": "高経大附属",
-      "points": 20,
-      "played": 17,
+      "points": 21,
+      "played": 18,
       "won": 6,
-      "drawn": 2,
+      "drawn": 3,
       "lost": 9,
-      "gf": 25,
-      "ga": 37,
+      "gf": 27,
+      "ga": 39,
       "gd": -12
     },
     {
       "rank": 8,
       "team": "共愛学園",
-      "points": 13,
-      "played": 17,
+      "points": 14,
+      "played": 18,
       "won": 3,
-      "drawn": 4,
+      "drawn": 5,
       "lost": 10,
-      "gf": 22,
-      "ga": 50,
+      "gf": 24,
+      "ga": 52,
       "gd": -28
     },
     {
       "rank": 9,
       "team": "新島学園",
-      "points": 10,
-      "played": 17,
-      "won": 2,
+      "points": 13,
+      "played": 18,
+      "won": 3,
       "drawn": 4,
       "lost": 11,
-      "gf": 17,
-      "ga": 41,
-      "gd": -24
+      "gf": 20,
+      "ga": 43,
+      "gd": -23
     },
     {
       "rank": 10,
       "team": "高崎商業",
       "points": 4,
-      "played": 17,
+      "played": 18,
       "won": 1,
       "drawn": 1,
-      "lost": 15,
+      "lost": 16,
       "gf": 9,
-      "ga": 75,
-      "gd": -66
+      "ga": 78,
+      "gd": -69
     }
   ],
   "matches": [
     {
       "md": 0,
-      "date": "2026-06-20",
+      "date": "2026-12-05",
       "home": "前橋育英B",
       "hs": 1,
-      "as": 4,
+      "as": 2,
       "away": "健大高崎",
       "status": "played"
     },
     {
       "md": 0,
-      "date": "2026-04-29",
-      "home": "前橋育英B",
-      "hs": 4,
-      "as": 0,
-      "away": "常磐",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-11",
-      "home": "前橋育英B",
-      "hs": 1,
-      "as": 0,
-      "away": "前橋商業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-03-14",
-      "home": "前橋育英B",
-      "hs": 3,
-      "as": 0,
-      "away": "伊勢崎工業",
-      "status": "played"
-    },
-    {
-      "md": 0,
       "date": "2026-04-25",
-      "home": "前橋育英B",
+      "home": "健大高崎",
       "hs": 3,
-      "as": 2,
-      "away": "桐生第一B",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-04",
-      "home": "前橋育英B",
-      "hs": 3,
-      "as": 0,
-      "away": "高経大附属",
+      "as": 1,
+      "away": "常磐",
       "status": "played"
     },
     {
       "md": 0,
       "date": "2026-04-18",
-      "home": "前橋育英B",
-      "hs": 4,
-      "as": 0,
-      "away": "共愛学園",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-03-07",
-      "home": "前橋育英B",
-      "hs": 5,
-      "as": 1,
-      "away": "新島学園",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-03-20",
-      "home": "前橋育英B",
-      "hs": 4,
-      "as": 0,
-      "away": "高崎商業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "",
       "home": "健大高崎",
-      "hs": null,
-      "as": null,
-      "away": "前橋育英B",
-      "status": "scheduled"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-25",
-      "home": "健大高崎",
-      "hs": 3,
-      "as": 1,
-      "away": "常磐",
+      "hs": 4,
+      "as": 3,
+      "away": "桐生第一B",
       "status": "played"
     },
     {
@@ -284,15 +212,6 @@
       "hs": 2,
       "as": 0,
       "away": "伊勢崎工業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-18",
-      "home": "健大高崎",
-      "hs": 4,
-      "as": 3,
-      "away": "桐生第一B",
       "status": "played"
     },
     {
@@ -333,11 +252,83 @@
     },
     {
       "md": 0,
-      "date": "2026-11-28",
+      "date": "2026-06-20",
       "home": "前橋育英B",
-      "hs": 14,
+      "hs": 1,
+      "as": 4,
+      "away": "健大高崎",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-29",
+      "home": "前橋育英B",
+      "hs": 4,
       "as": 0,
       "away": "常磐",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-25",
+      "home": "前橋育英B",
+      "hs": 3,
+      "as": 2,
+      "away": "桐生第一B",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-11",
+      "home": "前橋育英B",
+      "hs": 1,
+      "as": 0,
+      "away": "前橋商業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-03-14",
+      "home": "前橋育英B",
+      "hs": 3,
+      "as": 0,
+      "away": "伊勢崎工業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-04",
+      "home": "前橋育英B",
+      "hs": 3,
+      "as": 0,
+      "away": "高経大附属",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-18",
+      "home": "前橋育英B",
+      "hs": 4,
+      "as": 0,
+      "away": "共愛学園",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-03-07",
+      "home": "前橋育英B",
+      "hs": 5,
+      "as": 1,
+      "away": "新島学園",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-03-20",
+      "home": "前橋育英B",
+      "hs": 4,
+      "as": 0,
+      "away": "高崎商業",
       "status": "played"
     },
     {
@@ -347,6 +338,24 @@
       "hs": 3,
       "as": 0,
       "away": "常磐",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-11-28",
+      "home": "前橋育英B",
+      "hs": 14,
+      "as": 0,
+      "away": "常磐",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-11",
+      "home": "常磐",
+      "hs": 2,
+      "as": 1,
+      "away": "桐生第一B",
       "status": "played"
     },
     {
@@ -365,15 +374,6 @@
       "hs": 1,
       "as": 0,
       "away": "伊勢崎工業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-11",
-      "home": "常磐",
-      "hs": 2,
-      "as": 1,
-      "away": "桐生第一B",
       "status": "played"
     },
     {
@@ -414,180 +414,18 @@
     },
     {
       "md": 0,
-      "date": "2026-09-26",
-      "home": "前橋育英B",
-      "hs": 5,
-      "as": 2,
-      "away": "前橋商業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-22",
-      "home": "健大高崎",
-      "hs": 4,
-      "as": 0,
-      "away": "前橋商業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-19",
-      "home": "常磐",
-      "hs": 1,
-      "as": 0,
-      "away": "前橋商業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-18",
-      "home": "前橋商業",
-      "hs": 1,
-      "as": 2,
-      "away": "伊勢崎工業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-12",
-      "home": "桐生第一B",
-      "hs": 1,
-      "as": 2,
-      "away": "前橋商業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-29",
-      "home": "前橋商業",
-      "hs": 1,
-      "as": 2,
-      "away": "高経大附属",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-05",
-      "home": "共愛学園",
-      "hs": 1,
-      "as": 5,
-      "away": "前橋商業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-06-20",
-      "home": "前橋商業",
-      "hs": 1,
-      "as": 1,
-      "away": "新島学園",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-25",
-      "home": "前橋商業",
-      "hs": 1,
-      "as": 0,
-      "away": "高崎商業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-12",
-      "home": "前橋育英B",
-      "hs": 5,
-      "as": 0,
-      "away": "伊勢崎工業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-05",
-      "home": "健大高崎",
-      "hs": 5,
-      "as": 0,
-      "away": "伊勢崎工業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "",
-      "home": "伊勢崎工業",
-      "hs": null,
-      "as": null,
-      "away": "常磐",
-      "status": "scheduled"
-    },
-    {
-      "md": 0,
       "date": "2026-10-03",
-      "home": "前橋商業",
-      "hs": 0,
-      "as": 0,
-      "away": "伊勢崎工業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-11-28",
-      "home": "桐生第一B",
-      "hs": 2,
-      "as": 2,
-      "away": "伊勢崎工業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-26",
-      "home": "高経大附属",
+      "home": "健大高崎",
       "hs": 1,
-      "as": 2,
-      "away": "伊勢崎工業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-11-21",
-      "home": "共愛学園",
-      "hs": 3,
-      "as": 3,
-      "away": "伊勢崎工業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-03-20",
-      "home": "伊勢崎工業",
-      "hs": 1,
-      "as": 0,
-      "away": "新島学園",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-22",
-      "home": "高崎商業",
-      "hs": 0,
-      "as": 2,
-      "away": "伊勢崎工業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-11-21",
-      "home": "前橋育英B",
-      "hs": 3,
       "as": 1,
       "away": "桐生第一B",
       "status": "played"
     },
     {
       "md": 0,
-      "date": "2026-10-03",
-      "home": "健大高崎",
-      "hs": 1,
+      "date": "2026-11-21",
+      "home": "前橋育英B",
+      "hs": 3,
       "as": 1,
       "away": "桐生第一B",
       "status": "played"
@@ -658,10 +496,163 @@
     {
       "md": 0,
       "date": "2026-09-22",
+      "home": "健大高崎",
+      "hs": 4,
+      "as": 0,
+      "away": "前橋商業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-26",
       "home": "前橋育英B",
       "hs": 5,
-      "as": 1,
+      "as": 2,
+      "away": "前橋商業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-19",
+      "home": "常磐",
+      "hs": 1,
+      "as": 0,
+      "away": "前橋商業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-12",
+      "home": "桐生第一B",
+      "hs": 1,
+      "as": 2,
+      "away": "前橋商業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-18",
+      "home": "前橋商業",
+      "hs": 1,
+      "as": 2,
+      "away": "伊勢崎工業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-29",
+      "home": "前橋商業",
+      "hs": 1,
+      "as": 2,
       "away": "高経大附属",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-05",
+      "home": "共愛学園",
+      "hs": 1,
+      "as": 5,
+      "away": "前橋商業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-06-20",
+      "home": "前橋商業",
+      "hs": 1,
+      "as": 1,
+      "away": "新島学園",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-25",
+      "home": "前橋商業",
+      "hs": 1,
+      "as": 0,
+      "away": "高崎商業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-05",
+      "home": "健大高崎",
+      "hs": 5,
+      "as": 0,
+      "away": "伊勢崎工業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-12",
+      "home": "前橋育英B",
+      "hs": 5,
+      "as": 0,
+      "away": "伊勢崎工業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-12-05",
+      "home": "常磐",
+      "hs": 1,
+      "as": 1,
+      "away": "伊勢崎工業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-11-28",
+      "home": "桐生第一B",
+      "hs": 2,
+      "as": 2,
+      "away": "伊勢崎工業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-10-03",
+      "home": "前橋商業",
+      "hs": 0,
+      "as": 0,
+      "away": "伊勢崎工業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-26",
+      "home": "高経大附属",
+      "hs": 1,
+      "as": 2,
+      "away": "伊勢崎工業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-11-21",
+      "home": "共愛学園",
+      "hs": 3,
+      "as": 3,
+      "away": "伊勢崎工業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-03-20",
+      "home": "伊勢崎工業",
+      "hs": 1,
+      "as": 0,
+      "away": "新島学園",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-22",
+      "home": "高崎商業",
+      "hs": 0,
+      "as": 2,
+      "away": "伊勢崎工業",
       "status": "played"
     },
     {
@@ -675,10 +666,28 @@
     },
     {
       "md": 0,
+      "date": "2026-09-22",
+      "home": "前橋育英B",
+      "hs": 5,
+      "as": 1,
+      "away": "高経大附属",
+      "status": "played"
+    },
+    {
+      "md": 0,
       "date": "2026-09-12",
       "home": "常磐",
       "hs": 2,
       "as": 1,
+      "away": "高経大附属",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-05",
+      "home": "桐生第一B",
+      "hs": 4,
+      "as": 0,
       "away": "高経大附属",
       "status": "played"
     },
@@ -702,21 +711,12 @@
     },
     {
       "md": 0,
-      "date": "2026-09-05",
-      "home": "桐生第一B",
-      "hs": 4,
-      "as": 0,
+      "date": "2026-12-05",
+      "home": "共愛学園",
+      "hs": 2,
+      "as": 2,
       "away": "高経大附属",
       "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "",
-      "home": "高経大附属",
-      "hs": null,
-      "as": null,
-      "away": "共愛学園",
-      "status": "scheduled"
     },
     {
       "md": 0,
@@ -738,15 +738,6 @@
     },
     {
       "md": 0,
-      "date": "2026-10-03",
-      "home": "前橋育英B",
-      "hs": 6,
-      "as": 1,
-      "away": "共愛学園",
-      "status": "played"
-    },
-    {
-      "md": 0,
       "date": "2026-09-26",
       "home": "健大高崎",
       "hs": 2,
@@ -756,9 +747,27 @@
     },
     {
       "md": 0,
+      "date": "2026-10-03",
+      "home": "前橋育英B",
+      "hs": 6,
+      "as": 1,
+      "away": "共愛学園",
+      "status": "played"
+    },
+    {
+      "md": 0,
       "date": "2026-09-22",
       "home": "常磐",
       "hs": 1,
+      "as": 1,
+      "away": "共愛学園",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-19",
+      "home": "桐生第一B",
+      "hs": 5,
       "as": 1,
       "away": "共愛学園",
       "status": "played"
@@ -779,15 +788,6 @@
       "hs": 0,
       "as": 0,
       "away": "伊勢崎工業",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-19",
-      "home": "桐生第一B",
-      "hs": 5,
-      "as": 1,
-      "away": "共愛学園",
       "status": "played"
     },
     {
@@ -819,19 +819,19 @@
     },
     {
       "md": 0,
-      "date": "2026-09-05",
-      "home": "前橋育英B",
+      "date": "2026-11-28",
+      "home": "健大高崎",
       "hs": 5,
-      "as": 1,
+      "as": 0,
       "away": "新島学園",
       "status": "played"
     },
     {
       "md": 0,
-      "date": "2026-11-28",
-      "home": "健大高崎",
+      "date": "2026-09-05",
+      "home": "前橋育英B",
       "hs": 5,
-      "as": 0,
+      "as": 1,
       "away": "新島学園",
       "status": "played"
     },
@@ -846,27 +846,27 @@
     },
     {
       "md": 0,
-      "date": "",
-      "home": "新島学園",
-      "hs": null,
-      "as": null,
-      "away": "前橋商業",
-      "status": "scheduled"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-19",
-      "home": "伊勢崎工業",
-      "hs": 1,
+      "date": "2026-09-22",
+      "home": "桐生第一B",
+      "hs": 0,
       "as": 0,
       "away": "新島学園",
       "status": "played"
     },
     {
       "md": 0,
-      "date": "2026-09-22",
-      "home": "桐生第一B",
-      "hs": 0,
+      "date": "2026-12-05",
+      "home": "前橋商業",
+      "hs": 2,
+      "as": 3,
+      "away": "新島学園",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-19",
+      "home": "伊勢崎工業",
+      "hs": 1,
       "as": 0,
       "away": "新島学園",
       "status": "played"
@@ -900,15 +900,6 @@
     },
     {
       "md": 0,
-      "date": "2026-09-19",
-      "home": "前橋育英B",
-      "hs": 12,
-      "as": 0,
-      "away": "高崎商業",
-      "status": "played"
-    },
-    {
-      "md": 0,
       "date": "2026-09-12",
       "home": "健大高崎",
       "hs": 11,
@@ -918,8 +909,26 @@
     },
     {
       "md": 0,
+      "date": "2026-09-19",
+      "home": "前橋育英B",
+      "hs": 12,
+      "as": 0,
+      "away": "高崎商業",
+      "status": "played"
+    },
+    {
+      "md": 0,
       "date": "2026-09-05",
       "home": "常磐",
+      "hs": 3,
+      "as": 0,
+      "away": "高崎商業",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-12-05",
+      "home": "桐生第一B",
       "hs": 3,
       "as": 0,
       "away": "高崎商業",
@@ -942,15 +951,6 @@
       "as": 2,
       "away": "伊勢崎工業",
       "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "",
-      "home": "高崎商業",
-      "hs": null,
-      "as": null,
-      "away": "桐生第一B",
-      "status": "scheduled"
     },
     {
       "md": 0,
@@ -982,104 +982,104 @@
   ],
   "source_standings": [
     {
-      "team": "前橋育英B",
-      "pts": 48,
-      "played": 17,
-      "won": 16,
-      "drawn": 0,
-      "lost": 1,
-      "gf": 83,
-      "ga": 13
-    },
-    {
       "team": "健大高崎",
-      "pts": 46,
-      "played": 17,
-      "won": 15,
+      "pts": 49,
+      "played": 18,
+      "won": 16,
       "drawn": 1,
       "lost": 1,
-      "gf": 72,
-      "ga": 10
+      "gf": 74,
+      "ga": 11
+    },
+    {
+      "team": "前橋育英B",
+      "pts": 48,
+      "played": 18,
+      "won": 16,
+      "drawn": 0,
+      "lost": 2,
+      "gf": 84,
+      "ga": 15
     },
     {
       "team": "常磐",
-      "pts": 33,
-      "played": 17,
+      "pts": 34,
+      "played": 18,
       "won": 10,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 4,
-      "gf": 25,
-      "ga": 31
+      "gf": 26,
+      "ga": 32
+    },
+    {
+      "team": "桐生第一B",
+      "pts": 24,
+      "played": 18,
+      "won": 7,
+      "drawn": 3,
+      "lost": 8,
+      "gf": 40,
+      "ga": 28
     },
     {
       "team": "前橋商業",
       "pts": 24,
-      "played": 17,
+      "played": 18,
       "won": 7,
       "drawn": 3,
-      "lost": 7,
-      "gf": 31,
-      "ga": 26
+      "lost": 8,
+      "gf": 33,
+      "ga": 29
     },
     {
       "team": "伊勢崎工業",
-      "pts": 23,
-      "played": 17,
+      "pts": 24,
+      "played": 18,
       "won": 6,
-      "drawn": 5,
+      "drawn": 6,
       "lost": 6,
-      "gf": 16,
-      "ga": 26
-    },
-    {
-      "team": "桐生第一B",
-      "pts": 21,
-      "played": 17,
-      "won": 6,
-      "drawn": 3,
-      "lost": 8,
-      "gf": 37,
-      "ga": 28
+      "gf": 17,
+      "ga": 27
     },
     {
       "team": "高経大附属",
-      "pts": 20,
-      "played": 17,
+      "pts": 21,
+      "played": 18,
       "won": 6,
-      "drawn": 2,
+      "drawn": 3,
       "lost": 9,
-      "gf": 25,
-      "ga": 37
+      "gf": 27,
+      "ga": 39
     },
     {
       "team": "共愛学園",
-      "pts": 13,
-      "played": 17,
+      "pts": 14,
+      "played": 18,
       "won": 3,
-      "drawn": 4,
+      "drawn": 5,
       "lost": 10,
-      "gf": 22,
-      "ga": 50
+      "gf": 24,
+      "ga": 52
     },
     {
       "team": "新島学園",
-      "pts": 10,
-      "played": 17,
-      "won": 2,
+      "pts": 13,
+      "played": 18,
+      "won": 3,
       "drawn": 4,
       "lost": 11,
-      "gf": 17,
-      "ga": 41
+      "gf": 20,
+      "ga": 43
     },
     {
       "team": "高崎商業",
       "pts": 4,
-      "played": 17,
+      "played": 18,
       "won": 1,
       "drawn": 1,
-      "lost": 15,
+      "lost": 16,
       "gf": 9,
-      "ga": 75
+      "ga": 78
     }
   ]
 }

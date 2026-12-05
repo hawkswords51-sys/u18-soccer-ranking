@@ -73,6 +73,18 @@
     },
     {
       "rank": 3,
+      "team": "履正社B",
+      "points": 32,
+      "played": 18,
+      "won": 9,
+      "drawn": 5,
+      "lost": 4,
+      "gf": 33,
+      "ga": 25,
+      "gd": 8
+    },
+    {
+      "rank": 4,
       "team": "清風",
       "points": 30,
       "played": 17,
@@ -82,18 +94,6 @@
       "gf": 20,
       "ga": 17,
       "gd": 3
-    },
-    {
-      "rank": 4,
-      "team": "履正社B",
-      "points": 29,
-      "played": 17,
-      "won": 8,
-      "drawn": 5,
-      "lost": 4,
-      "gf": 30,
-      "ga": 24,
-      "gd": 6
     },
     {
       "rank": 5,
@@ -135,13 +135,13 @@
       "rank": 8,
       "team": "摂津",
       "points": 17,
-      "played": 17,
+      "played": 18,
       "won": 5,
       "drawn": 2,
-      "lost": 10,
-      "gf": 24,
-      "ga": 37,
-      "gd": -13
+      "lost": 11,
+      "gf": 25,
+      "ga": 40,
+      "gd": -15
     },
     {
       "rank": 9,
@@ -758,10 +758,10 @@
       "md": 18,
       "date": "2026-12-05",
       "home": "摂津",
-      "hs": null,
-      "as": null,
+      "hs": 1,
+      "as": 3,
       "away": "履正社B",
-      "status": "scheduled"
+      "status": "played"
     },
     {
       "md": 9,
@@ -1004,17 +1004,17 @@
     },
     {
       "team": "履正社B",
-      "pts": 29,
-      "gf": 30,
-      "ga": 24,
-      "rank": 4
+      "pts": 32,
+      "gf": 33,
+      "ga": 25,
+      "rank": 3
     },
     {
       "team": "清風",
       "pts": 30,
       "gf": 20,
       "ga": 17,
-      "rank": 3
+      "rank": 4
     },
     {
       "team": "常翔学園",
@@ -1033,8 +1033,8 @@
     {
       "team": "摂津",
       "pts": 17,
-      "gf": 24,
-      "ga": 37,
+      "gf": 25,
+      "ga": 40,
       "rank": 8
     },
     {
