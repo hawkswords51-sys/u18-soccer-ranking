@@ -98,8 +98,8 @@
     },
     "prince-tokai": {
       "expected": "jfa",
-      "actual": "jfa",
-      "reason": "",
+      "actual": "koko",
+      "reason": "検算不一致 ['三重.試合 日程から計算17≠順位表18', '三重.分 日程から計算2≠順位表3', '三重.得点 日程から計算21≠順位表23'] …（据え置き）",
       "matchesPlayed": 85,
       "venueCount": 90,
       "venueCountPrev": 90,
@@ -112,7 +112,7 @@
       "expected": "jfa",
       "actual": "jfa",
       "reason": "",
-      "matchesPlayed": 85,
+      "matchesPlayed": 89,
       "venueCount": 90,
       "venueCountPrev": 90,
       "consecutiveFallback": 0,
@@ -160,7 +160,7 @@
       "expected": "jfa",
       "actual": "jfa",
       "reason": "",
-      "matchesPlayed": 87,
+      "matchesPlayed": 90,
       "venueCount": 90,
       "venueCountPrev": 90,
       "consecutiveFallback": 0,
@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-05T13:56:56+09:00",
+  "updatedAt": "2026-12-05T14:59:37+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -1273,14 +1273,14 @@
       "since": ""
     },
     "team_season:gamba-osaka-youth": {
-      "result": "ok",
-      "note": "試合20・選手44（新規取得0）",
+      "result": "gate_failed",
+      "note": "得点の合計が合わない（一覧33＋一覧外0＋OG1＝34 ≠ 順位表32）",
       "date": "2026-12-05",
-      "since": ""
+      "since": "2026-12-05"
     },
     "team_season:higashiyama": {
       "result": "ok",
-      "note": "試合20・選手31（新規取得0）",
+      "note": "試合20・選手31（新規取得0）／選手一覧を据え置き（出場試合数が合わない 13件：1 麻生 太朗: 一覧21 ≠ 出場記録20）",
       "date": "2026-12-05",
       "since": ""
     },
@@ -1321,10 +1321,10 @@
       "since": ""
     },
     "team_season:nagoya-grampus-u18": {
-      "result": "ok",
-      "note": "試合20・選手43（新規取得0）／選手一覧を据え置き（出場試合数が合わない 1件：32 中根 佳祐: 一覧6 ≠ 出場記録5）",
+      "result": "gate_failed",
+      "note": "得点の合計が合わない（一覧46＋一覧外2＋OG1＝49 ≠ 順位表48）",
       "date": "2026-12-05",
-      "since": ""
+      "since": "2026-12-05"
     },
     "team_season:ohtsu": {
       "result": "ok",
@@ -1376,7 +1376,7 @@
     },
     "team_season:vissel-kobe-u18": {
       "result": "ok",
-      "note": "試合20・選手33（新規取得0）",
+      "note": "試合20・選手33（新規取得0）／選手一覧を据え置き（出場試合数が合わない 14件：1 胡 云皓: 一覧21 ≠ 出場記録20）",
       "date": "2026-12-05",
       "since": ""
     },
@@ -1442,7 +1442,7 @@
     },
     "prince_scorers:prince-kansai-2": {
       "result": "ok",
-      "note": "試合85・partial1・none3・スコア不一致0",
+      "note": "試合90・partial1・none3・スコア不一致0",
       "date": "2026-12-05",
       "since": ""
     },
@@ -1460,7 +1460,7 @@
     },
     "prince_scorers:prince-kyushu-1": {
       "result": "ok",
-      "note": "試合85・partial0・none4・スコア不一致0",
+      "note": "試合90・partial0・none6・スコア不一致0",
       "date": "2026-12-05",
       "since": ""
     },
