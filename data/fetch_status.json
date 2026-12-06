@@ -38,13 +38,13 @@
     },
     "prince-tohoku": {
       "expected": "jfa",
-      "actual": "koko",
-      "reason": "検算不一致 ['学法石川.試合 日程から計算18≠順位表17', '学法石川.勝 日程から計算3≠順位表2', '学法石川.得点 日程から計算14≠順位表13'] …（据え置き）",
-      "matchesPlayed": 89,
+      "actual": "jfa",
+      "reason": "",
+      "matchesPlayed": 90,
       "venueCount": 90,
       "venueCountPrev": 90,
-      "consecutiveFallback": 1,
-      "consecutiveFallbackPrev": 0,
+      "consecutiveFallback": 0,
+      "consecutiveFallbackPrev": 1,
       "fallbackSince": "2026-12-06",
       "fallbackDays": 1
     },
@@ -172,7 +172,7 @@
       "expected": "jfa",
       "actual": "jfa",
       "reason": "",
-      "matchesPlayed": 85,
+      "matchesPlayed": 86,
       "venueCount": 90,
       "venueCountPrev": 90,
       "consecutiveFallback": 0,
@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-06T13:58:37+09:00",
+  "updatedAt": "2026-12-06T14:02:49+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -1343,10 +1343,10 @@
       "since": ""
     },
     "team_season:aomori-yamada": {
-      "result": "ok",
-      "note": "試合20・選手30（新規取得0）",
+      "result": "gate_failed",
+      "note": "得点の合計が合わない（一覧29＋一覧外8＋OG0＝37 ≠ 順位表33）",
       "date": "2026-12-06",
-      "since": ""
+      "since": "2026-12-06"
     },
     "team_season:avispa-fukuoka-u18": {
       "result": "ok",
@@ -1356,7 +1356,7 @@
     },
     "team_season:fagiano-okayama-u18": {
       "result": "ok",
-      "note": "試合21・選手38（新規取得1）",
+      "note": "試合21・選手38（新規取得0）",
       "date": "2026-12-06",
       "since": ""
     },
@@ -1397,10 +1397,10 @@
       "since": ""
     },
     "team_season:kashiwa-reysol-u18": {
-      "result": "ok",
-      "note": "試合20・選手30（新規取得0）",
+      "result": "gate_failed",
+      "note": "得点の合計が合わない（一覧32＋一覧外2＋OG0＝34 ≠ 順位表32）",
       "date": "2026-12-06",
-      "since": ""
+      "since": "2026-12-06"
     },
     "team_season:kawasaki-frontale-u18": {
       "result": "ok",
@@ -1440,7 +1440,7 @@
     },
     "team_season:sanfrecce-hiroshima-youth": {
       "result": "ok",
-      "note": "試合21・選手32（新規取得1）",
+      "note": "試合21・選手32（新規取得0）",
       "date": "2026-12-06",
       "since": ""
     },
