@@ -51,26 +51,63 @@
     .univ-src { margin:8px 0 0; font-size:0.76rem; opacity:0.72; }
     .inc-result { border:1px solid var(--border-color,#d8dde8); border-radius:10px; padding:14px 16px;
       background:var(--bg-card,transparent); line-height:1.9; }
-    /* [2026-11-25] 組み合わせ・結果・順位表（scraper/generate_incolle_page.py が書く部分） */
+    /* [2026-12-06] 組み合わせ・結果・順位表の作り直し（scraper/generate_incolle_page.py が書く部分）
+       ラウンドごとの折りたたみ・グループのカード・「チーム｜スコア｜チーム」の行 */
+    .inc-nav { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; }
+    .inc-nav a { display:flex; flex-direction:column; padding:7px 14px; border:1px solid var(--border-color,#d8dde8);
+      border-radius:10px; text-decoration:none; color:inherit; background:var(--bg-white,#fff); line-height:1.35; font-size:0.9rem; font-weight:600; }
+    .inc-nav a:hover { border-color:var(--primary-color,#1e3a8a); }
+    .inc-nav a small { font-size:0.72rem; font-weight:400; opacity:0.7; }
+    .inc-nav a.is-live { border:2px solid var(--primary-color,#1e3a8a); }
+    .inc-stage { margin:16px 0; border:1px solid var(--border-color,#d8dde8); border-radius:12px; background:var(--bg-white,#fff); }
+    .inc-stage > summary { list-style:none; cursor:pointer; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; padding:14px 16px; }
+    .inc-stage > summary::-webkit-details-marker { display:none; }
+    .inc-stage > summary h3 { margin:0; font-size:1.08rem; }
+    .inc-stage-date { font-size:0.82rem; opacity:0.75; }
+    .inc-stage-extra { font-size:0.88rem; font-weight:600; }
+    .inc-toggle { margin-left:auto; font-size:0.8rem; opacity:0.7; white-space:nowrap; }
+    .inc-toggle::after { content:"開く ▾"; }
+    .inc-stage[open] .inc-toggle::after { content:"閉じる ▴"; }
+    .inc-stage-body { padding:4px 16px 16px; border-top:1px solid var(--border-color,#d8dde8); }
+    .inc-badge { display:inline-block; padding:1px 9px; border-radius:999px; font-size:0.72rem; font-weight:600;
+      border:1px solid currentColor; white-space:nowrap; line-height:1.6; }
+    .inc-badge.is-done { color:var(--text-light,#666); }
+    .inc-badge.is-live { color:var(--success-color,#28a745); }
+    .inc-badge.is-todo { color:var(--accent-color,#2563eb); }
+    .inc-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap:14px; margin-top:12px; }
+    .inc-card { border:1px solid var(--border-color,#d8dde8); border-radius:10px; padding:12px 14px; background:var(--bg-card,#fff); margin-top:12px; }
+    .inc-cards .inc-card { margin-top:0; }
+    .inc-card-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin-bottom:6px; }
+    .inc-card-head h4 { margin:0; font-size:1.02rem; }
+    .inc-card-sub { font-size:0.78rem; opacity:0.7; }
+    .inc-card-head .inc-badge { margin-left:auto; }
+    .inc-day { margin:12px 0 2px; font-size:0.78rem; font-weight:600; opacity:0.75; }
+    .inc-card > .inc-day:first-child { margin-top:0; }
+    .inc-ms { list-style:none; margin:0; padding:0; }
+    .inc-m { padding:7px 0 6px; border-top:1px solid var(--border-color,#e2e8f0); }
+    .inc-m-row { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:10px; }
+    .inc-m-team { font-size:0.9rem; line-height:1.45; }
+    .inc-m-home { text-align:right; }
+    .inc-m-team.is-lose { opacity:0.6; }
+    .inc-m-mid { text-align:center; min-width:64px; }
+    .inc-m-score { display:inline-block; min-width:58px; padding:2px 8px; border-radius:6px; background:rgba(127,127,127,0.14);
+      font-weight:700; font-size:1rem; font-variant-numeric:tabular-nums; }
+    .inc-m-score i { font-style:normal; margin:0 5px; opacity:0.6; }
+    .inc-m-score.is-time { background:transparent; border:1px dashed var(--border-color,#d8dde8); font-weight:500; font-size:0.82rem; opacity:0.85; }
+    .inc-m-note { display:block; margin-top:2px; font-size:0.7rem; opacity:0.75; }
+    .inc-m-meta { text-align:center; margin-top:2px; font-size:0.72rem; opacity:0.55; }
     .inc-table { width:100%; border-collapse:collapse; font-size:0.86rem; }
-    .inc-table th, .inc-table td { border-bottom:1px solid var(--border-color,#e2e8f0); padding:6px 5px; text-align:center; }
-    .inc-table th { font-weight:600; opacity:0.85; white-space:nowrap; }
-    .inc-table .inc-no, .inc-table .inc-date { opacity:0.65; font-size:0.85em; white-space:nowrap; }
-    .inc-table .inc-home { text-align:right; }
-    .inc-table .inc-away { text-align:left; }
-    .inc-table .inc-score { white-space:nowrap; padding:6px 8px; }
-    .inc-table .inc-venue { font-size:0.82em; opacity:0.75; }
-    .inc-standings td { white-space:nowrap; }
+    .inc-table th, .inc-table td { border-bottom:1px solid var(--border-color,#e2e8f0); padding:5px 5px; text-align:center; white-space:nowrap; }
+    .inc-table th { font-weight:600; font-size:0.78rem; opacity:0.75; }
     .inc-standings .inc-team { text-align:left; white-space:normal; }
-    .inc-standings tr.inc-adv td:first-child { color:var(--danger-color,#dc2626); font-weight:700; }
-    .inc-rep { display:inline-block; margin:0 4px; padding:0 6px; border-radius:999px; font-size:0.74em;
-      border:1px solid var(--border-color,#d8dde8); opacity:0.8; white-space:nowrap; }
-    .inc-tbd { opacity:0.65; font-size:0.92em; }
-    .inc-time { opacity:0.75; font-size:0.92em; }
-    .inc-pk { display:inline-block; margin-left:5px; font-size:0.78em; opacity:0.8; }
-    .inc-st-note { margin:4px 0 8px; font-size:0.8rem; opacity:0.75; }
-    .inc-group { margin:18px 0 6px; font-size:1rem; }
-    .inc-group span { margin-left:10px; font-size:0.8em; font-weight:400; opacity:0.75; }
+    .inc-standings .inc-pts { font-weight:700; }
+    .inc-standings tr.inc-adv td { background:rgba(59,130,246,0.10); }
+    .inc-standings tr.inc-adv td.inc-rk { box-shadow:inset 3px 0 0 var(--primary-color,#1e3a8a); color:var(--primary-color,#1e3a8a); font-weight:700; }
+    .inc-rep { display:inline-block; margin:0 5px; padding:0 6px; border-radius:999px; font-size:0.7em;
+      border:1px solid var(--border-color,#d8dde8); opacity:0.75; white-space:nowrap; vertical-align:middle; }
+    .inc-tbd { opacity:0.65; font-size:0.9em; }
+    .inc-st-note, .lp-section p.inc-st-note { margin:4px 0 2px; font-size:0.76rem; line-height:1.6; opacity:0.7; }
+    .inc-stage-body p.univ-note { font-size:0.85rem; line-height:1.75; }
     .inc-flow { margin:4px 0 12px; font-size:0.88rem; line-height:1.7; }
     .inc-step { border:1px solid var(--border-color,#d8dde8); border-radius:10px; padding:10px 12px;
       background:var(--bg-card,transparent); }
@@ -78,7 +115,16 @@
     .inc-main { border-color:var(--primary-color,#2563eb); border-width:2px; }
     .inc-split { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .inc-arrow { text-align:center; padding:6px 0; font-weight:600; opacity:0.85; }
-    @media (max-width:560px) { .inc-split { grid-template-columns:1fr; } }
+    @media (max-width:560px) {
+      .inc-split { grid-template-columns:1fr; }
+      .inc-hide-sm { display:none; }
+      .inc-stage-body { padding:4px 10px 12px; }
+      .inc-card { padding:10px 10px; }
+      .inc-m-team { font-size:0.84rem; }
+      .inc-m-row { gap:6px; }
+      .inc-m .inc-rep { display:block; width:max-content; margin:1px 0 0; }
+      .inc-m-home .inc-rep { margin-left:auto; }
+    }
   </style>
 </head>
 <body>
@@ -182,6 +228,12 @@
         </div>
         <p class="univ-note">前回王者の筑波大学（関東第10代表）と、前回準優勝で今夏の総理大臣杯準優勝の国士舘大学（関東第1代表）、総理大臣杯優勝の流通経済大学（関東第3代表）も出場します。筑波大学は予選ラウンドの福岡大学戦からのスタートです。</p>
 <!-- INCOLLE_ROUNDS_START -->
+        <nav class="inc-nav" aria-label="ラウンドへ移動">
+          <a href="#inc-prelim" class="is-done"><span>予選ラウンド</span><small>終了</small></a>
+          <a href="#inc-final-gs" class="is-live"><span>決勝ラウンド グループ</span><small>進行中</small></a>
+          <a href="#inc-ko" class="is-todo"><span>準々決勝〜決勝</span><small>これから</small></a>
+          <a href="#inc-strength" class="is-done"><span>強化ラウンド</span><small>終了</small></a>
+        </nav>
         <h3 style="margin:18px 0 6px;">大会の流れ</h3>
         <div class="inc-flow" aria-label="大会の流れ">
           <div class="inc-step"><strong>予選ラウンド</strong>11月28日（土）／20チーム・10試合（1試合の勝ち抜き）</div>
@@ -196,239 +248,284 @@
             </div>
           </div>
         </div>
-        <h3 style="margin:22px 0 6px;">予選ラウンド（プレーオフ）　11月28日（土）</h3>
-        <p class="univ-note">20チームが1試合だけの勝ち抜き戦を行い、勝った10チームが決勝ラウンド、負けた10チームが強化ラウンドへ進みます。全国9会場（栃木の会場で2試合）。90分で決着しなければ延長30分とPK戦。勝ったチームは色つきで表示し、次のラウンドの表に自動で入ります。</p>
-        <div class="univ-scroll">
-        <table class="inc-table">
-          <thead><tr><th>No.</th><th style="text-align:right;">チーム</th><th>スコア</th><th style="text-align:left;">チーム</th><th>会場</th></tr></thead>
-          <tbody>
-            <tr><td class="inc-no">[1]</td><td class="inc-home">仙台大学<span class="inc-rep">東北第1</span></td><td class="inc-score"><strong>1 - 2</strong></td><td class="inc-away"><span class="match-winner">早稲田大学</span><span class="inc-rep">関東第9</span></td><td class="inc-venue">Jヴィレッジスタジアム（福島）</td></tr>
-            <tr><td class="inc-no">[2]</td><td class="inc-home"><span class="match-winner">新潟医療福祉大学</span><span class="inc-rep">北信越第1</span></td><td class="inc-score"><strong>3 - 3</strong><span class="inc-pk">PK5-4</span></td><td class="inc-away">関西大学<span class="inc-rep">関西第4</span></td><td class="inc-venue">新発田市五十公野公園陸上競技場（新潟）</td></tr>
-            <tr><td class="inc-no">[3]</td><td class="inc-home"><span class="match-winner">東洋大学</span><span class="inc-rep">関東第4</span></td><td class="inc-score"><strong>1 - 0</strong></td><td class="inc-away">札幌大学<span class="inc-rep">北海道</span></td><td class="inc-venue">多摩市立陸上競技場（東京）</td></tr>
-            <tr><td class="inc-no">[4]</td><td class="inc-home"><span class="match-winner">中央大学</span><span class="inc-rep">関東第5</span></td><td class="inc-score"><strong>6 - 0</strong></td><td class="inc-away">鹿屋体育大学<span class="inc-rep">九州第3</span></td><td class="inc-venue">ホンダヒート・グリーンスタジアム（栃木）</td></tr>
-            <tr><td class="inc-no">[5]</td><td class="inc-home"><span class="match-winner">法政大学</span><span class="inc-rep">関東第6</span></td><td class="inc-score"><strong>5 - 0</strong></td><td class="inc-away">松本大学<span class="inc-rep">北信越第2</span></td><td class="inc-venue">ホンダヒート・グリーンスタジアム（栃木）</td></tr>
-            <tr><td class="inc-no">[6]</td><td class="inc-home"><span class="match-winner">常葉大学</span><span class="inc-rep">東海第2</span></td><td class="inc-score"><strong>1 - 0</strong><span class="inc-pk">延長</span></td><td class="inc-away">大阪体育大学<span class="inc-rep">関西第3</span></td><td class="inc-venue">光明寺公園球技場（愛知）</td></tr>
-            <tr><td class="inc-no">[7]</td><td class="inc-home"><span class="match-winner">関西学院大学</span><span class="inc-rep">関西第2</span></td><td class="inc-score"><strong>1 - 0</strong></td><td class="inc-away">中京大学<span class="inc-rep">東海第3</span></td><td class="inc-venue">三木総合防災公園第2陸上競技場（兵庫）</td></tr>
-            <tr><td class="inc-no">[8]</td><td class="inc-home">IPU・環太平洋大学<span class="inc-rep">中国</span></td><td class="inc-score"><strong>0 - 2</strong></td><td class="inc-away"><span class="match-winner">日本体育大学</span><span class="inc-rep">関東第7</span></td><td class="inc-venue">福山通運ローズスタジアム（広島）</td></tr>
-            <tr><td class="inc-no">[9]</td><td class="inc-home">高松大学<span class="inc-rep">四国第1</span></td><td class="inc-score"><strong>1 - 7</strong></td><td class="inc-away"><span class="match-winner">明治大学</span><span class="inc-rep">関東第8</span></td><td class="inc-venue">四国化成MEGLIOスタジアム（香川）</td></tr>
-            <tr><td class="inc-no">[10]</td><td class="inc-home">福岡大学<span class="inc-rep">九州第2</span></td><td class="inc-score"><strong>2 - 2</strong><span class="inc-pk">PK2-3</span></td><td class="inc-away"><span class="match-winner">筑波大学</span><span class="inc-rep">関東第10</span></td><td class="inc-venue">ブラックモンブランフットボールセンター 南ピッチ（佐賀）</td></tr>
-          </tbody>
-        </table>
+        <details class="inc-stage" id="inc-prelim">
+          <summary><h3>予選ラウンド（プレーオフ）</h3><span class="inc-stage-date">11月28日（土）</span><span class="inc-badge is-done">終了</span><span class="inc-toggle"></span></summary>
+          <div class="inc-stage-body">
+            <p class="univ-note">20チームが1試合だけの勝ち抜き戦を行い、勝った10チームが決勝ラウンド、負けた10チームが強化ラウンドへ進みます。全国9会場（栃木の会場で2試合）。90分で決着しなければ延長30分とPK戦。勝ったチームは色つきで表示し、次のラウンドの表に自動で入ります。</p>
+        <div class="inc-card">
+          <div class="inc-day">11月28日（土）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">仙台大学<span class="inc-rep">東北第1</span></div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>2</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">早稲田大学</span><span class="inc-rep">関東第9</span></div></div><div class="inc-m-meta">[1]　Jヴィレッジスタジアム（福島）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">新潟医療福祉大学</span><span class="inc-rep">北信越第1</span></div><div class="inc-m-mid"><span class="inc-m-score">3<i>-</i>3</span><span class="inc-m-note">PK5-4</span></div><div class="inc-m-team inc-m-away is-lose">関西大学<span class="inc-rep">関西第4</span></div></div><div class="inc-m-meta">[2]　新発田市五十公野公園陸上競技場（新潟）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">東洋大学</span><span class="inc-rep">関東第4</span></div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">札幌大学<span class="inc-rep">北海道</span></div></div><div class="inc-m-meta">[3]　多摩市立陸上競技場（東京）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">中央大学</span><span class="inc-rep">関東第5</span></div><div class="inc-m-mid"><span class="inc-m-score">6<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">鹿屋体育大学<span class="inc-rep">九州第3</span></div></div><div class="inc-m-meta">[4]　ホンダヒート・グリーンスタジアム（栃木）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">法政大学</span><span class="inc-rep">関東第6</span></div><div class="inc-m-mid"><span class="inc-m-score">5<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">松本大学<span class="inc-rep">北信越第2</span></div></div><div class="inc-m-meta">[5]　ホンダヒート・グリーンスタジアム（栃木）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">常葉大学</span><span class="inc-rep">東海第2</span></div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>0</span><span class="inc-m-note">延長</span></div><div class="inc-m-team inc-m-away is-lose">大阪体育大学<span class="inc-rep">関西第3</span></div></div><div class="inc-m-meta">[6]　光明寺公園球技場（愛知）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">関西学院大学</span><span class="inc-rep">関西第2</span></div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">中京大学<span class="inc-rep">東海第3</span></div></div><div class="inc-m-meta">[7]　三木総合防災公園第2陸上競技場（兵庫）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">IPU・環太平洋大学<span class="inc-rep">中国</span></div><div class="inc-m-mid"><span class="inc-m-score">0<i>-</i>2</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">日本体育大学</span><span class="inc-rep">関東第7</span></div></div><div class="inc-m-meta">[8]　福山通運ローズスタジアム（広島）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">高松大学<span class="inc-rep">四国第1</span></div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>7</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">明治大学</span><span class="inc-rep">関東第8</span></div></div><div class="inc-m-meta">[9]　四国化成MEGLIOスタジアム（香川）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">福岡大学<span class="inc-rep">九州第2</span></div><div class="inc-m-mid"><span class="inc-m-score">2<i>-</i>2</span><span class="inc-m-note">PK2-3</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">筑波大学</span><span class="inc-rep">関東第10</span></div></div><div class="inc-m-meta">[10]　ブラックモンブランフットボールセンター 南ピッチ（佐賀）</div></li>
+          </ul>
         </div>
-        <h3 style="margin:26px 0 6px;">決勝ラウンド グループステージ　12月2日・4日・6日</h3>
-        <p class="univ-note">16チームを4グループに分けた総当たり（90分で決着しなければ引き分け）。各グループ上位2チームが準々決勝へ進みます。順位は勝点（勝ち3・引き分け1）→得失点差→総得点→当該チーム間の対戦成績の順で決まります（それでも並ぶときは反則ポイント・抽選。開催要項 第13条）。「予選[1]勝者（仙台大／早稲田大）」は上の予選ラウンド[1]の勝者で、結果が入ると大学名に変わります。</p>
-        <h4 class="inc-group">Aグループ<span>会場：東京・神奈川</span></h4>
-        <div class="univ-scroll">
-        <table class="inc-table inc-standings">
-          <thead><tr><th>順位</th><th style="text-align:left;">大学</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th>得点</th><th>失点</th><th>得失点差</th><th>勝点</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td class="inc-team">明治大学</td><td>3</td><td>3</td><td>0</td><td>0</td><td>7</td><td>2</td><td>+5</td><td><strong>9</strong></td></tr>
-            <tr><td>2</td><td class="inc-team">国士舘大学</td><td>2</td><td>1</td><td>0</td><td>1</td><td>3</td><td>2</td><td>+1</td><td><strong>3</strong></td></tr>
-            <tr><td>3</td><td class="inc-team">新潟医療福祉大学</td><td>3</td><td>1</td><td>0</td><td>2</td><td>2</td><td>6</td><td>-4</td><td><strong>3</strong></td></tr>
-            <tr><td>4</td><td class="inc-team">関西学院大学</td><td>2</td><td>0</td><td>0</td><td>2</td><td>2</td><td>4</td><td>-2</td><td><strong>0</strong></td></tr>
-          </tbody>
-        </table>
+          </div>
+        </details>
+        <details class="inc-stage" id="inc-final-gs" open>
+          <summary><h3>決勝ラウンド グループステージ</h3><span class="inc-stage-date">12月2日・4日・6日</span><span class="inc-badge is-live">進行中</span><span class="inc-toggle"></span></summary>
+          <div class="inc-stage-body">
+            <p class="univ-note">16チームを4グループに分けた総当たり（90分で決着しなければ引き分け）。各グループ上位2チームが準々決勝へ進みます。順位は勝点（勝ち3・引き分け1）→得失点差→総得点→当該チーム間の対戦成績の順で決まります（それでも並ぶときは反則ポイント・抽選。開催要項 第13条）。「予選[1]勝者（仙台大／早稲田大）」は予選ラウンド[1]の勝者で、結果が入ると大学名に変わります。順位が確定すると、準々決勝に進む2チームの行に色が付きます。</p>
+        <div class="inc-cards">
+        <div class="inc-card" id="inc-group-a">
+          <div class="inc-card-head"><h4>Aグループ</h4><span class="inc-card-sub">会場：東京・神奈川</span><span class="inc-badge is-live">途中経過</span></div>
+          <div class="univ-scroll">
+          <table class="inc-table inc-standings">
+            <thead><tr><th>順位</th><th class="inc-team">大学</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th class="inc-hide-sm">得点</th><th class="inc-hide-sm">失点</th><th>得失差</th><th>勝点</th></tr></thead>
+            <tbody>
+            <tr><td class="inc-rk">1</td><td class="inc-team">明治大学<span class="inc-rep inc-hide-sm">関東第8</span></td><td>3</td><td>3</td><td>0</td><td>0</td><td class="inc-hide-sm">7</td><td class="inc-hide-sm">2</td><td>+5</td><td class="inc-pts">9</td></tr>
+            <tr><td class="inc-rk">2</td><td class="inc-team">国士舘大学<span class="inc-rep inc-hide-sm">関東第1</span></td><td>2</td><td>1</td><td>0</td><td>1</td><td class="inc-hide-sm">3</td><td class="inc-hide-sm">2</td><td>+1</td><td class="inc-pts">3</td></tr>
+            <tr><td class="inc-rk">3</td><td class="inc-team">新潟医療福祉大学<span class="inc-rep inc-hide-sm">北信越第1</span></td><td>3</td><td>1</td><td>0</td><td>2</td><td class="inc-hide-sm">2</td><td class="inc-hide-sm">6</td><td>-4</td><td class="inc-pts">3</td></tr>
+            <tr><td class="inc-rk">4</td><td class="inc-team">関西学院大学<span class="inc-rep inc-hide-sm">関西第2</span></td><td>2</td><td>0</td><td>0</td><td>2</td><td class="inc-hide-sm">2</td><td class="inc-hide-sm">4</td><td>-2</td><td class="inc-pts">0</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="inc-day">12月2日（水）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">関西学院大学</div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>2</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">新潟医療福祉大学</span></div></div><div class="inc-m-meta">[17]　味の素フィールド西が丘（東京）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">国士舘大学</div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>2</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">明治大学</span></div></div><div class="inc-m-meta">[21]　味の素フィールド西が丘（東京）</div></li>
+          </ul>
+          <div class="inc-day">12月4日（金）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">関西学院大学</div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>2</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">明治大学</span></div></div><div class="inc-m-meta">[37]　AGFフィールド（東京）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">国士舘大学</span></div><div class="inc-m-mid"><span class="inc-m-score">2<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">新潟医療福祉大学</div></div><div class="inc-m-meta">[41]　AGFフィールド（東京）</div></li>
+          </ul>
+          <div class="inc-day">12月6日（日）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">新潟医療福祉大学</div><div class="inc-m-mid"><span class="inc-m-score">0<i>-</i>3</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">明治大学</span></div></div><div class="inc-m-meta">[48]　ニッパツ三ツ沢球技場（神奈川）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home">国士舘大学</div><div class="inc-m-mid"><span class="inc-m-score is-time">14:00</span></div><div class="inc-m-team inc-m-away">関西学院大学</div></div><div class="inc-m-meta">[52]　ニッパツ三ツ沢球技場（神奈川）</div></li>
+          </ul>
         </div>
-        <p class="inc-st-note">途中経過です（6試合が終わると順位が確定します）。</p>
-        <div class="univ-scroll">
-        <table class="inc-table">
-          <thead><tr><th>No.</th><th>日付</th><th style="text-align:right;">チーム</th><th>スコア</th><th style="text-align:left;">チーム</th><th>会場</th></tr></thead>
-          <tbody>
-            <tr><td class="inc-no">[17]</td><td class="inc-date">12月2日（水）</td><td class="inc-home">関西学院大学<span class="inc-rep">関西第2</span></td><td class="inc-score"><strong>1 - 2</strong></td><td class="inc-away"><span class="match-winner">新潟医療福祉大学</span><span class="inc-rep">北信越第1</span></td><td class="inc-venue">味の素フィールド西が丘（東京）</td></tr>
-            <tr><td class="inc-no">[21]</td><td class="inc-date">12月2日（水）</td><td class="inc-home">国士舘大学<span class="inc-rep">関東第1</span></td><td class="inc-score"><strong>1 - 2</strong></td><td class="inc-away"><span class="match-winner">明治大学</span><span class="inc-rep">関東第8</span></td><td class="inc-venue">味の素フィールド西が丘（東京）</td></tr>
-            <tr><td class="inc-no">[37]</td><td class="inc-date">12月4日（金）</td><td class="inc-home">関西学院大学<span class="inc-rep">関西第2</span></td><td class="inc-score"><strong>1 - 2</strong></td><td class="inc-away"><span class="match-winner">明治大学</span><span class="inc-rep">関東第8</span></td><td class="inc-venue">AGFフィールド（東京）</td></tr>
-            <tr><td class="inc-no">[41]</td><td class="inc-date">12月4日（金）</td><td class="inc-home"><span class="match-winner">国士舘大学</span><span class="inc-rep">関東第1</span></td><td class="inc-score"><strong>2 - 0</strong></td><td class="inc-away">新潟医療福祉大学<span class="inc-rep">北信越第1</span></td><td class="inc-venue">AGFフィールド（東京）</td></tr>
-            <tr><td class="inc-no">[48]</td><td class="inc-date">12月6日（日）</td><td class="inc-home">新潟医療福祉大学<span class="inc-rep">北信越第1</span></td><td class="inc-score"><strong>0 - 3</strong></td><td class="inc-away"><span class="match-winner">明治大学</span><span class="inc-rep">関東第8</span></td><td class="inc-venue">ニッパツ三ツ沢球技場（神奈川）</td></tr>
-            <tr><td class="inc-no">[52]</td><td class="inc-date">12月6日（日）</td><td class="inc-home">国士舘大学<span class="inc-rep">関東第1</span></td><td class="inc-score"><span class="inc-time">14:00</span></td><td class="inc-away">関西学院大学<span class="inc-rep">関西第2</span></td><td class="inc-venue">ニッパツ三ツ沢球技場（神奈川）</td></tr>
-          </tbody>
-        </table>
+        <div class="inc-card" id="inc-group-b">
+          <div class="inc-card-head"><h4>Bグループ</h4><span class="inc-card-sub">会場：福岡・大分</span><span class="inc-badge is-live">途中経過</span></div>
+          <div class="univ-scroll">
+          <table class="inc-table inc-standings">
+            <thead><tr><th>順位</th><th class="inc-team">大学</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th class="inc-hide-sm">得点</th><th class="inc-hide-sm">失点</th><th>得失差</th><th>勝点</th></tr></thead>
+            <tbody>
+            <tr><td class="inc-rk">1</td><td class="inc-team">日本大学<span class="inc-rep inc-hide-sm">関東第2</span></td><td>2</td><td>2</td><td>0</td><td>0</td><td class="inc-hide-sm">7</td><td class="inc-hide-sm">3</td><td>+4</td><td class="inc-pts">6</td></tr>
+            <tr><td class="inc-rk">2</td><td class="inc-team">常葉大学<span class="inc-rep inc-hide-sm">東海第2</span></td><td>2</td><td>1</td><td>0</td><td>1</td><td class="inc-hide-sm">7</td><td class="inc-hide-sm">4</td><td>+3</td><td class="inc-pts">3</td></tr>
+            <tr><td class="inc-rk">3</td><td class="inc-team">日本文理大学<span class="inc-rep inc-hide-sm">九州第1</span></td><td>2</td><td>0</td><td>1</td><td>1</td><td class="inc-hide-sm">2</td><td class="inc-hide-sm">5</td><td>-3</td><td class="inc-pts">1</td></tr>
+            <tr><td class="inc-rk">4</td><td class="inc-team">法政大学<span class="inc-rep inc-hide-sm">関東第6</span></td><td>2</td><td>0</td><td>1</td><td>1</td><td class="inc-hide-sm">2</td><td class="inc-hide-sm">6</td><td>-4</td><td class="inc-pts">1</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="inc-day">12月2日（水）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">法政大学</div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>5</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">常葉大学</span></div></div><div class="inc-m-meta">[18]　本城陸上競技場（福岡）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">日本大学</span></div><div class="inc-m-mid"><span class="inc-m-score">4<i>-</i>1</span></div><div class="inc-m-team inc-m-away is-lose">日本文理大学</div></div><div class="inc-m-meta">[22]　本城陸上競技場（福岡）</div></li>
+          </ul>
+          <div class="inc-day">12月4日（金）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home">法政大学</div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>1</span></div><div class="inc-m-team inc-m-away">日本文理大学</div></div><div class="inc-m-meta">[38]　本城陸上競技場（福岡）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">日本大学</span></div><div class="inc-m-mid"><span class="inc-m-score">3<i>-</i>2</span></div><div class="inc-m-team inc-m-away is-lose">常葉大学</div></div><div class="inc-m-meta">[42]　本城陸上競技場（福岡）</div></li>
+          </ul>
+          <div class="inc-day">12月6日（日）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home">常葉大学</div><div class="inc-m-mid"><span class="inc-m-score is-time">11:00</span></div><div class="inc-m-team inc-m-away">日本文理大学</div></div><div class="inc-m-meta">[49]　ジェイリーススタジアム（大分）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home">日本大学</div><div class="inc-m-mid"><span class="inc-m-score is-time">14:00</span></div><div class="inc-m-team inc-m-away">法政大学</div></div><div class="inc-m-meta">[53]　ジェイリーススタジアム（大分）</div></li>
+          </ul>
         </div>
-        <h4 class="inc-group">Bグループ<span>会場：福岡・大分</span></h4>
-        <div class="univ-scroll">
-        <table class="inc-table inc-standings">
-          <thead><tr><th>順位</th><th style="text-align:left;">大学</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th>得点</th><th>失点</th><th>得失点差</th><th>勝点</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td class="inc-team">日本大学</td><td>2</td><td>2</td><td>0</td><td>0</td><td>7</td><td>3</td><td>+4</td><td><strong>6</strong></td></tr>
-            <tr><td>2</td><td class="inc-team">常葉大学</td><td>2</td><td>1</td><td>0</td><td>1</td><td>7</td><td>4</td><td>+3</td><td><strong>3</strong></td></tr>
-            <tr><td>3</td><td class="inc-team">日本文理大学</td><td>2</td><td>0</td><td>1</td><td>1</td><td>2</td><td>5</td><td>-3</td><td><strong>1</strong></td></tr>
-            <tr><td>4</td><td class="inc-team">法政大学</td><td>2</td><td>0</td><td>1</td><td>1</td><td>2</td><td>6</td><td>-4</td><td><strong>1</strong></td></tr>
-          </tbody>
-        </table>
+        <div class="inc-card" id="inc-group-c">
+          <div class="inc-card-head"><h4>Cグループ</h4><span class="inc-card-sub">会場：岐阜・愛知</span><span class="inc-badge is-live">途中経過</span></div>
+          <div class="univ-scroll">
+          <table class="inc-table inc-standings">
+            <thead><tr><th>順位</th><th class="inc-team">大学</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th class="inc-hide-sm">得点</th><th class="inc-hide-sm">失点</th><th>得失差</th><th>勝点</th></tr></thead>
+            <tbody>
+            <tr><td class="inc-rk">1</td><td class="inc-team">中央大学<span class="inc-rep inc-hide-sm">関東第5</span></td><td>2</td><td>2</td><td>0</td><td>0</td><td class="inc-hide-sm">4</td><td class="inc-hide-sm">2</td><td>+2</td><td class="inc-pts">6</td></tr>
+            <tr><td class="inc-rk">2</td><td class="inc-team">流通経済大学<span class="inc-rep inc-hide-sm">関東第3</span></td><td>2</td><td>2</td><td>0</td><td>0</td><td class="inc-hide-sm">3</td><td class="inc-hide-sm">1</td><td>+2</td><td class="inc-pts">6</td></tr>
+            <tr><td class="inc-rk">3</td><td class="inc-team">東海学園大学<span class="inc-rep inc-hide-sm">東海第1</span></td><td>3</td><td>1</td><td>0</td><td>2</td><td class="inc-hide-sm">7</td><td class="inc-hide-sm">5</td><td>+2</td><td class="inc-pts">3</td></tr>
+            <tr><td class="inc-rk">4</td><td class="inc-team">日本体育大学<span class="inc-rep inc-hide-sm">関東第7</span></td><td>3</td><td>0</td><td>0</td><td>3</td><td class="inc-hide-sm">2</td><td class="inc-hide-sm">8</td><td>-6</td><td class="inc-pts">0</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="inc-day">12月2日（水）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">中央大学</span></div><div class="inc-m-mid"><span class="inc-m-score">2<i>-</i>1</span></div><div class="inc-m-team inc-m-away is-lose">日本体育大学</div></div><div class="inc-m-meta">[19]　岐阜県フットボールセンター天然芝（岐阜）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">流通経済大学</span></div><div class="inc-m-mid"><span class="inc-m-score">2<i>-</i>1</span></div><div class="inc-m-team inc-m-away is-lose">東海学園大学</div></div><div class="inc-m-meta">[23]　岐阜県フットボールセンター天然芝（岐阜）</div></li>
+          </ul>
+          <div class="inc-day">12月4日（金）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">中央大学</span></div><div class="inc-m-mid"><span class="inc-m-score">2<i>-</i>1</span></div><div class="inc-m-team inc-m-away is-lose">東海学園大学</div></div><div class="inc-m-meta">[39]　岐阜県フットボールセンター天然芝（岐阜）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">流通経済大学</span></div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">日本体育大学</div></div><div class="inc-m-meta">[43]　岐阜県フットボールセンター天然芝（岐阜）</div></li>
+          </ul>
+          <div class="inc-day">12月6日（日）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">日本体育大学</div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>5</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">東海学園大学</span></div></div><div class="inc-m-meta">[50]　名古屋学院大学 瀬戸キャンパス 第2グラウンド（愛知）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home">流通経済大学</div><div class="inc-m-mid"><span class="inc-m-score is-time">14:00</span></div><div class="inc-m-team inc-m-away">中央大学</div></div><div class="inc-m-meta">[54]　名古屋学院大学 瀬戸キャンパス 第2グラウンド（愛知）</div></li>
+          </ul>
         </div>
-        <p class="inc-st-note">途中経過です（6試合が終わると順位が確定します）。</p>
-        <div class="univ-scroll">
-        <table class="inc-table">
-          <thead><tr><th>No.</th><th>日付</th><th style="text-align:right;">チーム</th><th>スコア</th><th style="text-align:left;">チーム</th><th>会場</th></tr></thead>
-          <tbody>
-            <tr><td class="inc-no">[18]</td><td class="inc-date">12月2日（水）</td><td class="inc-home">法政大学<span class="inc-rep">関東第6</span></td><td class="inc-score"><strong>1 - 5</strong></td><td class="inc-away"><span class="match-winner">常葉大学</span><span class="inc-rep">東海第2</span></td><td class="inc-venue">本城陸上競技場（福岡）</td></tr>
-            <tr><td class="inc-no">[22]</td><td class="inc-date">12月2日（水）</td><td class="inc-home"><span class="match-winner">日本大学</span><span class="inc-rep">関東第2</span></td><td class="inc-score"><strong>4 - 1</strong></td><td class="inc-away">日本文理大学<span class="inc-rep">九州第1</span></td><td class="inc-venue">本城陸上競技場（福岡）</td></tr>
-            <tr><td class="inc-no">[38]</td><td class="inc-date">12月4日（金）</td><td class="inc-home">法政大学<span class="inc-rep">関東第6</span></td><td class="inc-score"><strong>1 - 1</strong></td><td class="inc-away">日本文理大学<span class="inc-rep">九州第1</span></td><td class="inc-venue">本城陸上競技場（福岡）</td></tr>
-            <tr><td class="inc-no">[42]</td><td class="inc-date">12月4日（金）</td><td class="inc-home"><span class="match-winner">日本大学</span><span class="inc-rep">関東第2</span></td><td class="inc-score"><strong>3 - 2</strong></td><td class="inc-away">常葉大学<span class="inc-rep">東海第2</span></td><td class="inc-venue">本城陸上競技場（福岡）</td></tr>
-            <tr><td class="inc-no">[49]</td><td class="inc-date">12月6日（日）</td><td class="inc-home">常葉大学<span class="inc-rep">東海第2</span></td><td class="inc-score"><span class="inc-time">11:00</span></td><td class="inc-away">日本文理大学<span class="inc-rep">九州第1</span></td><td class="inc-venue">ジェイリーススタジアム（大分）</td></tr>
-            <tr><td class="inc-no">[53]</td><td class="inc-date">12月6日（日）</td><td class="inc-home">日本大学<span class="inc-rep">関東第2</span></td><td class="inc-score"><span class="inc-time">14:00</span></td><td class="inc-away">法政大学<span class="inc-rep">関東第6</span></td><td class="inc-venue">ジェイリーススタジアム（大分）</td></tr>
-          </tbody>
-        </table>
+        <div class="inc-card" id="inc-group-d">
+          <div class="inc-card-head"><h4>Dグループ</h4><span class="inc-card-sub">会場：大阪</span><span class="inc-badge is-live">途中経過</span></div>
+          <div class="univ-scroll">
+          <table class="inc-table inc-standings">
+            <thead><tr><th>順位</th><th class="inc-team">大学</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th class="inc-hide-sm">得点</th><th class="inc-hide-sm">失点</th><th>得失差</th><th>勝点</th></tr></thead>
+            <tbody>
+            <tr><td class="inc-rk">1</td><td class="inc-team">早稲田大学<span class="inc-rep inc-hide-sm">関東第9</span></td><td>3</td><td>2</td><td>1</td><td>0</td><td class="inc-hide-sm">6</td><td class="inc-hide-sm">1</td><td>+5</td><td class="inc-pts">7</td></tr>
+            <tr><td class="inc-rk">2</td><td class="inc-team">東洋大学<span class="inc-rep inc-hide-sm">関東第4</span></td><td>2</td><td>1</td><td>1</td><td>0</td><td class="inc-hide-sm">2</td><td class="inc-hide-sm">1</td><td>+1</td><td class="inc-pts">4</td></tr>
+            <tr><td class="inc-rk">3</td><td class="inc-team">京都産業大学<span class="inc-rep inc-hide-sm">関西第1</span></td><td>2</td><td>0</td><td>1</td><td>1</td><td class="inc-hide-sm">1</td><td class="inc-hide-sm">4</td><td>-3</td><td class="inc-pts">1</td></tr>
+            <tr><td class="inc-rk">4</td><td class="inc-team">筑波大学<span class="inc-rep inc-hide-sm">関東第10</span></td><td>3</td><td>0</td><td>1</td><td>2</td><td class="inc-hide-sm">1</td><td class="inc-hide-sm">4</td><td>-3</td><td class="inc-pts">1</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="inc-day">12月2日（水）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home">東洋大学</div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>1</span></div><div class="inc-m-team inc-m-away">早稲田大学</div></div><div class="inc-m-meta">[20]　J-GREEN堺メインフィールド（大阪）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home">京都産業大学</div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>1</span></div><div class="inc-m-team inc-m-away">筑波大学</div></div><div class="inc-m-meta">[24]　J-GREEN堺メインフィールド（大阪）</div></li>
+          </ul>
+          <div class="inc-day">12月4日（金）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">東洋大学</span></div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">筑波大学</div></div><div class="inc-m-meta">[40]　J-GREEN堺メインフィールド（大阪）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">京都産業大学</div><div class="inc-m-mid"><span class="inc-m-score">0<i>-</i>3</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">早稲田大学</span></div></div><div class="inc-m-meta">[44]　J-GREEN堺メインフィールド（大阪）</div></li>
+          </ul>
+          <div class="inc-day">12月6日（日）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">早稲田大学</span></div><div class="inc-m-mid"><span class="inc-m-score">2<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">筑波大学</div></div><div class="inc-m-meta">[51]　四條畷市総合公園・人工芝運動場（大阪）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home">京都産業大学</div><div class="inc-m-mid"><span class="inc-m-score is-time">14:00</span></div><div class="inc-m-team inc-m-away">東洋大学</div></div><div class="inc-m-meta">[55]　四條畷市総合公園・人工芝運動場（大阪）</div></li>
+          </ul>
         </div>
-        <h4 class="inc-group">Cグループ<span>会場：岐阜・愛知</span></h4>
-        <div class="univ-scroll">
-        <table class="inc-table inc-standings">
-          <thead><tr><th>順位</th><th style="text-align:left;">大学</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th>得点</th><th>失点</th><th>得失点差</th><th>勝点</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td class="inc-team">中央大学</td><td>2</td><td>2</td><td>0</td><td>0</td><td>4</td><td>2</td><td>+2</td><td><strong>6</strong></td></tr>
-            <tr><td>2</td><td class="inc-team">流通経済大学</td><td>2</td><td>2</td><td>0</td><td>0</td><td>3</td><td>1</td><td>+2</td><td><strong>6</strong></td></tr>
-            <tr><td>3</td><td class="inc-team">東海学園大学</td><td>3</td><td>1</td><td>0</td><td>2</td><td>7</td><td>5</td><td>+2</td><td><strong>3</strong></td></tr>
-            <tr><td>4</td><td class="inc-team">日本体育大学</td><td>3</td><td>0</td><td>0</td><td>3</td><td>2</td><td>8</td><td>-6</td><td><strong>0</strong></td></tr>
-          </tbody>
-        </table>
         </div>
-        <p class="inc-st-note">途中経過です（6試合が終わると順位が確定します）。</p>
-        <div class="univ-scroll">
-        <table class="inc-table">
-          <thead><tr><th>No.</th><th>日付</th><th style="text-align:right;">チーム</th><th>スコア</th><th style="text-align:left;">チーム</th><th>会場</th></tr></thead>
-          <tbody>
-            <tr><td class="inc-no">[19]</td><td class="inc-date">12月2日（水）</td><td class="inc-home"><span class="match-winner">中央大学</span><span class="inc-rep">関東第5</span></td><td class="inc-score"><strong>2 - 1</strong></td><td class="inc-away">日本体育大学<span class="inc-rep">関東第7</span></td><td class="inc-venue">岐阜県フットボールセンター天然芝（岐阜）</td></tr>
-            <tr><td class="inc-no">[23]</td><td class="inc-date">12月2日（水）</td><td class="inc-home"><span class="match-winner">流通経済大学</span><span class="inc-rep">関東第3</span></td><td class="inc-score"><strong>2 - 1</strong></td><td class="inc-away">東海学園大学<span class="inc-rep">東海第1</span></td><td class="inc-venue">岐阜県フットボールセンター天然芝（岐阜）</td></tr>
-            <tr><td class="inc-no">[39]</td><td class="inc-date">12月4日（金）</td><td class="inc-home"><span class="match-winner">中央大学</span><span class="inc-rep">関東第5</span></td><td class="inc-score"><strong>2 - 1</strong></td><td class="inc-away">東海学園大学<span class="inc-rep">東海第1</span></td><td class="inc-venue">岐阜県フットボールセンター天然芝（岐阜）</td></tr>
-            <tr><td class="inc-no">[43]</td><td class="inc-date">12月4日（金）</td><td class="inc-home"><span class="match-winner">流通経済大学</span><span class="inc-rep">関東第3</span></td><td class="inc-score"><strong>1 - 0</strong></td><td class="inc-away">日本体育大学<span class="inc-rep">関東第7</span></td><td class="inc-venue">岐阜県フットボールセンター天然芝（岐阜）</td></tr>
-            <tr><td class="inc-no">[50]</td><td class="inc-date">12月6日（日）</td><td class="inc-home">日本体育大学<span class="inc-rep">関東第7</span></td><td class="inc-score"><strong>1 - 5</strong></td><td class="inc-away"><span class="match-winner">東海学園大学</span><span class="inc-rep">東海第1</span></td><td class="inc-venue">名古屋学院大学 瀬戸キャンパス 第2グラウンド（愛知）</td></tr>
-            <tr><td class="inc-no">[54]</td><td class="inc-date">12月6日（日）</td><td class="inc-home">流通経済大学<span class="inc-rep">関東第3</span></td><td class="inc-score"><span class="inc-time">14:00</span></td><td class="inc-away">中央大学<span class="inc-rep">関東第5</span></td><td class="inc-venue">名古屋学院大学 瀬戸キャンパス 第2グラウンド（愛知）</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <h4 class="inc-group">Dグループ<span>会場：大阪</span></h4>
-        <div class="univ-scroll">
-        <table class="inc-table inc-standings">
-          <thead><tr><th>順位</th><th style="text-align:left;">大学</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th>得点</th><th>失点</th><th>得失点差</th><th>勝点</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td class="inc-team">早稲田大学</td><td>3</td><td>2</td><td>1</td><td>0</td><td>6</td><td>1</td><td>+5</td><td><strong>7</strong></td></tr>
-            <tr><td>2</td><td class="inc-team">東洋大学</td><td>2</td><td>1</td><td>1</td><td>0</td><td>2</td><td>1</td><td>+1</td><td><strong>4</strong></td></tr>
-            <tr><td>3</td><td class="inc-team">京都産業大学</td><td>2</td><td>0</td><td>1</td><td>1</td><td>1</td><td>4</td><td>-3</td><td><strong>1</strong></td></tr>
-            <tr><td>4</td><td class="inc-team">筑波大学</td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td><td>4</td><td>-3</td><td><strong>1</strong></td></tr>
-          </tbody>
-        </table>
-        </div>
-        <p class="inc-st-note">途中経過です（6試合が終わると順位が確定します）。</p>
-        <div class="univ-scroll">
-        <table class="inc-table">
-          <thead><tr><th>No.</th><th>日付</th><th style="text-align:right;">チーム</th><th>スコア</th><th style="text-align:left;">チーム</th><th>会場</th></tr></thead>
-          <tbody>
-            <tr><td class="inc-no">[20]</td><td class="inc-date">12月2日（水）</td><td class="inc-home">東洋大学<span class="inc-rep">関東第4</span></td><td class="inc-score"><strong>1 - 1</strong></td><td class="inc-away">早稲田大学<span class="inc-rep">関東第9</span></td><td class="inc-venue">J-GREEN堺メインフィールド（大阪）</td></tr>
-            <tr><td class="inc-no">[24]</td><td class="inc-date">12月2日（水）</td><td class="inc-home">京都産業大学<span class="inc-rep">関西第1</span></td><td class="inc-score"><strong>1 - 1</strong></td><td class="inc-away">筑波大学<span class="inc-rep">関東第10</span></td><td class="inc-venue">J-GREEN堺メインフィールド（大阪）</td></tr>
-            <tr><td class="inc-no">[40]</td><td class="inc-date">12月4日（金）</td><td class="inc-home"><span class="match-winner">東洋大学</span><span class="inc-rep">関東第4</span></td><td class="inc-score"><strong>1 - 0</strong></td><td class="inc-away">筑波大学<span class="inc-rep">関東第10</span></td><td class="inc-venue">J-GREEN堺メインフィールド（大阪）</td></tr>
-            <tr><td class="inc-no">[44]</td><td class="inc-date">12月4日（金）</td><td class="inc-home">京都産業大学<span class="inc-rep">関西第1</span></td><td class="inc-score"><strong>0 - 3</strong></td><td class="inc-away"><span class="match-winner">早稲田大学</span><span class="inc-rep">関東第9</span></td><td class="inc-venue">J-GREEN堺メインフィールド（大阪）</td></tr>
-            <tr><td class="inc-no">[51]</td><td class="inc-date">12月6日（日）</td><td class="inc-home"><span class="match-winner">早稲田大学</span><span class="inc-rep">関東第9</span></td><td class="inc-score"><strong>2 - 0</strong></td><td class="inc-away">筑波大学<span class="inc-rep">関東第10</span></td><td class="inc-venue">四條畷市総合公園・人工芝運動場（大阪）</td></tr>
-            <tr><td class="inc-no">[55]</td><td class="inc-date">12月6日（日）</td><td class="inc-home">京都産業大学<span class="inc-rep">関西第1</span></td><td class="inc-score"><span class="inc-time">14:00</span></td><td class="inc-away">東洋大学<span class="inc-rep">関東第4</span></td><td class="inc-venue">四條畷市総合公園・人工芝運動場（大阪）</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <h3 style="margin:26px 0 6px;">決勝ラウンド ノックアウトステージ（準々決勝〜決勝）</h3>
-        <p class="univ-note">準々決勝からは神奈川と東京で開催。90分で決着しなければ延長30分とPK戦。3位決定戦は行わず、準決勝で敗れた2チームが3位です。グループの順位が決まるまでは「A組1位」のような枠の名前で表示し、決まると大学名に変わります。勝ち上がったチームは赤枠・赤線で表示されます。</p>
+          </div>
+        </details>
+        <details class="inc-stage" id="inc-ko" open>
+          <summary><h3>決勝ラウンド 準々決勝〜決勝</h3><span class="inc-stage-date">12月13日・16日・19日</span><span class="inc-badge is-todo">これから</span><span class="inc-toggle"></span></summary>
+          <div class="inc-stage-body">
+            <p class="univ-note">準々決勝からは神奈川と東京で開催。90分で決着しなければ延長30分とPK戦。3位決定戦は行わず、準決勝で敗れた2チームが3位です。グループの順位が決まるまでは「A組1位」のような枠の名前で表示し、決まると大学名に変わります。勝ち上がったチームは赤枠・赤線で表示されます。</p>
 <p style="margin:0 0 8px;color:var(--text-light,#666);font-size:0.88em;">スマホでは表を左右にスクロールできます ／ <span style="color:var(--danger-color,#dc2626);font-weight:700;">赤線</span>＝勝ち上がり ／ <span style="border:1.5px solid var(--danger-color,#dc2626);border-radius:3px;padding:0 5px;">赤枠</span>＝勝ち残り(結果の入力に合わせて自動で更新されます)</p><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border-color,#e5e7eb);border-radius:10px;background:var(--bg-white,#fff);padding:8px 4px;"><svg viewBox="0 0 718 168" width="826" height="193" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="インカレ2026 決勝ラウンド トーナメント表" style="display:block;font-family:inherit;max-width:none;"><text x="218.0" y="34.0" text-anchor="middle" font-size="10" fill="var(--text-light,#666)" font-weight="600">準々決勝</text><text x="500.0" y="34.0" text-anchor="middle" font-size="10" fill="var(--text-light,#666)" font-weight="600">準々決勝</text><text x="276.0" y="34.0" text-anchor="middle" font-size="10" fill="var(--text-light,#666)" font-weight="600">準決勝</text><text x="442.0" y="34.0" text-anchor="middle" font-size="10" fill="var(--text-light,#666)" font-weight="600">準決勝</text><text x="359.0" y="34.0" text-anchor="middle" font-size="11" fill="var(--text-light,#666)" font-weight="700">決勝</text><text x="163.0" y="70.0" text-anchor="end" font-size="10.5" fill="var(--text-dark,#1a1a1a)">A組1位</text><text x="163.0" y="91.0" text-anchor="end" font-size="10.5" fill="var(--text-dark,#1a1a1a)">B組2位</text><line x1="168.0" y1="66.5" x2="226.0" y2="66.5" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="168.0" y1="87.5" x2="226.0" y2="87.5" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="226.0" y1="66.5" x2="226.0" y2="87.5" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><text x="163.0" y="112.0" text-anchor="end" font-size="10.5" fill="var(--text-dark,#1a1a1a)">D組1位</text><text x="163.0" y="133.0" text-anchor="end" font-size="10.5" fill="var(--text-dark,#1a1a1a)">C組2位</text><line x1="168.0" y1="108.5" x2="226.0" y2="108.5" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="168.0" y1="129.5" x2="226.0" y2="129.5" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="226.0" y1="108.5" x2="226.0" y2="129.5" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="226.0" y1="77.0" x2="284.0" y2="77.0" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="226.0" y1="119.0" x2="284.0" y2="119.0" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="284.0" y1="98.0" x2="349.0" y2="98.0" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="284.0" y1="77.0" x2="284.0" y2="119.0" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><text x="555.0" y="70.0" text-anchor="start" font-size="10.5" fill="var(--text-dark,#1a1a1a)">C組1位</text><text x="555.0" y="91.0" text-anchor="start" font-size="10.5" fill="var(--text-dark,#1a1a1a)">A組2位</text><line x1="550.0" y1="66.5" x2="492.0" y2="66.5" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="550.0" y1="87.5" x2="492.0" y2="87.5" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="492.0" y1="66.5" x2="492.0" y2="87.5" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><text x="555.0" y="112.0" text-anchor="start" font-size="10.5" fill="var(--text-dark,#1a1a1a)">B組1位</text><text x="555.0" y="133.0" text-anchor="start" font-size="10.5" fill="var(--text-dark,#1a1a1a)">D組2位</text><line x1="550.0" y1="108.5" x2="492.0" y2="108.5" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="550.0" y1="129.5" x2="492.0" y2="129.5" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="492.0" y1="108.5" x2="492.0" y2="129.5" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="492.0" y1="77.0" x2="434.0" y2="77.0" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="492.0" y1="119.0" x2="434.0" y2="119.0" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="434.0" y1="98.0" x2="369.0" y2="98.0" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="434.0" y1="77.0" x2="434.0" y2="119.0" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="349.0" y1="98.0" x2="349.0" y2="98.0" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="349.0" y1="98.0" x2="359.0" y2="98.0" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="369.0" y1="98.0" x2="369.0" y2="98.0" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/><line x1="359.0" y1="98.0" x2="369.0" y2="98.0" stroke="var(--border-color,#9ca3af)" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-        <div class="univ-scroll">
-        <table class="inc-table">
-          <thead><tr><th>No.</th><th>日付</th><th style="text-align:right;">チーム</th><th>スコア</th><th style="text-align:left;">チーム</th><th>会場</th></tr></thead>
-          <tbody>
-            <tr><td class="inc-no">[56]</td><td class="inc-date">12月13日（日）</td><td class="inc-home"><span class="inc-tbd">Aグループ1位</span></td><td class="inc-score"><span class="inc-time">11:00</span></td><td class="inc-away"><span class="inc-tbd">Bグループ2位</span></td><td class="inc-venue">AGFフィールド（東京）</td></tr>
-            <tr><td class="inc-no">[57]</td><td class="inc-date">12月13日（日）</td><td class="inc-home"><span class="inc-tbd">Dグループ1位</span></td><td class="inc-score"><span class="inc-time">11:00</span></td><td class="inc-away"><span class="inc-tbd">Cグループ2位</span></td><td class="inc-venue">IIMURO GLASS 綾瀬市民スポーツセンター 陸上競技場（神奈川）</td></tr>
-            <tr><td class="inc-no">[58]</td><td class="inc-date">12月13日（日）</td><td class="inc-home"><span class="inc-tbd">Cグループ1位</span></td><td class="inc-score"><span class="inc-time">14:00</span></td><td class="inc-away"><span class="inc-tbd">Aグループ2位</span></td><td class="inc-venue">AGFフィールド（東京）</td></tr>
-            <tr><td class="inc-no">[59]</td><td class="inc-date">12月13日（日）</td><td class="inc-home"><span class="inc-tbd">Bグループ1位</span></td><td class="inc-score"><span class="inc-time">14:00</span></td><td class="inc-away"><span class="inc-tbd">Dグループ2位</span></td><td class="inc-venue">IIMURO GLASS 綾瀬市民スポーツセンター 陸上競技場（神奈川）</td></tr>
-            <tr><td class="inc-no">[60]</td><td class="inc-date">12月16日（水）</td><td class="inc-home"><span class="inc-tbd">[56]の勝者</span></td><td class="inc-score"><span class="inc-time">11:00</span></td><td class="inc-away"><span class="inc-tbd">[57]の勝者</span></td><td class="inc-venue">三ツ沢公園陸上競技場（神奈川）</td></tr>
-            <tr><td class="inc-no">[61]</td><td class="inc-date">12月16日（水）</td><td class="inc-home"><span class="inc-tbd">[58]の勝者</span></td><td class="inc-score"><span class="inc-time">14:00</span></td><td class="inc-away"><span class="inc-tbd">[59]の勝者</span></td><td class="inc-venue">三ツ沢公園陸上競技場（神奈川）</td></tr>
-            <tr><td class="inc-no">[62]</td><td class="inc-date">12月19日（土）</td><td class="inc-home"><span class="inc-tbd">[60]の勝者</span></td><td class="inc-score"><span class="inc-time">12:00</span></td><td class="inc-away"><span class="inc-tbd">[61]の勝者</span></td><td class="inc-venue">駒沢オリンピック公園総合運動場陸上競技場（東京）</td></tr>
-          </tbody>
-        </table>
+        <div class="inc-card">
+          <div class="inc-day">準々決勝　12月13日（日）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home"><span class="inc-tbd">Aグループ1位</span></div><div class="inc-m-mid"><span class="inc-m-score is-time">11:00</span></div><div class="inc-m-team inc-m-away"><span class="inc-tbd">Bグループ2位</span></div></div><div class="inc-m-meta">[56]　AGFフィールド（東京）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home"><span class="inc-tbd">Dグループ1位</span></div><div class="inc-m-mid"><span class="inc-m-score is-time">11:00</span></div><div class="inc-m-team inc-m-away"><span class="inc-tbd">Cグループ2位</span></div></div><div class="inc-m-meta">[57]　IIMURO GLASS 綾瀬市民スポーツセンター 陸上競技場（神奈川）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home"><span class="inc-tbd">Cグループ1位</span></div><div class="inc-m-mid"><span class="inc-m-score is-time">14:00</span></div><div class="inc-m-team inc-m-away"><span class="inc-tbd">Aグループ2位</span></div></div><div class="inc-m-meta">[58]　AGFフィールド（東京）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home"><span class="inc-tbd">Bグループ1位</span></div><div class="inc-m-mid"><span class="inc-m-score is-time">14:00</span></div><div class="inc-m-team inc-m-away"><span class="inc-tbd">Dグループ2位</span></div></div><div class="inc-m-meta">[59]　IIMURO GLASS 綾瀬市民スポーツセンター 陸上競技場（神奈川）</div></li>
+          </ul>
+          <div class="inc-day">準決勝　12月16日（水）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home"><span class="inc-tbd">[56]の勝者</span></div><div class="inc-m-mid"><span class="inc-m-score is-time">11:00</span></div><div class="inc-m-team inc-m-away"><span class="inc-tbd">[57]の勝者</span></div></div><div class="inc-m-meta">[60]　三ツ沢公園陸上競技場（神奈川）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home"><span class="inc-tbd">[58]の勝者</span></div><div class="inc-m-mid"><span class="inc-m-score is-time">14:00</span></div><div class="inc-m-team inc-m-away"><span class="inc-tbd">[59]の勝者</span></div></div><div class="inc-m-meta">[61]　三ツ沢公園陸上競技場（神奈川）</div></li>
+          </ul>
+          <div class="inc-day">決勝　12月19日（土）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home"><span class="inc-tbd">[60]の勝者</span></div><div class="inc-m-mid"><span class="inc-m-score is-time">12:00</span></div><div class="inc-m-team inc-m-away"><span class="inc-tbd">[61]の勝者</span></div></div><div class="inc-m-meta">[62]　駒沢オリンピック公園総合運動場陸上競技場（東京）</div></li>
+          </ul>
         </div>
-        <h3 style="margin:26px 0 6px;">強化ラウンド　12月1日〜5日（千葉）</h3>
-        <p class="univ-note">予選ラウンドで敗れた10チームに、<strong>八戸学院大学</strong>（東北第2）と<strong>高知大学</strong>（四国第2）を加えた12チームが、3グループの総当たりを行います。各グループ1位と、2位のうち最も成績のよい1チーム（ワイルドカード）が準決勝（12月4日・フクダ電子フィールドA面/B面）へ進み、決勝は12月5日（土）12:00、稲毛海浜公園球技場です。準決勝の組み合わせは「1位相当 vs ワイルドカード」「3位相当 vs 2位相当」で、反則ポイントも使って決まるため、JUFAの発表後に載せます。強化ラウンドの優勝チームが出た地域には、翌年の予選ラウンドの出場枠が1つ増えます。</p>
-        <h4 class="inc-group">グループ1<span>会場：フクダ電子フィールドA面</span></h4>
-        <div class="univ-scroll">
-        <table class="inc-table inc-standings">
-          <thead><tr><th>順位</th><th style="text-align:left;">大学</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th>得点</th><th>失点</th><th>得失点差</th><th>勝点</th></tr></thead>
-          <tbody>
-            <tr class="inc-adv"><td>1</td><td class="inc-team">IPU・環太平洋大学</td><td>3</td><td>2</td><td>1</td><td>0</td><td>9</td><td>3</td><td>+6</td><td><strong>7</strong></td></tr>
-            <tr><td>2</td><td class="inc-team">関西大学</td><td>3</td><td>2</td><td>0</td><td>1</td><td>8</td><td>6</td><td>+2</td><td><strong>6</strong></td></tr>
-            <tr><td>3</td><td class="inc-team">札幌大学</td><td>3</td><td>0</td><td>2</td><td>1</td><td>5</td><td>6</td><td>-1</td><td><strong>2</strong></td></tr>
-            <tr><td>4</td><td class="inc-team">八戸学院大学</td><td>3</td><td>0</td><td>1</td><td>2</td><td>2</td><td>9</td><td>-7</td><td><strong>1</strong></td></tr>
-          </tbody>
-        </table>
+          </div>
+        </details>
+        <details class="inc-stage" id="inc-strength">
+          <summary><h3>強化ラウンド</h3><span class="inc-stage-date">12月1日〜5日（千葉）</span><span class="inc-badge is-done">終了</span><span class="inc-stage-extra">優勝：IPU・環太平洋大学</span><span class="inc-toggle"></span></summary>
+          <div class="inc-stage-body">
+            <p class="univ-note">予選ラウンドで敗れた10チームに、<strong>八戸学院大学</strong>（東北第2）と<strong>高知大学</strong>（四国第2）を加えた12チームが、3グループの総当たりを行います。各グループ1位と、2位のうち最も成績のよい1チーム（ワイルドカード）が準決勝（12月4日・フクダ電子フィールドA面/B面）へ進み、決勝は12月5日（土）12:00、稲毛海浜公園球技場です。準決勝の組み合わせは「1位相当 vs ワイルドカード」「3位相当 vs 2位相当」で、反則ポイントも使って決まるため、JUFAの発表後に載せます。強化ラウンドの優勝チームが出た地域には、翌年の予選ラウンドの出場枠が1つ増えます。</p>
+        <div class="inc-cards">
+        <div class="inc-card" id="inc-strength-1">
+          <div class="inc-card-head"><h4>グループ1</h4><span class="inc-card-sub">会場：フクダ電子フィールドA面</span><span class="inc-badge is-done">順位確定</span></div>
+          <div class="univ-scroll">
+          <table class="inc-table inc-standings">
+            <thead><tr><th>順位</th><th class="inc-team">大学</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th class="inc-hide-sm">得点</th><th class="inc-hide-sm">失点</th><th>得失差</th><th>勝点</th></tr></thead>
+            <tbody>
+            <tr class="inc-adv"><td class="inc-rk">1</td><td class="inc-team">IPU・環太平洋大学<span class="inc-rep inc-hide-sm">中国</span></td><td>3</td><td>2</td><td>1</td><td>0</td><td class="inc-hide-sm">9</td><td class="inc-hide-sm">3</td><td>+6</td><td class="inc-pts">7</td></tr>
+            <tr><td class="inc-rk">2</td><td class="inc-team">関西大学<span class="inc-rep inc-hide-sm">関西第4</span></td><td>3</td><td>2</td><td>0</td><td>1</td><td class="inc-hide-sm">8</td><td class="inc-hide-sm">6</td><td>+2</td><td class="inc-pts">6</td></tr>
+            <tr><td class="inc-rk">3</td><td class="inc-team">札幌大学<span class="inc-rep inc-hide-sm">北海道</span></td><td>3</td><td>0</td><td>2</td><td>1</td><td class="inc-hide-sm">5</td><td class="inc-hide-sm">6</td><td>-1</td><td class="inc-pts">2</td></tr>
+            <tr><td class="inc-rk">4</td><td class="inc-team">八戸学院大学<span class="inc-rep inc-hide-sm">東北第2</span></td><td>3</td><td>0</td><td>1</td><td>2</td><td class="inc-hide-sm">2</td><td class="inc-hide-sm">9</td><td>-7</td><td class="inc-pts">1</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="inc-day">12月1日（火）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">関西大学</div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>3</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">IPU・環太平洋大学</span></div></div><div class="inc-m-meta">[11]　フクダ電子フィールドA面（千葉）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home">札幌大学</div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>1</span></div><div class="inc-m-team inc-m-away">八戸学院大学</div></div><div class="inc-m-meta">[14]　フクダ電子フィールドA面（千葉）</div></li>
+          </ul>
+          <div class="inc-day">12月2日（水）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">関西大学</span></div><div class="inc-m-mid"><span class="inc-m-score">4<i>-</i>1</span></div><div class="inc-m-team inc-m-away is-lose">八戸学院大学</div></div><div class="inc-m-meta">[25]　フクダ電子フィールドA面（千葉）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home">札幌大学</div><div class="inc-m-mid"><span class="inc-m-score">2<i>-</i>2</span></div><div class="inc-m-team inc-m-away">IPU・環太平洋大学</div></div><div class="inc-m-meta">[28]　フクダ電子フィールドA面（千葉）</div></li>
+          </ul>
+          <div class="inc-day">12月3日（木）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">IPU・環太平洋大学</span></div><div class="inc-m-mid"><span class="inc-m-score">4<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">八戸学院大学</div></div><div class="inc-m-meta">[31]　フクダ電子フィールドA面（千葉）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">札幌大学</div><div class="inc-m-mid"><span class="inc-m-score">2<i>-</i>3</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">関西大学</span></div></div><div class="inc-m-meta">[34]　フクダ電子フィールドA面（千葉）</div></li>
+          </ul>
         </div>
-        <p class="inc-st-note">全6試合が終わり、順位が確定しました。</p>
-        <div class="univ-scroll">
-        <table class="inc-table">
-          <thead><tr><th>No.</th><th>日付</th><th style="text-align:right;">チーム</th><th>スコア</th><th style="text-align:left;">チーム</th><th>会場</th></tr></thead>
-          <tbody>
-            <tr><td class="inc-no">[11]</td><td class="inc-date">12月1日（火）</td><td class="inc-home">関西大学<span class="inc-rep">関西第4</span></td><td class="inc-score"><strong>1 - 3</strong></td><td class="inc-away"><span class="match-winner">IPU・環太平洋大学</span><span class="inc-rep">中国</span></td><td class="inc-venue">フクダ電子フィールドA面（千葉）</td></tr>
-            <tr><td class="inc-no">[14]</td><td class="inc-date">12月1日（火）</td><td class="inc-home">札幌大学<span class="inc-rep">北海道</span></td><td class="inc-score"><strong>1 - 1</strong></td><td class="inc-away">八戸学院大学<span class="inc-rep">東北第2</span></td><td class="inc-venue">フクダ電子フィールドA面（千葉）</td></tr>
-            <tr><td class="inc-no">[25]</td><td class="inc-date">12月2日（水）</td><td class="inc-home"><span class="match-winner">関西大学</span><span class="inc-rep">関西第4</span></td><td class="inc-score"><strong>4 - 1</strong></td><td class="inc-away">八戸学院大学<span class="inc-rep">東北第2</span></td><td class="inc-venue">フクダ電子フィールドA面（千葉）</td></tr>
-            <tr><td class="inc-no">[28]</td><td class="inc-date">12月2日（水）</td><td class="inc-home">札幌大学<span class="inc-rep">北海道</span></td><td class="inc-score"><strong>2 - 2</strong></td><td class="inc-away">IPU・環太平洋大学<span class="inc-rep">中国</span></td><td class="inc-venue">フクダ電子フィールドA面（千葉）</td></tr>
-            <tr><td class="inc-no">[31]</td><td class="inc-date">12月3日（木）</td><td class="inc-home"><span class="match-winner">IPU・環太平洋大学</span><span class="inc-rep">中国</span></td><td class="inc-score"><strong>4 - 0</strong></td><td class="inc-away">八戸学院大学<span class="inc-rep">東北第2</span></td><td class="inc-venue">フクダ電子フィールドA面（千葉）</td></tr>
-            <tr><td class="inc-no">[34]</td><td class="inc-date">12月3日（木）</td><td class="inc-home">札幌大学<span class="inc-rep">北海道</span></td><td class="inc-score"><strong>2 - 3</strong></td><td class="inc-away"><span class="match-winner">関西大学</span><span class="inc-rep">関西第4</span></td><td class="inc-venue">フクダ電子フィールドA面（千葉）</td></tr>
-          </tbody>
-        </table>
+        <div class="inc-card" id="inc-strength-2">
+          <div class="inc-card-head"><h4>グループ2</h4><span class="inc-card-sub">会場：フクダ電子フィールドB面</span><span class="inc-badge is-done">順位確定</span></div>
+          <div class="univ-scroll">
+          <table class="inc-table inc-standings">
+            <thead><tr><th>順位</th><th class="inc-team">大学</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th class="inc-hide-sm">得点</th><th class="inc-hide-sm">失点</th><th>得失差</th><th>勝点</th></tr></thead>
+            <tbody>
+            <tr class="inc-adv"><td class="inc-rk">1</td><td class="inc-team">鹿屋体育大学<span class="inc-rep inc-hide-sm">九州第3</span></td><td>3</td><td>2</td><td>1</td><td>0</td><td class="inc-hide-sm">5</td><td class="inc-hide-sm">2</td><td>+3</td><td class="inc-pts">7</td></tr>
+            <tr><td class="inc-rk">2</td><td class="inc-team">大阪体育大学<span class="inc-rep inc-hide-sm">関西第3</span></td><td>3</td><td>2</td><td>0</td><td>1</td><td class="inc-hide-sm">6</td><td class="inc-hide-sm">2</td><td>+4</td><td class="inc-pts">6</td></tr>
+            <tr><td class="inc-rk">3</td><td class="inc-team">仙台大学<span class="inc-rep inc-hide-sm">東北第1</span></td><td>3</td><td>1</td><td>0</td><td>2</td><td class="inc-hide-sm">4</td><td class="inc-hide-sm">8</td><td>-4</td><td class="inc-pts">3</td></tr>
+            <tr><td class="inc-rk">4</td><td class="inc-team">高知大学<span class="inc-rep inc-hide-sm">四国第2</span></td><td>3</td><td>0</td><td>1</td><td>2</td><td class="inc-hide-sm">3</td><td class="inc-hide-sm">6</td><td>-3</td><td class="inc-pts">1</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="inc-day">12月1日（火）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">大阪体育大学</span></div><div class="inc-m-mid"><span class="inc-m-score">4<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">仙台大学</div></div><div class="inc-m-meta">[12]　フクダ電子フィールドB面（千葉）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home">鹿屋体育大学</div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>1</span></div><div class="inc-m-team inc-m-away">高知大学</div></div><div class="inc-m-meta">[15]　フクダ電子フィールドB面（千葉）</div></li>
+          </ul>
+          <div class="inc-day">12月2日（水）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">大阪体育大学</span></div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">高知大学</div></div><div class="inc-m-meta">[26]　フクダ電子フィールドB面（千葉）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">鹿屋体育大学</span></div><div class="inc-m-mid"><span class="inc-m-score">2<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">仙台大学</div></div><div class="inc-m-meta">[29]　フクダ電子フィールドB面（千葉）</div></li>
+          </ul>
+          <div class="inc-day">12月3日（木）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">仙台大学</span></div><div class="inc-m-mid"><span class="inc-m-score">4<i>-</i>2</span></div><div class="inc-m-team inc-m-away is-lose">高知大学</div></div><div class="inc-m-meta">[32]　フクダ電子フィールドB面（千葉）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">鹿屋体育大学</span></div><div class="inc-m-mid"><span class="inc-m-score">2<i>-</i>1</span></div><div class="inc-m-team inc-m-away is-lose">大阪体育大学</div></div><div class="inc-m-meta">[35]　フクダ電子フィールドB面（千葉）</div></li>
+          </ul>
         </div>
-        <h4 class="inc-group">グループ2<span>会場：フクダ電子フィールドB面</span></h4>
-        <div class="univ-scroll">
-        <table class="inc-table inc-standings">
-          <thead><tr><th>順位</th><th style="text-align:left;">大学</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th>得点</th><th>失点</th><th>得失点差</th><th>勝点</th></tr></thead>
-          <tbody>
-            <tr class="inc-adv"><td>1</td><td class="inc-team">鹿屋体育大学</td><td>3</td><td>2</td><td>1</td><td>0</td><td>5</td><td>2</td><td>+3</td><td><strong>7</strong></td></tr>
-            <tr><td>2</td><td class="inc-team">大阪体育大学</td><td>3</td><td>2</td><td>0</td><td>1</td><td>6</td><td>2</td><td>+4</td><td><strong>6</strong></td></tr>
-            <tr><td>3</td><td class="inc-team">仙台大学</td><td>3</td><td>1</td><td>0</td><td>2</td><td>4</td><td>8</td><td>-4</td><td><strong>3</strong></td></tr>
-            <tr><td>4</td><td class="inc-team">高知大学</td><td>3</td><td>0</td><td>1</td><td>2</td><td>3</td><td>6</td><td>-3</td><td><strong>1</strong></td></tr>
-          </tbody>
-        </table>
+        <div class="inc-card" id="inc-strength-3">
+          <div class="inc-card-head"><h4>グループ3</h4><span class="inc-card-sub">会場：フクダ電子スクエア</span><span class="inc-badge is-done">順位確定</span></div>
+          <div class="univ-scroll">
+          <table class="inc-table inc-standings">
+            <thead><tr><th>順位</th><th class="inc-team">大学</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th class="inc-hide-sm">得点</th><th class="inc-hide-sm">失点</th><th>得失差</th><th>勝点</th></tr></thead>
+            <tbody>
+            <tr class="inc-adv"><td class="inc-rk">1</td><td class="inc-team">中京大学<span class="inc-rep inc-hide-sm">東海第3</span></td><td>3</td><td>3</td><td>0</td><td>0</td><td class="inc-hide-sm">10</td><td class="inc-hide-sm">2</td><td>+8</td><td class="inc-pts">9</td></tr>
+            <tr><td class="inc-rk">2</td><td class="inc-team">松本大学<span class="inc-rep inc-hide-sm">北信越第2</span></td><td>3</td><td>1</td><td>1</td><td>1</td><td class="inc-hide-sm">5</td><td class="inc-hide-sm">3</td><td>+2</td><td class="inc-pts">4</td></tr>
+            <tr><td class="inc-rk">3</td><td class="inc-team">福岡大学<span class="inc-rep inc-hide-sm">九州第2</span></td><td>3</td><td>1</td><td>0</td><td>2</td><td class="inc-hide-sm">4</td><td class="inc-hide-sm">6</td><td>-2</td><td class="inc-pts">3</td></tr>
+            <tr><td class="inc-rk">4</td><td class="inc-team">高松大学<span class="inc-rep inc-hide-sm">四国第1</span></td><td>3</td><td>0</td><td>1</td><td>2</td><td class="inc-hide-sm">1</td><td class="inc-hide-sm">9</td><td>-8</td><td class="inc-pts">1</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="inc-day">12月1日（火）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">中京大学</span></div><div class="inc-m-mid"><span class="inc-m-score">3<i>-</i>1</span></div><div class="inc-m-team inc-m-away is-lose">福岡大学</div></div><div class="inc-m-meta">[13]　フクダ電子スクエア（千葉）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home">松本大学</div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>1</span></div><div class="inc-m-team inc-m-away">高松大学</div></div><div class="inc-m-meta">[16]　フクダ電子スクエア（千葉）</div></li>
+          </ul>
+          <div class="inc-day">12月2日（水）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">中京大学</span></div><div class="inc-m-mid"><span class="inc-m-score">5<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">高松大学</div></div><div class="inc-m-meta">[27]　フクダ電子スクエア（千葉）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">松本大学</span></div><div class="inc-m-mid"><span class="inc-m-score">3<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">福岡大学</div></div><div class="inc-m-meta">[30]　フクダ電子スクエア（千葉）</div></li>
+          </ul>
+          <div class="inc-day">12月3日（木）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-win"><span class="match-winner">福岡大学</span></div><div class="inc-m-mid"><span class="inc-m-score">3<i>-</i>0</span></div><div class="inc-m-team inc-m-away is-lose">高松大学</div></div><div class="inc-m-meta">[33]　フクダ電子スクエア（千葉）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">松本大学</div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>2</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">中京大学</span></div></div><div class="inc-m-meta">[36]　フクダ電子スクエア（千葉）</div></li>
+          </ul>
         </div>
-        <p class="inc-st-note">全6試合が終わり、順位が確定しました。</p>
-        <div class="univ-scroll">
-        <table class="inc-table">
-          <thead><tr><th>No.</th><th>日付</th><th style="text-align:right;">チーム</th><th>スコア</th><th style="text-align:left;">チーム</th><th>会場</th></tr></thead>
-          <tbody>
-            <tr><td class="inc-no">[12]</td><td class="inc-date">12月1日（火）</td><td class="inc-home"><span class="match-winner">大阪体育大学</span><span class="inc-rep">関西第3</span></td><td class="inc-score"><strong>4 - 0</strong></td><td class="inc-away">仙台大学<span class="inc-rep">東北第1</span></td><td class="inc-venue">フクダ電子フィールドB面（千葉）</td></tr>
-            <tr><td class="inc-no">[15]</td><td class="inc-date">12月1日（火）</td><td class="inc-home">鹿屋体育大学<span class="inc-rep">九州第3</span></td><td class="inc-score"><strong>1 - 1</strong></td><td class="inc-away">高知大学<span class="inc-rep">四国第2</span></td><td class="inc-venue">フクダ電子フィールドB面（千葉）</td></tr>
-            <tr><td class="inc-no">[26]</td><td class="inc-date">12月2日（水）</td><td class="inc-home"><span class="match-winner">大阪体育大学</span><span class="inc-rep">関西第3</span></td><td class="inc-score"><strong>1 - 0</strong></td><td class="inc-away">高知大学<span class="inc-rep">四国第2</span></td><td class="inc-venue">フクダ電子フィールドB面（千葉）</td></tr>
-            <tr><td class="inc-no">[29]</td><td class="inc-date">12月2日（水）</td><td class="inc-home"><span class="match-winner">鹿屋体育大学</span><span class="inc-rep">九州第3</span></td><td class="inc-score"><strong>2 - 0</strong></td><td class="inc-away">仙台大学<span class="inc-rep">東北第1</span></td><td class="inc-venue">フクダ電子フィールドB面（千葉）</td></tr>
-            <tr><td class="inc-no">[32]</td><td class="inc-date">12月3日（木）</td><td class="inc-home"><span class="match-winner">仙台大学</span><span class="inc-rep">東北第1</span></td><td class="inc-score"><strong>4 - 2</strong></td><td class="inc-away">高知大学<span class="inc-rep">四国第2</span></td><td class="inc-venue">フクダ電子フィールドB面（千葉）</td></tr>
-            <tr><td class="inc-no">[35]</td><td class="inc-date">12月3日（木）</td><td class="inc-home"><span class="match-winner">鹿屋体育大学</span><span class="inc-rep">九州第3</span></td><td class="inc-score"><strong>2 - 1</strong></td><td class="inc-away">大阪体育大学<span class="inc-rep">関西第3</span></td><td class="inc-venue">フクダ電子フィールドB面（千葉）</td></tr>
-          </tbody>
-        </table>
+        <div class="inc-card">
+          <div class="inc-card-head"><h4>準決勝・決勝</h4></div>
+          <div class="inc-day">準決勝　12月4日（金）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">中京大学<span class="inc-rep">東海第3</span></div><div class="inc-m-mid"><span class="inc-m-score">1<i>-</i>1</span><span class="inc-m-note">PK3-4</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">大阪体育大学</span><span class="inc-rep">関西第3</span></div></div><div class="inc-m-meta">[45]　フクダ電子フィールドA面（千葉）</div></li>
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">鹿屋体育大学<span class="inc-rep">九州第3</span></div><div class="inc-m-mid"><span class="inc-m-score">2<i>-</i>4</span><span class="inc-m-note">延長</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">IPU・環太平洋大学</span><span class="inc-rep">中国</span></div></div><div class="inc-m-meta">[46]　フクダ電子フィールドB面（千葉）</div></li>
+          </ul>
+          <div class="inc-day">決勝　12月5日（土）</div>
+          <ul class="inc-ms">
+            <li class="inc-m"><div class="inc-m-row"><div class="inc-m-team inc-m-home is-lose">大阪体育大学<span class="inc-rep">関西第3</span></div><div class="inc-m-mid"><span class="inc-m-score">0<i>-</i>4</span></div><div class="inc-m-team inc-m-away is-win"><span class="match-winner">IPU・環太平洋大学</span><span class="inc-rep">中国</span></div></div><div class="inc-m-meta">[47]　稲毛海浜公園球技場（千葉）</div></li>
+          </ul>
         </div>
-        <h4 class="inc-group">グループ3<span>会場：フクダ電子スクエア</span></h4>
-        <div class="univ-scroll">
-        <table class="inc-table inc-standings">
-          <thead><tr><th>順位</th><th style="text-align:left;">大学</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th>得点</th><th>失点</th><th>得失点差</th><th>勝点</th></tr></thead>
-          <tbody>
-            <tr class="inc-adv"><td>1</td><td class="inc-team">中京大学</td><td>3</td><td>3</td><td>0</td><td>0</td><td>10</td><td>2</td><td>+8</td><td><strong>9</strong></td></tr>
-            <tr><td>2</td><td class="inc-team">松本大学</td><td>3</td><td>1</td><td>1</td><td>1</td><td>5</td><td>3</td><td>+2</td><td><strong>4</strong></td></tr>
-            <tr><td>3</td><td class="inc-team">福岡大学</td><td>3</td><td>1</td><td>0</td><td>2</td><td>4</td><td>6</td><td>-2</td><td><strong>3</strong></td></tr>
-            <tr><td>4</td><td class="inc-team">高松大学</td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td><td>9</td><td>-8</td><td><strong>1</strong></td></tr>
-          </tbody>
-        </table>
         </div>
-        <p class="inc-st-note">全6試合が終わり、順位が確定しました。</p>
-        <div class="univ-scroll">
-        <table class="inc-table">
-          <thead><tr><th>No.</th><th>日付</th><th style="text-align:right;">チーム</th><th>スコア</th><th style="text-align:left;">チーム</th><th>会場</th></tr></thead>
-          <tbody>
-            <tr><td class="inc-no">[13]</td><td class="inc-date">12月1日（火）</td><td class="inc-home"><span class="match-winner">中京大学</span><span class="inc-rep">東海第3</span></td><td class="inc-score"><strong>3 - 1</strong></td><td class="inc-away">福岡大学<span class="inc-rep">九州第2</span></td><td class="inc-venue">フクダ電子スクエア（千葉）</td></tr>
-            <tr><td class="inc-no">[16]</td><td class="inc-date">12月1日（火）</td><td class="inc-home">松本大学<span class="inc-rep">北信越第2</span></td><td class="inc-score"><strong>1 - 1</strong></td><td class="inc-away">高松大学<span class="inc-rep">四国第1</span></td><td class="inc-venue">フクダ電子スクエア（千葉）</td></tr>
-            <tr><td class="inc-no">[27]</td><td class="inc-date">12月2日（水）</td><td class="inc-home"><span class="match-winner">中京大学</span><span class="inc-rep">東海第3</span></td><td class="inc-score"><strong>5 - 0</strong></td><td class="inc-away">高松大学<span class="inc-rep">四国第1</span></td><td class="inc-venue">フクダ電子スクエア（千葉）</td></tr>
-            <tr><td class="inc-no">[30]</td><td class="inc-date">12月2日（水）</td><td class="inc-home"><span class="match-winner">松本大学</span><span class="inc-rep">北信越第2</span></td><td class="inc-score"><strong>3 - 0</strong></td><td class="inc-away">福岡大学<span class="inc-rep">九州第2</span></td><td class="inc-venue">フクダ電子スクエア（千葉）</td></tr>
-            <tr><td class="inc-no">[33]</td><td class="inc-date">12月3日（木）</td><td class="inc-home"><span class="match-winner">福岡大学</span><span class="inc-rep">九州第2</span></td><td class="inc-score"><strong>3 - 0</strong></td><td class="inc-away">高松大学<span class="inc-rep">四国第1</span></td><td class="inc-venue">フクダ電子スクエア（千葉）</td></tr>
-            <tr><td class="inc-no">[36]</td><td class="inc-date">12月3日（木）</td><td class="inc-home">松本大学<span class="inc-rep">北信越第2</span></td><td class="inc-score"><strong>1 - 2</strong></td><td class="inc-away"><span class="match-winner">中京大学</span><span class="inc-rep">東海第3</span></td><td class="inc-venue">フクダ電子スクエア（千葉）</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <h4 class="inc-group">準決勝・決勝</h4>
-        <div class="univ-scroll">
-        <table class="inc-table">
-          <thead><tr><th>No.</th><th>日付</th><th style="text-align:right;">チーム</th><th>スコア</th><th style="text-align:left;">チーム</th><th>会場</th></tr></thead>
-          <tbody>
-            <tr><td class="inc-no">[45]</td><td class="inc-date">12月4日（金）</td><td class="inc-home">中京大学</td><td class="inc-score"><strong>1 - 1</strong><span class="inc-pk">PK3-4</span></td><td class="inc-away"><span class="match-winner">大阪体育大学</span></td><td class="inc-venue">フクダ電子フィールドA面（千葉）</td></tr>
-            <tr><td class="inc-no">[46]</td><td class="inc-date">12月4日（金）</td><td class="inc-home">鹿屋体育大学</td><td class="inc-score"><strong>2 - 4</strong><span class="inc-pk">延長</span></td><td class="inc-away"><span class="match-winner">IPU・環太平洋大学</span></td><td class="inc-venue">フクダ電子フィールドB面（千葉）</td></tr>
-            <tr><td class="inc-no">[47]</td><td class="inc-date">12月5日（土）</td><td class="inc-home">大阪体育大学</td><td class="inc-score"><strong>0 - 4</strong></td><td class="inc-away"><span class="match-winner">IPU・環太平洋大学</span></td><td class="inc-venue">稲毛海浜公園球技場（千葉）</td></tr>
-          </tbody>
-        </table>
-        </div>
+          </div>
+        </details>
+        <script>(function(){function o(){var h=location.hash.slice(1);if(!h)return;var e=document.getElementById(h);while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement;}}window.addEventListener('hashchange',o);o();})();</script>
 <!-- INCOLLE_ROUNDS_END -->
         <p class="univ-src">出典：<a href="https://www.jufa.jp/news/news.php?kn=1923" target="_blank" rel="noopener">JUFA公式「第75回 全日本大学サッカー選手権大会 大会概要および組み合わせ（10月28日時点）」</a>（添付の<a href="https://www.jufa.jp/_data/pdf/p_1792989321.pdf" target="_blank" rel="noopener">日程表</a>・<a href="https://www.jufa.jp/_data/pdf/p_1792383933.pdf" target="_blank" rel="noopener">開催要項（抜粋）</a>）<br>出場チーム：<a href="https://www.jufa.jp/news/news.php?kn=1931" target="_blank" rel="noopener">JUFA公式「出場チーム・組合せ決定のお知らせ」（2026年11月16日）</a>（添付の<a href="https://www.jufa.jp/_data/pdf/p_1794797987.pdf" target="_blank" rel="noopener">日程表</a>）／<a href="https://www.jfa.jp/match/alljapan_university_2026/" target="_blank" rel="noopener">JFA公式 大会ページ</a></p>
       </section>

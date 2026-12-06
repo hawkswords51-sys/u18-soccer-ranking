@@ -5,8 +5,9 @@
 - データの正本: data/tournaments/incolle-2026.json（全62試合。番号はJUFA日程表のM No.）
 - ページの次のマーカーの間だけを書き換える（sitemap など他のファイルには触らない）:
     <!-- INCOLLE_ROUNDS_START --> 〜 <!-- INCOLLE_ROUNDS_END -->
-  中身＝大会の流れの図／予選ラウンド／決勝ラウンド（グループの順位表・試合）／
-        準々決勝〜決勝（SVGトーナメント表・試合）／強化ラウンド（グループの順位表・試合・準決勝・決勝）
+  中身＝ラウンドへ飛ぶボタン／大会の流れの図／予選ラウンド／決勝ラウンド（グループごとのカード＝順位表＋試合）／
+        準々決勝〜決勝（SVGトーナメント表・試合）／強化ラウンド（グループのカード・準決勝・決勝）
+  各ラウンドは折りたたみ（<details>）。全試合が終わったラウンドは自動で閉じる（準々決勝〜決勝だけは常に開く）。
 - SVGは generate_interhigh_page.py の render_bracket_svg を流用（総理大臣杯と同じ見た目）。
 
 ■結果の書き方（大会期間中の更新手順）
@@ -299,7 +300,7 @@ def standings_names(matches, stage, g):
 
 
 # ---------------------------------------------------------------------------
-# HTML
+# HTML（2026-12-06 作り直し：ラウンドごとの折りたたみ・グループのカード・試合の行）
 # ---------------------------------------------------------------------------
 
 def slot_label(m, side, by_no, compact=False):
@@ -321,74 +322,113 @@ def slot_label(m, side, by_no, compact=False):
     return "未定"
 
 
-def team_html(m, side, by_no, reps):
-    if not m.get(side):
-        return f'<span class="inc-tbd">{esc(slot_label(m, side, by_no))}</span>'
-    n = m[side]
+def decided_winner(m):
     if m["stage"] in KO_STAGES:
-        w = winner_of(m)
-    elif scored(m) and m["hs"] != m["as_"]:
-        w = m["home"] if m["hs"] > m["as_"] else m["away"]
-    else:
-        w = None
+        return winner_of(m)
+    if scored(m) and m["hs"] != m["as_"]:
+        return m["home"] if m["hs"] > m["as_"] else m["away"]
+    return None
+
+
+def side_html(m, side, by_no, reps, show_rep):
+    if not m.get(side):
+        return f'<div class="inc-m-team inc-m-{side}"><span class="inc-tbd">{esc(slot_label(m, side, by_no))}</span></div>'
+    n = m[side]
+    w = decided_winner(m)
+    cls = " is-win" if w == n else (" is-lose" if w else "")
     name = f'<span class="match-winner">{esc(n)}</span>' if w == n else esc(n)
-    rep = f'<span class="inc-rep">{esc(reps[n])}</span>' if n in reps and m["stage"] in ("予選", "決勝GS", "強化GS") else ""
-    return name + rep
+    rep = f'<span class="inc-rep">{esc(reps[n])}</span>' if show_rep and n in reps else ""
+    return f'<div class="inc-m-team inc-m-{side}{cls}">{name}{rep}</div>'
 
 
-def score_html(m):
+def mid_html(m):
     if scored(m):
-        tag = f'<span class="inc-pk">{esc(m["note"])}</span>' if m.get("note") else ""
-        return f'<strong>{m["hs"]} - {m["as_"]}</strong>{tag}'
-    return f'<span class="inc-time">{esc(m["time"])}</span>'
+        note = f'<span class="inc-m-note">{esc(m["note"])}</span>' if m.get("note") else ""
+        return (f'<div class="inc-m-mid"><span class="inc-m-score">{m["hs"]}<i>-</i>{m["as_"]}</span>{note}</div>')
+    return f'<div class="inc-m-mid"><span class="inc-m-score is-time">{esc(m["time"])}</span></div>'
 
 
-def match_table(ms, by_no, reps, show_date=True):
-    rows = []
+def match_list(ms, by_no, reps, show_rep=True, day_label=None):
+    """日付（または「準々決勝　12月13日」）ごとに区切った試合の一覧"""
+    out, cur = [], None
     for m in ms:
-        d = f'<td class="inc-date">{esc(m["date"])}</td>' if show_date else ""
-        rows.append(
-            f'            <tr><td class="inc-no">[{m["no"]}]</td>{d}'
-            f'<td class="inc-home">{team_html(m, "home", by_no, reps)}</td>'
-            f'<td class="inc-score">{score_html(m)}</td>'
-            f'<td class="inc-away">{team_html(m, "away", by_no, reps)}</td>'
-            f'<td class="inc-venue">{esc(m["venue"])}</td></tr>')
-    dh = "<th>日付</th>" if show_date else ""
-    return ('        <div class="univ-scroll">\n        <table class="inc-table">\n'
-            f'          <thead><tr><th>No.</th>{dh}<th style="text-align:right;">チーム</th><th>スコア</th>'
-            '<th style="text-align:left;">チーム</th><th>会場</th></tr></thead>\n          <tbody>\n'
-            + "\n".join(rows) + "\n          </tbody>\n        </table>\n        </div>")
+        lab = day_label(m) if day_label else m["date"]
+        if lab != cur:
+            if cur is not None:
+                out.append('          </ul>')
+            out.append(f'          <div class="inc-day">{esc(lab)}</div>\n          <ul class="inc-ms">')
+            cur = lab
+        out.append(
+            f'            <li class="inc-m"><div class="inc-m-row">{side_html(m, "home", by_no, reps, show_rep)}'
+            f'{mid_html(m)}{side_html(m, "away", by_no, reps, show_rep)}</div>'
+            f'<div class="inc-m-meta">[{m["no"]}]　{esc(m["venue"])}</div></li>')
+    if cur is not None:
+        out.append('          </ul>')
+    return "\n".join(out)
 
 
-STATUS_NOTE = {
-    "empty": "まだ試合がありません。",
-    "live": "途中経過です（6試合が終わると順位が確定します）。",
-    "done": "全6試合が終わり、順位が確定しました。",
-    "tie": "全6試合が終わりましたが、勝点・得失点差・総得点・当該チーム間の成績まで並んだチームがあります。反則ポイントか抽選で決まるため、JUFAの発表を待って載せます。",
-    "official": "JUFAの発表どおりの順位です。",
+STATUS_BADGE = {
+    "empty": ("試合前", "is-todo"),
+    "live": ("途中経過", "is-live"),
+    "done": ("順位確定", "is-done"),
+    "tie": ("発表待ち", "is-live"),
+    "official": ("JUFA発表の順位", "is-done"),
 }
+TIE_NOTE = ("全6試合が終わりましたが、勝点・得失点差・総得点・当該チーム間の成績まで並んだチームがあります。"
+            "反則ポイントか抽選で決まるため、JUFAの発表を待って載せます。")
 
 
-def standings_table(matches, stage, g, data, by_no, adv):
+def standings_table(matches, stage, g, data, by_no, adv, reps):
     rows, status = standings(matches, stage, g, data)
     body = []
     for i, r in enumerate(rows, 1):
         if r["name"]:
             nm = esc(r["name"])
+            if r["name"] in reps:
+                nm += f'<span class="inc-rep inc-hide-sm">{esc(reps[r["name"]])}</span>'
         else:
             fake = {"home": None, "homeFrom": r["key"]}
             nm = f'<span class="inc-tbd">{esc(slot_label(fake, "home", by_no))}</span>'
         mark = status == "tie" and r["tied"]
         rk = "–" if status == "empty" else (f"{i}" + ("※" if mark else ""))
         cls = ' class="inc-adv"' if status in ("done", "official", "tie") and i <= adv and not mark else ""
-        body.append(f'            <tr{cls}><td>{rk}</td><td class="inc-team">{nm}</td><td>{r["p"]}</td><td>{r["w"]}</td>'
-                    f'<td>{r["d"]}</td><td>{r["l"]}</td><td>{r["gf"]}</td><td>{r["ga"]}</td>'
-                    f'<td>{r["gd"]:+d}</td><td><strong>{r["pts"]}</strong></td></tr>'.replace(">+0<", ">0<"))
-    return ('        <div class="univ-scroll">\n        <table class="inc-table inc-standings">\n'
-            '          <thead><tr><th>順位</th><th style="text-align:left;">大学</th><th>試合</th><th>勝</th><th>分</th>'
-            '<th>負</th><th>得点</th><th>失点</th><th>得失点差</th><th>勝点</th></tr></thead>\n          <tbody>\n'
-            + "\n".join(body) + "\n          </tbody>\n        </table>\n        </div>\n"
-            f'        <p class="inc-st-note">{esc(STATUS_NOTE[status])}</p>')
+        body.append(f'            <tr{cls}><td class="inc-rk">{rk}</td><td class="inc-team">{nm}</td><td>{r["p"]}</td><td>{r["w"]}</td>'
+                    f'<td>{r["d"]}</td><td>{r["l"]}</td><td class="inc-hide-sm">{r["gf"]}</td><td class="inc-hide-sm">{r["ga"]}</td>'
+                    f'<td>{r["gd"]:+d}</td><td class="inc-pts">{r["pts"]}</td></tr>'.replace(">+0<", ">0<"))
+    note = ""
+    if status == "tie":
+        note = f'\n          <p class="inc-st-note">{esc(TIE_NOTE)}</p>'
+    return ('          <div class="univ-scroll">\n          <table class="inc-table inc-standings">\n'
+            '            <thead><tr><th>順位</th><th class="inc-team">大学</th><th>試合</th><th>勝</th><th>分</th>'
+            '<th>負</th><th class="inc-hide-sm">得点</th><th class="inc-hide-sm">失点</th><th>得失差</th><th>勝点</th></tr></thead>\n            <tbody>\n'
+            + "\n".join(body) + "\n            </tbody>\n          </table>\n          </div>" + note), status
+
+
+def group_card(matches, stage, g, title, place, data, by_no, adv, reps, gid):
+    table, status = standings_table(matches, stage, g, data, by_no, adv, reps)
+    lab, cls = STATUS_BADGE[status]
+    ms = [m for m in matches if m["stage"] == stage and m.get("group") == g]
+    return (f'        <div class="inc-card" id="{gid}">\n'
+            f'          <div class="inc-card-head"><h4>{esc(title)}</h4><span class="inc-card-sub">会場：{esc(place)}</span>'
+            f'<span class="inc-badge {cls}">{lab}</span></div>\n'
+            + table + "\n" + match_list(ms, by_no, reps, show_rep=False) + "\n        </div>")
+
+
+def stage_state(ms):
+    n = sum(1 for m in ms if scored(m))
+    return "done" if n == len(ms) else ("live" if n else "todo")
+
+
+STATE_LABEL = {"done": "終了", "live": "進行中", "todo": "これから"}
+
+
+def stage_open(sid, title, date, state, body, extra="", force_open=False):
+    op = " open" if force_open or state != "done" else ""
+    ex = f'<span class="inc-stage-extra">{extra}</span>' if extra else ""
+    return (f'        <details class="inc-stage" id="{sid}"{op}>\n'
+            f'          <summary><h3>{esc(title)}</h3><span class="inc-stage-date">{esc(date)}</span>'
+            f'<span class="inc-badge is-{state}">{STATE_LABEL[state]}</span>{ex}<span class="inc-toggle"></span></summary>\n'
+            f'          <div class="inc-stage-body">\n{body}\n          </div>\n        </details>')
 
 
 FLOW = """        <div class="inc-flow" aria-label="大会の流れ">
@@ -405,50 +445,77 @@ FLOW = """        <div class="inc-flow" aria-label="大会の流れ">
           </div>
         </div>"""
 
+OPEN_ON_HASH = ("        <script>(function(){function o(){var h=location.hash.slice(1);if(!h)return;"
+                "var e=document.getElementById(h);while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement;}}"
+                "window.addEventListener('hashchange',o);o();})();</script>")
+
 
 def render(matches, by_no, data):
     reps = data.get("reps", {})
-    out = ['        <h3 style="margin:18px 0 6px;">大会の流れ</h3>', FLOW]
+
+    def of(*stages):
+        return [m for m in matches if m["stage"] in stages]
+
+    st_pre = stage_state(of("予選"))
+    st_gs = stage_state(of("決勝GS"))
+    st_ko = stage_state(of("準々決勝", "準決勝", "決勝"))
+    st_str = stage_state(of("強化GS", "強化準決勝", "強化決勝"))
+
+    nav = [("inc-prelim", "予選ラウンド", st_pre), ("inc-final-gs", "決勝ラウンド グループ", st_gs),
+           ("inc-ko", "準々決勝〜決勝", st_ko), ("inc-strength", "強化ラウンド", st_str)]
+    out = ['        <nav class="inc-nav" aria-label="ラウンドへ移動">']
+    for sid, lab, s in nav:
+        out.append(f'          <a href="#{sid}" class="is-{s}"><span>{lab}</span><small>{STATE_LABEL[s]}</small></a>')
+    out.append('        </nav>')
+    out.append('        <h3 style="margin:18px 0 6px;">大会の流れ</h3>')
+    out.append(FLOW)
 
     # 予選
-    out.append('        <h3 style="margin:22px 0 6px;">予選ラウンド（プレーオフ）　11月28日（土）</h3>')
-    out.append('        <p class="univ-note">20チームが1試合だけの勝ち抜き戦を行い、勝った10チームが決勝ラウンド、'
-               '負けた10チームが強化ラウンドへ進みます。全国9会場（栃木の会場で2試合）。'
-               '90分で決着しなければ延長30分とPK戦。勝ったチームは色つきで表示し、次のラウンドの表に自動で入ります。</p>')
-    out.append(match_table([m for m in matches if m["stage"] == "予選"], by_no, reps, show_date=False))
+    body = ('            <p class="univ-note">20チームが1試合だけの勝ち抜き戦を行い、勝った10チームが決勝ラウンド、'
+            '負けた10チームが強化ラウンドへ進みます。全国9会場（栃木の会場で2試合）。'
+            '90分で決着しなければ延長30分とPK戦。勝ったチームは色つきで表示し、次のラウンドの表に自動で入ります。</p>\n'
+            '        <div class="inc-card">\n' + match_list(of("予選"), by_no, reps) + '\n        </div>')
+    out.append(stage_open("inc-prelim", "予選ラウンド（プレーオフ）", "11月28日（土）", st_pre, body))
 
     # 決勝ラウンド GS
-    out.append('        <h3 style="margin:26px 0 6px;">決勝ラウンド グループステージ　12月2日・4日・6日</h3>')
-    out.append('        <p class="univ-note">16チームを4グループに分けた総当たり（90分で決着しなければ引き分け）。'
-               '各グループ上位2チームが準々決勝へ進みます。順位は勝点（勝ち3・引き分け1）→得失点差→総得点→当該チーム間の対戦成績の順で決まります'
-               '（それでも並ぶときは反則ポイント・抽選。開催要項 第13条）。「予選[1]勝者（仙台大／早稲田大）」は上の予選ラウンド[1]の勝者で、結果が入ると大学名に変わります。</p>')
-    for g, area in FINAL_GROUPS.items():
-        out.append(f'        <h4 class="inc-group">{g}グループ<span>会場：{esc(area)}</span></h4>')
-        out.append(standings_table(matches, "決勝GS", g, data, by_no, adv=2))
-        out.append(match_table([m for m in matches if m["stage"] == "決勝GS" and m["group"] == g], by_no, reps))
+    cards = [group_card(matches, "決勝GS", g, f"{g}グループ", area, data, by_no, 2, reps, f"inc-group-{g.lower()}")
+             for g, area in FINAL_GROUPS.items()]
+    body = ('            <p class="univ-note">16チームを4グループに分けた総当たり（90分で決着しなければ引き分け）。'
+            '各グループ上位2チームが準々決勝へ進みます。順位は勝点（勝ち3・引き分け1）→得失点差→総得点→当該チーム間の対戦成績の順で決まります'
+            '（それでも並ぶときは反則ポイント・抽選。開催要項 第13条）。「予選[1]勝者（仙台大／早稲田大）」は予選ラウンド[1]の勝者で、結果が入ると大学名に変わります。'
+            '順位が確定すると、準々決勝に進む2チームの行に色が付きます。</p>\n'
+            '        <div class="inc-cards">\n' + "\n".join(cards) + '\n        </div>')
+    out.append(stage_open("inc-final-gs", "決勝ラウンド グループステージ", "12月2日・4日・6日", st_gs, body))
 
     # 準々決勝〜決勝
-    out.append('        <h3 style="margin:26px 0 6px;">決勝ラウンド ノックアウトステージ（準々決勝〜決勝）</h3>')
-    out.append('        <p class="univ-note">準々決勝からは神奈川と東京で開催。90分で決着しなければ延長30分とPK戦。'
-               '3位決定戦は行わず、準決勝で敗れた2チームが3位です。グループの順位が決まるまでは「A組1位」のような枠の名前で表示し、'
-               '決まると大学名に変わります。勝ち上がったチームは赤枠・赤線で表示されます。</p>')
-    out.append(render_ko_svg(matches, by_no))
-    ko = [m for m in matches if m["stage"] in ("準々決勝", "準決勝", "決勝")]
-    out.append(match_table(ko, by_no, reps))
+    ko = of("準々決勝", "準決勝", "決勝")
+    champ = winner_of(by_no[62])
+    body = ('            <p class="univ-note">準々決勝からは神奈川と東京で開催。90分で決着しなければ延長30分とPK戦。'
+            '3位決定戦は行わず、準決勝で敗れた2チームが3位です。グループの順位が決まるまでは「A組1位」のような枠の名前で表示し、'
+            '決まると大学名に変わります。勝ち上がったチームは赤枠・赤線で表示されます。</p>\n'
+            + render_ko_svg(matches, by_no) + '\n'
+            '        <div class="inc-card">\n'
+            + match_list(ko, by_no, reps, day_label=lambda m: f'{m["stage"]}　{m["date"]}') + '\n        </div>')
+    out.append(stage_open("inc-ko", "決勝ラウンド 準々決勝〜決勝", "12月13日・16日・19日", st_ko, body,
+                          extra=f"優勝：{esc(champ)}" if champ else "", force_open=True))
 
     # 強化ラウンド
-    out.append('        <h3 style="margin:26px 0 6px;">強化ラウンド　12月1日〜5日（千葉）</h3>')
-    out.append('        <p class="univ-note">予選ラウンドで敗れた10チームに、<strong>八戸学院大学</strong>（東北第2）と'
-               '<strong>高知大学</strong>（四国第2）を加えた12チームが、3グループの総当たりを行います。'
-               '各グループ1位と、2位のうち最も成績のよい1チーム（ワイルドカード）が準決勝（12月4日・フクダ電子フィールドA面/B面）へ進み、'
-               '決勝は12月5日（土）12:00、稲毛海浜公園球技場です。準決勝の組み合わせは「1位相当 vs ワイルドカード」「3位相当 vs 2位相当」で、'
-               '反則ポイントも使って決まるため、JUFAの発表後に載せます。強化ラウンドの優勝チームが出た地域には、翌年の予選ラウンドの出場枠が1つ増えます。</p>')
-    for g, place in STRENGTH_GROUPS.items():
-        out.append(f'        <h4 class="inc-group">グループ{g}<span>会場：{esc(place)}</span></h4>')
-        out.append(standings_table(matches, "強化GS", g, data, by_no, adv=1))
-        out.append(match_table([m for m in matches if m["stage"] == "強化GS" and m["group"] == g], by_no, reps))
-    out.append('        <h4 class="inc-group">準決勝・決勝</h4>')
-    out.append(match_table([m for m in matches if m["stage"] in ("強化準決勝", "強化決勝")], by_no, reps))
+    cards = [group_card(matches, "強化GS", g, f"グループ{g}", place, data, by_no, 1, reps, f"inc-strength-{g}")
+             for g, place in STRENGTH_GROUPS.items()]
+    sko = of("強化準決勝", "強化決勝")
+    cards.append('        <div class="inc-card">\n          <div class="inc-card-head"><h4>準決勝・決勝</h4></div>\n'
+                 + match_list(sko, by_no, reps, day_label=lambda m: f'{"決勝" if m["stage"] == "強化決勝" else "準決勝"}　{m["date"]}')
+                 + '\n        </div>')
+    s_champ = winner_of(by_no[47])
+    body = ('            <p class="univ-note">予選ラウンドで敗れた10チームに、<strong>八戸学院大学</strong>（東北第2）と'
+            '<strong>高知大学</strong>（四国第2）を加えた12チームが、3グループの総当たりを行います。'
+            '各グループ1位と、2位のうち最も成績のよい1チーム（ワイルドカード）が準決勝（12月4日・フクダ電子フィールドA面/B面）へ進み、'
+            '決勝は12月5日（土）12:00、稲毛海浜公園球技場です。準決勝の組み合わせは「1位相当 vs ワイルドカード」「3位相当 vs 2位相当」で、'
+            '反則ポイントも使って決まるため、JUFAの発表後に載せます。強化ラウンドの優勝チームが出た地域には、翌年の予選ラウンドの出場枠が1つ増えます。</p>\n'
+            '        <div class="inc-cards">\n' + "\n".join(cards) + '\n        </div>')
+    out.append(stage_open("inc-strength", "強化ラウンド", "12月1日〜5日（千葉）", st_str, body,
+                          extra=f"優勝：{esc(s_champ)}" if s_champ else ""))
+    out.append(OPEN_ON_HASH)
     return "\n".join(out)
 
 
