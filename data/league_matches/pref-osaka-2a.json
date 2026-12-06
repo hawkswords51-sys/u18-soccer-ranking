@@ -3,7 +3,7 @@
   "season": "2026",
   "source": "https://osaka-fa.or.jp/2shu/game_information/",
   "sourceName": "大阪府サッカー協会 公式",
-  "lastUpdated": "2026-12-06",
+  "lastUpdated": "2026-12-07",
   "teams": [
     {
       "name": "金光大阪B",
@@ -89,6 +89,18 @@
     },
     {
       "rank": 5,
+      "team": "関大北陽B",
+      "points": 16,
+      "played": 14,
+      "won": 4,
+      "drawn": 4,
+      "lost": 6,
+      "gf": 19,
+      "ga": 27,
+      "gd": -8
+    },
+    {
+      "rank": 6,
       "team": "興國C",
       "points": 16,
       "played": 14,
@@ -100,7 +112,7 @@
       "gd": -10
     },
     {
-      "rank": 6,
+      "rank": 7,
       "team": "大阪立命館",
       "points": 14,
       "played": 14,
@@ -112,28 +124,16 @@
       "gd": -2
     },
     {
-      "rank": 7,
-      "team": "関大北陽B",
-      "points": 13,
-      "played": 13,
-      "won": 3,
-      "drawn": 4,
-      "lost": 6,
-      "gf": 16,
-      "ga": 25,
-      "gd": -9
-    },
-    {
       "rank": 8,
       "team": "摂津B",
       "points": 8,
-      "played": 13,
+      "played": 14,
       "won": 2,
       "drawn": 2,
-      "lost": 9,
-      "gf": 10,
-      "ga": 23,
-      "gd": -13
+      "lost": 10,
+      "gf": 12,
+      "ga": 26,
+      "gd": -14
     }
   ],
   "matches": [
@@ -609,10 +609,10 @@
       "md": 12,
       "date": "2026-12-06",
       "home": "摂津B",
-      "hs": null,
-      "as": null,
+      "hs": 2,
+      "as": 3,
       "away": "関大北陽B",
-      "status": "scheduled"
+      "status": "played"
     },
     {
       "md": 1,
@@ -669,7 +669,7 @@
       "pts": 16,
       "gf": 20,
       "ga": 30,
-      "rank": 5
+      "rank": 6
     },
     {
       "team": "清明学院",
@@ -683,20 +683,20 @@
       "pts": 14,
       "gf": 21,
       "ga": 23,
-      "rank": 6
+      "rank": 7
     },
     {
       "team": "関大北陽B",
-      "pts": 13,
-      "gf": 16,
-      "ga": 25,
-      "rank": 7
+      "pts": 16,
+      "gf": 19,
+      "ga": 27,
+      "rank": 5
     },
     {
       "team": "摂津B",
       "pts": 8,
-      "gf": 10,
-      "ga": 23,
+      "gf": 12,
+      "ga": 26,
       "rank": 8
     }
   ]

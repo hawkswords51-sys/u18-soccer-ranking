@@ -3,15 +3,15 @@
   "season": "2026",
   "source": "https://api.lsin.jp/?m=r&e=1059&c=3",
   "sourceName": "栃木県サッカー協会 公式（LSIN cloud）",
-  "lastUpdated": "2026-12-06",
+  "lastUpdated": "2026-12-07",
   "teams": [
-    {
-      "name": "佐野日大",
-      "short": "佐野日大"
-    },
     {
       "name": "矢板中央B",
       "short": "矢板中央B"
+    },
+    {
+      "name": "佐野日大",
+      "short": "佐野日大"
     },
     {
       "name": "國學院栃木",
@@ -49,6 +49,18 @@
   "official_standings": [
     {
       "rank": 1,
+      "team": "矢板中央B",
+      "points": 46,
+      "played": 18,
+      "won": 15,
+      "drawn": 1,
+      "lost": 2,
+      "gf": 69,
+      "ga": 17,
+      "gd": 52
+    },
+    {
+      "rank": 2,
       "team": "佐野日大",
       "points": 44,
       "played": 18,
@@ -58,18 +70,6 @@
       "gf": 40,
       "ga": 10,
       "gd": 30
-    },
-    {
-      "rank": 2,
-      "team": "矢板中央B",
-      "points": 43,
-      "played": 17,
-      "won": 14,
-      "drawn": 1,
-      "lost": 2,
-      "gf": 58,
-      "ga": 17,
-      "gd": 41
     },
     {
       "rank": 3,
@@ -86,14 +86,14 @@
     {
       "rank": 4,
       "team": "宇短大附",
-      "points": 30,
-      "played": 16,
-      "won": 9,
+      "points": 33,
+      "played": 17,
+      "won": 10,
       "drawn": 3,
       "lost": 4,
-      "gf": 24,
-      "ga": 15,
-      "gd": 9
+      "gf": 27,
+      "ga": 16,
+      "gd": 11
     },
     {
       "rank": 5,
@@ -110,26 +110,26 @@
     {
       "rank": 6,
       "team": "栃木シティFC",
-      "points": 18,
-      "played": 17,
-      "won": 6,
+      "points": 21,
+      "played": 18,
+      "won": 7,
       "drawn": 0,
       "lost": 11,
-      "gf": 30,
+      "gf": 33,
       "ga": 40,
-      "gd": -10
+      "gd": -7
     },
     {
       "rank": 7,
       "team": "栃木SC B",
       "points": 17,
-      "played": 17,
+      "played": 18,
       "won": 5,
       "drawn": 2,
-      "lost": 10,
+      "lost": 11,
       "gf": 26,
-      "ga": 41,
-      "gd": -15
+      "ga": 44,
+      "gd": -18
     },
     {
       "rank": 8,
@@ -147,37 +147,126 @@
       "rank": 9,
       "team": "文星芸大附",
       "points": 10,
-      "played": 16,
+      "played": 17,
       "won": 2,
       "drawn": 4,
-      "lost": 10,
-      "gf": 15,
-      "ga": 52,
-      "gd": -37
+      "lost": 11,
+      "gf": 16,
+      "ga": 55,
+      "gd": -39
     },
     {
       "rank": 10,
       "team": "青藍泰斗",
       "points": 5,
-      "played": 16,
+      "played": 17,
       "won": 1,
       "drawn": 2,
-      "lost": 13,
+      "lost": 14,
       "gf": 12,
-      "ga": 49,
-      "gd": -37
+      "ga": 60,
+      "gd": -48
     }
   ],
   "matches": [
     {
       "md": 0,
       "date": "2026-06-28",
-      "home": "佐野日大",
-      "hs": 2,
-      "as": 3,
-      "away": "矢板中央B",
+      "home": "矢板中央B",
+      "hs": 3,
+      "as": 2,
+      "away": "佐野日大",
       "status": "played",
       "venue": "佐野日本大学高等学校"
+    },
+    {
+      "md": 0,
+      "date": "",
+      "home": "矢板中央B",
+      "hs": 2,
+      "as": 3,
+      "away": "國學院栃木",
+      "status": "played"
+    },
+    {
+      "md": 0,
+      "date": "2026-03-08",
+      "home": "矢板中央B",
+      "hs": 2,
+      "as": 2,
+      "away": "宇短大附",
+      "status": "played",
+      "venue": "矢板中央高等学校東泉グラウンド"
+    },
+    {
+      "md": 0,
+      "date": "2026-06-21",
+      "home": "矢板中央B",
+      "hs": 2,
+      "as": 1,
+      "away": "真岡",
+      "status": "played",
+      "venue": "矢板中央高等学校東泉グラウンド"
+    },
+    {
+      "md": 0,
+      "date": "2026-05-10",
+      "home": "矢板中央B",
+      "hs": 4,
+      "as": 1,
+      "away": "栃木シティFC",
+      "status": "played",
+      "venue": "矢板中央高等学校東泉グラウンド"
+    },
+    {
+      "md": 0,
+      "date": "2026-03-28",
+      "home": "矢板中央B",
+      "hs": 3,
+      "as": 0,
+      "away": "栃木SC B",
+      "status": "played",
+      "venue": "矢板中央高等学校東泉グラウンド"
+    },
+    {
+      "md": 0,
+      "date": "2026-05-17",
+      "home": "矢板中央B",
+      "hs": 6,
+      "as": 0,
+      "away": "足利大附",
+      "status": "played",
+      "venue": "LUXPERIOR"
+    },
+    {
+      "md": 0,
+      "date": "2026-03-15",
+      "home": "矢板中央B",
+      "hs": 5,
+      "as": 1,
+      "away": "文星芸大附",
+      "status": "played",
+      "venue": "真岡高等学校"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-12",
+      "home": "矢板中央B",
+      "hs": 3,
+      "as": 2,
+      "away": "青藍泰斗",
+      "status": "played",
+      "venue": "矢板中央高等学校東泉グラウンド"
+    },
+    {
+      "md": 0,
+      "date": "2026-11-28",
+      "home": "矢板中央B",
+      "hs": 0,
+      "as": 1,
+      "away": "佐野日大",
+      "status": "played",
+      "venue": "矢板中央高等学校東泉グラウンド"
     },
     {
       "md": 0,
@@ -261,90 +350,11 @@
     },
     {
       "md": 0,
-      "date": "2026-11-28",
-      "home": "佐野日大",
-      "hs": 1,
-      "as": 0,
-      "away": "矢板中央B",
-      "status": "played",
-      "venue": "矢板中央高等学校東泉グラウンド"
-    },
-    {
-      "md": 0,
-      "date": "",
-      "home": "矢板中央B",
-      "hs": 2,
-      "as": 3,
-      "away": "國學院栃木",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "2026-03-08",
-      "home": "矢板中央B",
-      "hs": 2,
-      "as": 2,
-      "away": "宇短大附",
-      "status": "played",
-      "venue": "矢板中央高等学校東泉グラウンド"
-    },
-    {
-      "md": 0,
-      "date": "2026-06-21",
-      "home": "矢板中央B",
-      "hs": 2,
-      "as": 1,
-      "away": "真岡",
-      "status": "played",
-      "venue": "矢板中央高等学校東泉グラウンド"
-    },
-    {
-      "md": 0,
-      "date": "2026-05-10",
+      "date": "2026-11-22",
       "home": "矢板中央B",
       "hs": 4,
       "as": 1,
-      "away": "栃木シティFC",
-      "status": "played",
-      "venue": "矢板中央高等学校東泉グラウンド"
-    },
-    {
-      "md": 0,
-      "date": "2026-03-28",
-      "home": "矢板中央B",
-      "hs": 3,
-      "as": 0,
-      "away": "栃木SC B",
-      "status": "played",
-      "venue": "矢板中央高等学校東泉グラウンド"
-    },
-    {
-      "md": 0,
-      "date": "2026-05-17",
-      "home": "矢板中央B",
-      "hs": 6,
-      "as": 0,
-      "away": "足利大附",
-      "status": "played",
-      "venue": "LUXPERIOR"
-    },
-    {
-      "md": 0,
-      "date": "2026-03-15",
-      "home": "矢板中央B",
-      "hs": 5,
-      "as": 1,
-      "away": "文星芸大附",
-      "status": "played",
-      "venue": "真岡高等学校"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-12",
-      "home": "矢板中央B",
-      "hs": 3,
-      "as": 2,
-      "away": "青藍泰斗",
+      "away": "國學院栃木",
       "status": "played",
       "venue": "矢板中央高等学校東泉グラウンド"
     },
@@ -357,16 +367,6 @@
       "away": "國學院栃木",
       "status": "played",
       "venue": "佐野日本大学高等学校"
-    },
-    {
-      "md": 0,
-      "date": "2026-11-22",
-      "home": "矢板中央B",
-      "hs": 4,
-      "as": 1,
-      "away": "國學院栃木",
-      "status": "played",
-      "venue": "矢板中央高等学校東泉グラウンド"
     },
     {
       "md": 0,
@@ -440,16 +440,6 @@
     },
     {
       "md": 0,
-      "date": "2026-11-22",
-      "home": "佐野日大",
-      "hs": 2,
-      "as": 0,
-      "away": "宇短大附",
-      "status": "played",
-      "venue": "佐野日本大学高等学校"
-    },
-    {
-      "md": 0,
       "date": "2026-09-13",
       "home": "矢板中央B",
       "hs": 1,
@@ -457,6 +447,16 @@
       "away": "宇短大附",
       "status": "played",
       "venue": "真岡高等学校"
+    },
+    {
+      "md": 0,
+      "date": "2026-11-22",
+      "home": "佐野日大",
+      "hs": 2,
+      "as": 0,
+      "away": "宇短大附",
+      "status": "played",
+      "venue": "佐野日本大学高等学校"
     },
     {
       "md": 0,
@@ -530,9 +530,9 @@
     },
     {
       "md": 0,
-      "date": "2026-10-04",
-      "home": "佐野日大",
-      "hs": 1,
+      "date": "2026-09-19",
+      "home": "矢板中央B",
+      "hs": 2,
       "as": 1,
       "away": "真岡",
       "status": "played",
@@ -540,9 +540,9 @@
     },
     {
       "md": 0,
-      "date": "2026-09-19",
-      "home": "矢板中央B",
-      "hs": 2,
+      "date": "2026-10-04",
+      "home": "佐野日大",
+      "hs": 1,
       "as": 1,
       "away": "真岡",
       "status": "played",
@@ -620,16 +620,6 @@
     },
     {
       "md": 0,
-      "date": "2026-09-19",
-      "home": "佐野日大",
-      "hs": 1,
-      "as": 2,
-      "away": "栃木シティFC",
-      "status": "played",
-      "venue": "佐野日本大学高等学校"
-    },
-    {
-      "md": 0,
       "date": "2026-09-05",
       "home": "矢板中央B",
       "hs": 6,
@@ -637,6 +627,16 @@
       "away": "栃木シティFC",
       "status": "played",
       "venue": "矢板中央高等学校東泉グラウンド"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-19",
+      "home": "佐野日大",
+      "hs": 1,
+      "as": 2,
+      "away": "栃木シティFC",
+      "status": "played",
+      "venue": "佐野日本大学高等学校"
     },
     {
       "md": 0,
@@ -710,16 +710,6 @@
     },
     {
       "md": 0,
-      "date": "2026-09-12",
-      "home": "佐野日大",
-      "hs": 0,
-      "as": 0,
-      "away": "栃木SC B",
-      "status": "played",
-      "venue": "佐野日本大学高等学校"
-    },
-    {
-      "md": 0,
       "date": "2026-10-11",
       "home": "矢板中央B",
       "hs": 5,
@@ -727,6 +717,16 @@
       "away": "栃木SC B",
       "status": "played",
       "venue": "矢板中央高等学校東泉グラウンド"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-12",
+      "home": "佐野日大",
+      "hs": 0,
+      "as": 0,
+      "away": "栃木SC B",
+      "status": "played",
+      "venue": "佐野日本大学高等学校"
     },
     {
       "md": 0,
@@ -760,12 +760,13 @@
     },
     {
       "md": 0,
-      "date": "",
-      "home": "栃木SC B",
-      "hs": null,
-      "as": null,
-      "away": "栃木シティFC",
-      "status": "scheduled"
+      "date": "2026-12-06",
+      "home": "栃木シティFC",
+      "hs": 3,
+      "as": 0,
+      "away": "栃木SC B",
+      "status": "played",
+      "venue": "佐野日本大学高等学校"
     },
     {
       "md": 0,
@@ -799,16 +800,6 @@
     },
     {
       "md": 0,
-      "date": "2026-10-11",
-      "home": "佐野日大",
-      "hs": 3,
-      "as": 1,
-      "away": "足利大附",
-      "status": "played",
-      "venue": "佐野日本大学高等学校"
-    },
-    {
-      "md": 0,
       "date": "2026-10-03",
       "home": "矢板中央B",
       "hs": 5,
@@ -816,6 +807,16 @@
       "away": "足利大附",
       "status": "played",
       "venue": "あしスタ（足利市西部多目的運動場）"
+    },
+    {
+      "md": 0,
+      "date": "2026-10-11",
+      "home": "佐野日大",
+      "hs": 3,
+      "as": 1,
+      "away": "足利大附",
+      "status": "played",
+      "venue": "佐野日本大学高等学校"
     },
     {
       "md": 0,
@@ -888,16 +889,6 @@
     },
     {
       "md": 0,
-      "date": "2026-09-06",
-      "home": "佐野日大",
-      "hs": 6,
-      "as": 0,
-      "away": "文星芸大附",
-      "status": "played",
-      "venue": "佐野日本大学高等学校"
-    },
-    {
-      "md": 0,
       "date": "2026-09-27",
       "home": "矢板中央B",
       "hs": 5,
@@ -905,6 +896,16 @@
       "away": "文星芸大附",
       "status": "played",
       "venue": "矢板中央高等学校東泉グラウンド"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-06",
+      "home": "佐野日大",
+      "hs": 6,
+      "as": 0,
+      "away": "文星芸大附",
+      "status": "played",
+      "venue": "佐野日本大学高等学校"
     },
     {
       "md": 0,
@@ -918,12 +919,13 @@
     },
     {
       "md": 0,
-      "date": "",
-      "home": "文星芸大附",
-      "hs": null,
-      "as": null,
-      "away": "宇短大附",
-      "status": "scheduled"
+      "date": "2026-12-06",
+      "home": "宇短大附",
+      "hs": 3,
+      "as": 1,
+      "away": "文星芸大附",
+      "status": "played",
+      "venue": "佐野日本大学高等学校"
     },
     {
       "md": 0,
@@ -977,6 +979,16 @@
     },
     {
       "md": 0,
+      "date": "2026-12-06",
+      "home": "矢板中央B",
+      "hs": 11,
+      "as": 0,
+      "away": "青藍泰斗",
+      "status": "played",
+      "venue": "真岡高等学校"
+    },
+    {
+      "md": 0,
       "date": "2026-09-27",
       "home": "佐野日大",
       "hs": 5,
@@ -984,15 +996,6 @@
       "away": "青藍泰斗",
       "status": "played",
       "venue": "佐野日本大学高等学校"
-    },
-    {
-      "md": 0,
-      "date": "",
-      "home": "青藍泰斗",
-      "hs": null,
-      "as": null,
-      "away": "矢板中央B",
-      "status": "scheduled"
     },
     {
       "md": 0,
@@ -1066,6 +1069,16 @@
   ],
   "source_standings": [
     {
+      "team": "矢板中央B",
+      "pts": 46,
+      "won": 15,
+      "drawn": 1,
+      "lost": 2,
+      "gf": 69,
+      "ga": 17,
+      "played": 18
+    },
+    {
       "team": "佐野日大",
       "pts": 44,
       "won": 14,
@@ -1074,16 +1087,6 @@
       "gf": 40,
       "ga": 10,
       "played": 18
-    },
-    {
-      "team": "矢板中央B",
-      "pts": 43,
-      "won": 14,
-      "drawn": 1,
-      "lost": 2,
-      "gf": 58,
-      "ga": 17,
-      "played": 17
     },
     {
       "team": "國學院栃木",
@@ -1097,13 +1100,13 @@
     },
     {
       "team": "宇短大附",
-      "pts": 30,
-      "won": 9,
+      "pts": 33,
+      "won": 10,
       "drawn": 3,
       "lost": 4,
-      "gf": 24,
-      "ga": 15,
-      "played": 16
+      "gf": 27,
+      "ga": 16,
+      "played": 17
     },
     {
       "team": "真岡",
@@ -1117,23 +1120,23 @@
     },
     {
       "team": "栃木シティFC",
-      "pts": 18,
-      "won": 6,
+      "pts": 21,
+      "won": 7,
       "drawn": 0,
       "lost": 11,
-      "gf": 30,
+      "gf": 33,
       "ga": 40,
-      "played": 17
+      "played": 18
     },
     {
       "team": "栃木SC B",
       "pts": 17,
       "won": 5,
       "drawn": 2,
-      "lost": 10,
+      "lost": 11,
       "gf": 26,
-      "ga": 41,
-      "played": 17
+      "ga": 44,
+      "played": 18
     },
     {
       "team": "足利大附",
@@ -1150,20 +1153,20 @@
       "pts": 10,
       "won": 2,
       "drawn": 4,
-      "lost": 10,
-      "gf": 15,
-      "ga": 52,
-      "played": 16
+      "lost": 11,
+      "gf": 16,
+      "ga": 55,
+      "played": 17
     },
     {
       "team": "青藍泰斗",
       "pts": 5,
       "won": 1,
       "drawn": 2,
-      "lost": 13,
+      "lost": 14,
       "gf": 12,
-      "ga": 49,
-      "played": 16
+      "ga": 60,
+      "played": 17
     }
   ]
 }

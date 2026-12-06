@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-06T23:22:14+09:00",
+  "updatedAt": "2026-12-07T06:38:17+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -222,7 +222,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "last_updated": "2026-12-06"
     },
     "aomori": {
@@ -243,7 +243,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化72試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "last_updated": "2026-12-06"
     },
     "chiba": {
@@ -286,7 +286,7 @@
       "last_updated": "2026-12-06",
       "result": "ok",
       "result_note": "消化85試合に更新（検算一致）",
-      "result_date": "2026-12-06"
+      "result_date": "2026-12-07"
     },
     "fukui": {
       "season": "2026",
@@ -306,13 +306,13 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "last_updated": "2026-12-06"
     },
     "fukuoka": {
       "result": "ok",
       "result_note": "消化87試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -349,7 +349,7 @@
       "last_updated": "2026-12-06",
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-06"
+      "result_date": "2026-12-07"
     },
     "gifu": {
       "season": "2026",
@@ -369,13 +369,13 @@
       "status": "ok",
       "result": "ok",
       "result_note": "公式消化55 < 現在88（公式側が遅れている。退行防止）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "last_updated": "2026-11-24"
     },
     "gunma": {
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -396,7 +396,7 @@
     "hiroshima": {
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -417,7 +417,7 @@
     "hokkaido": {
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -452,14 +452,14 @@
       "result_streak": 0,
       "status": "ok",
       "result": "ok",
-      "result_note": "消化85試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_note": "消化90試合に更新（検算一致）",
+      "result_date": "2026-12-07",
       "last_updated": "2026-12-06"
     },
     "ibaraki": {
       "result": "ok",
       "result_note": "消化86試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -556,9 +556,9 @@
       "last_updated": "2026-11-21"
     },
     "kanagawa": {
-      "result": "verify_failed",
-      "result_note": "検算不一致 湘南ベルマーレA.played 試合17≠表16; 湘南ベルマーレA.won 試合14≠表13 …（順位表と個別試合が未整合。待機）",
-      "result_date": "2026-12-06",
+      "result": "ok",
+      "result_note": "消化84試合に更新（検算一致）",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -574,101 +574,7 @@
       "result_since": "2026-12-06",
       "result_streak": 5,
       "status": "warn",
-      "last_updated": "2026-12-06",
-      "verify_items": [
-        {
-          "team": "湘南ベルマーレA",
-          "item": "湘南ベルマーレA.played 試合17≠表16"
-        },
-        {
-          "team": "湘南ベルマーレA",
-          "item": "湘南ベルマーレA.won 試合14≠表13"
-        },
-        {
-          "team": "湘南ベルマーレA",
-          "item": "湘南ベルマーレA.gf 試合41≠表39"
-        },
-        {
-          "team": "湘南ベルマーレA",
-          "item": "湘南ベルマーレA.pts 試合44≠表41"
-        },
-        {
-          "team": "東海大相模A",
-          "item": "東海大相模A.played 試合17≠表16"
-        },
-        {
-          "team": "東海大相模A",
-          "item": "東海大相模A.lost 試合4≠表3"
-        },
-        {
-          "team": "東海大相模A",
-          "item": "東海大相模A.ga 試合24≠表22"
-        },
-        {
-          "team": "法政二A",
-          "item": "法政二A.played 試合17≠表16"
-        },
-        {
-          "team": "法政二A",
-          "item": "法政二A.won 試合7≠表6"
-        },
-        {
-          "team": "法政二A",
-          "item": "法政二A.gf 試合23≠表20"
-        },
-        {
-          "team": "法政二A",
-          "item": "法政二A.pts 試合26≠表23"
-        },
-        {
-          "team": "桐蔭学園B",
-          "item": "桐蔭学園B.played 試合17≠表16"
-        },
-        {
-          "team": "桐蔭学園B",
-          "item": "桐蔭学園B.lost 試合5≠表4"
-        },
-        {
-          "team": "桐蔭学園B",
-          "item": "桐蔭学園B.gf 試合16≠表15"
-        },
-        {
-          "team": "桐蔭学園B",
-          "item": "桐蔭学園B.ga 試合22≠表18"
-        },
-        {
-          "team": "日大藤沢B",
-          "item": "日大藤沢B.played 試合17≠表16"
-        },
-        {
-          "team": "日大藤沢B",
-          "item": "日大藤沢B.lost 試合10≠表9"
-        },
-        {
-          "team": "日大藤沢B",
-          "item": "日大藤沢B.ga 試合30≠表27"
-        },
-        {
-          "team": "相洋A",
-          "item": "相洋A.played 試合17≠表16"
-        },
-        {
-          "team": "相洋A",
-          "item": "相洋A.won 試合5≠表4"
-        },
-        {
-          "team": "相洋A",
-          "item": "相洋A.gf 試合21≠表17"
-        },
-        {
-          "team": "相洋A",
-          "item": "相洋A.ga 試合28≠表27"
-        },
-        {
-          "team": "相洋A",
-          "item": "相洋A.pts 試合16≠表13"
-        }
-      ]
+      "last_updated": "2026-12-06"
     },
     "kochi": {
       "season": "2026",
@@ -689,7 +595,7 @@
       "last_updated": "2026-12-06",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-06"
+      "result_date": "2026-12-07"
     },
     "kumamoto": {
       "result": "fetch_error",
@@ -731,7 +637,7 @@
       "last_updated": "2026-12-06",
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-06"
+      "result_date": "2026-12-07"
     },
     "mie": {
       "season": "2026",
@@ -751,7 +657,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "last_updated": "2026-12-06"
     },
     "miyagi": {
@@ -774,8 +680,8 @@
     },
     "miyazaki": {
       "result": "ok",
-      "result_note": "消化89試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_note": "消化90試合に更新（検算一致）",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -811,7 +717,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "last_updated": "2026-12-06"
     },
     "nagasaki": {
@@ -854,7 +760,7 @@
       "last_updated": "2026-12-06",
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-06"
+      "result_date": "2026-12-07"
     },
     "niigata": {
       "season": "2026",
@@ -874,7 +780,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "last_updated": "2026-12-06"
     },
     "oita": {
@@ -894,14 +800,14 @@
       "result_streak": 0,
       "status": "ok",
       "result": "ok",
-      "result_note": "消化80試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_note": "消化85試合に更新（検算一致）",
+      "result_date": "2026-12-07",
       "last_updated": "2026-12-06"
     },
     "okayama": {
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -922,7 +828,7 @@
     "okinawa": {
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -958,8 +864,8 @@
       "status": "ok",
       "last_updated": "2026-12-06",
       "result": "ok",
-      "result_note": "消化87試合に更新（検算一致）",
-      "result_date": "2026-12-06"
+      "result_note": "消化90試合に更新（検算一致）",
+      "result_date": "2026-12-07"
     },
     "osaka-2a": {
       "season": "2026",
@@ -979,8 +885,8 @@
       "result_streak": 0,
       "status": "ok",
       "result": "ok",
-      "result_note": "消化55試合に更新（検算一致）",
-      "result_date": "2026-12-06"
+      "result_note": "消化56試合に更新（検算一致）",
+      "result_date": "2026-12-07"
     },
     "osaka-2b": {
       "season": "2026",
@@ -1001,7 +907,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-06"
+      "result_date": "2026-12-07"
     },
     "osaka-2c": {
       "season": "2026",
@@ -1021,13 +927,13 @@
       "result_streak": 0,
       "status": "ok",
       "result": "ok",
-      "result_note": "消化55試合に更新（検算一致）",
-      "result_date": "2026-12-06"
+      "result_note": "消化56試合に更新（検算一致）",
+      "result_date": "2026-12-07"
     },
     "saga": {
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -1063,13 +969,13 @@
       "status": "ok",
       "last_updated": "2026-12-06",
       "result": "ok",
-      "result_note": "消化85試合に更新（検算一致）",
-      "result_date": "2026-12-06"
+      "result_note": "消化90試合に更新（検算一致）",
+      "result_date": "2026-12-07"
     },
     "shiga": {
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -1090,7 +996,7 @@
     "shimane": {
       "result": "ok",
       "result_note": "消化55試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -1128,8 +1034,8 @@
     },
     "tochigi": {
       "result": "ok",
-      "result_note": "消化85試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_note": "消化88試合に更新（検算一致）",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -1165,13 +1071,13 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "last_updated": "2026-12-06"
     },
     "tokyo": {
       "result": "ok",
-      "result_note": "消化84試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_note": "消化89試合に更新（検算一致）",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -1213,7 +1119,7 @@
     "toyama": {
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -1250,12 +1156,12 @@
       "last_updated": "2026-12-06",
       "result": "ok",
       "result_note": "消化88試合に更新（検算一致）",
-      "result_date": "2026-12-06"
+      "result_date": "2026-12-07"
     },
     "yamagata": {
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -1276,7 +1182,7 @@
     "yamaguchi": {
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -1312,7 +1218,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化52試合に更新（検算一致）",
-      "result_date": "2026-12-06",
+      "result_date": "2026-12-07",
       "last_updated": "2026-12-06"
     },
     "_meta": {
@@ -1327,253 +1233,253 @@
     "sync_teams_from_leagues": {
       "result": "ok",
       "note": "",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "sync_teams_from_pref": {
       "result": "ok",
       "note": "",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "build_tournaments": {
       "result": "ok",
       "note": "",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:aomori-yamada": {
       "result": "ok",
       "note": "試合21・選手30（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:avispa-fukuoka-u18": {
       "result": "ok",
       "note": "試合21・選手31（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:fagiano-okayama-u18": {
       "result": "ok",
       "note": "試合21・選手38（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:fc-tokyo-u18": {
       "result": "ok",
       "note": "試合21・選手45（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:gamba-osaka-youth": {
       "result": "ok",
       "note": "試合21・選手44（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:higashiyama": {
       "result": "ok",
       "note": "試合21・選手31（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:jubilo-iwata-u18": {
       "result": "ok",
       "note": "試合21・選手33（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:kamimura-gakuen": {
       "result": "ok",
       "note": "試合21・選手30（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:kashima-youth": {
       "result": "ok",
       "note": "試合21・選手31（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:kashiwa-reysol-u18": {
       "result": "ok",
       "note": "試合21・選手30（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:kawasaki-frontale-u18": {
       "result": "ok",
       "note": "試合21・選手33（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:maebashi-ikuei": {
       "result": "ok",
       "note": "試合21・選手30（新規取得0）／選手一覧を据え置き（出場試合数が合わない 2件：6 山本 颯吾: 一覧15 ≠ 出場記録14）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:nagoya-grampus-u18": {
       "result": "ok",
       "note": "試合21・選手43（新規取得0）／選手一覧を据え置き（出場試合数が合わない 1件：32 中根 佳祐: 一覧6 ≠ 出場記録5）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:ohtsu": {
       "result": "ok",
       "note": "試合21・選手32（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:ryukei-kashiwa": {
       "result": "ok",
       "note": "試合21・選手30（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:sagan-tosu-u18": {
       "result": "ok",
       "note": "試合21・選手30（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:sanfrecce-hiroshima-youth": {
       "result": "ok",
       "note": "試合21・選手32（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:shohei": {
       "result": "ok",
       "note": "試合21・選手32（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:teikyo-nagaoka": {
       "result": "ok",
       "note": "試合21・選手37（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:tokyo-verdy-youth": {
       "result": "ok",
       "note": "試合21・選手29（新規取得0）／選手一覧を据え置き（出場試合数が合わない 2件：23 渡部 直宏: 一覧6 ≠ 出場記録5）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:vegalta-sendai-youth": {
       "result": "ok",
       "note": "試合21・選手37（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:vissel-kobe-u18": {
       "result": "ok",
       "note": "試合21・選手33（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:yokohama-fc-youth": {
       "result": "ok",
       "note": "試合21・選手30（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "team_season:yonago-kita": {
       "result": "ok",
       "note": "試合21・選手30（新規取得0）",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "prince_scorers:prince-hokkaido": {
       "result": "ok",
       "note": "試合56・partial0・none0・スコア不一致0",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "prince_scorers:prince-tohoku": {
       "result": "ok",
       "note": "試合90・partial0・none0・スコア不一致0",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "prince_scorers:prince-kanto-1": {
       "result": "ok",
       "note": "試合90・partial1・none8・スコア不一致0",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "prince_scorers:prince-kanto-2": {
       "result": "ok",
       "note": "試合90・partial0・none0・スコア不一致0",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "prince_scorers:prince-hokushinetsu-1": {
       "result": "ok",
       "note": "試合90・partial0・none0・スコア不一致0",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "prince_scorers:prince-hokushinetsu-2": {
       "result": "ok",
       "note": "試合56・partial0・none0・スコア不一致0",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "prince_scorers:prince-tokai": {
       "result": "ok",
       "note": "試合90・partial2・none2・スコア不一致0",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "prince_scorers:prince-kansai-1": {
       "result": "ok",
       "note": "試合90・partial0・none0・スコア不一致0",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "prince_scorers:prince-kansai-2": {
       "result": "ok",
       "note": "試合90・partial1・none3・スコア不一致0",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "prince_scorers:prince-chugoku": {
       "result": "ok",
       "note": "試合90・partial1・none4・スコア不一致0",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "prince_scorers:prince-shikoku": {
       "result": "ok",
       "note": "試合90・partial0・none1・スコア不一致0",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "prince_scorers:prince-kyushu-1": {
       "result": "ok",
       "note": "試合90・partial0・none6・スコア不一致0",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "prince_scorers:prince-kyushu-2": {
       "result": "ok",
       "note": "試合85・partial0・none15・スコア不一致0",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "u15_hub_page": {
       "result": "ok",
       "note": "",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     },
     "u15_pref_pages": {
       "result": "ok",
       "note": "",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "since": ""
     }
   }
