@@ -3,7 +3,7 @@
   "season": "2026",
   "source": "https://www.goalnote.net/detail-standings.php?tid=18526",
   "sourceName": "長崎県サッカー協会 公式（GoalNote）",
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2026-12-06",
   "teams": [
     {
       "name": "創成館",
@@ -18,73 +18,85 @@
       "short": "九州文化学園"
     },
     {
-      "name": "長崎日大",
-      "short": "長崎日大"
-    },
-    {
       "name": "Vファーレン長崎2nd",
       "short": "Vファーレン長"
     },
     {
-      "name": "鎮西学院",
-      "short": "鎮西学院"
+      "name": "長崎日大",
+      "short": "長崎日大"
     },
     {
       "name": "長崎総附2nd",
       "short": "長崎総附2nd"
     },
     {
+      "name": "鎮西学院",
+      "short": "鎮西学院"
+    },
+    {
       "name": "海星",
       "short": "海星"
     },
     {
-      "name": "長崎南山",
-      "short": "長崎南山"
-    },
-    {
       "name": "佐世保実業",
       "short": "佐世保実業"
+    },
+    {
+      "name": "長崎南山",
+      "short": "長崎南山"
     }
   ],
   "official_standings": [
     {
       "rank": 1,
       "team": "創成館",
-      "points": 39,
-      "played": 17,
-      "won": 12,
+      "points": 42,
+      "played": 18,
+      "won": 13,
       "drawn": 3,
       "lost": 2,
-      "gf": 44,
+      "gf": 45,
       "ga": 16,
-      "gd": 28
+      "gd": 29
     },
     {
       "rank": 2,
       "team": "国見2nd",
       "points": 36,
-      "played": 17,
+      "played": 18,
       "won": 11,
       "drawn": 3,
-      "lost": 3,
+      "lost": 4,
       "gf": 49,
-      "ga": 27,
-      "gd": 22
+      "ga": 28,
+      "gd": 21
     },
     {
       "rank": 3,
       "team": "九州文化学園",
-      "points": 33,
-      "played": 17,
+      "points": 34,
+      "played": 18,
       "won": 10,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 4,
-      "gf": 46,
-      "ga": 31,
+      "gf": 48,
+      "ga": 33,
       "gd": 15
     },
     {
       "rank": 4,
+      "team": "Vファーレン長崎2nd",
+      "points": 31,
+      "played": 18,
+      "won": 9,
+      "drawn": 4,
+      "lost": 5,
+      "gf": 46,
+      "ga": 30,
+      "gd": 16
+    },
+    {
+      "rank": 5,
       "team": "長崎日大",
       "points": 30,
       "played": 17,
@@ -96,19 +108,19 @@
       "gd": 17
     },
     {
-      "rank": 5,
-      "team": "Vファーレン長崎2nd",
-      "points": 30,
-      "played": 17,
-      "won": 9,
-      "drawn": 3,
-      "lost": 5,
-      "gf": 44,
-      "ga": 28,
-      "gd": 16
+      "rank": 6,
+      "team": "長崎総附2nd",
+      "points": 20,
+      "played": 18,
+      "won": 5,
+      "drawn": 5,
+      "lost": 8,
+      "gf": 32,
+      "ga": 35,
+      "gd": -3
     },
     {
-      "rank": 6,
+      "rank": 7,
       "team": "鎮西学院",
       "points": 20,
       "played": 17,
@@ -118,18 +130,6 @@
       "gf": 20,
       "ga": 36,
       "gd": -16
-    },
-    {
-      "rank": 7,
-      "team": "長崎総附2nd",
-      "points": 19,
-      "played": 17,
-      "won": 5,
-      "drawn": 4,
-      "lost": 8,
-      "gf": 30,
-      "ga": 33,
-      "gd": -3
     },
     {
       "rank": 8,
@@ -145,6 +145,18 @@
     },
     {
       "rank": 9,
+      "team": "佐世保実業",
+      "points": 9,
+      "played": 18,
+      "won": 2,
+      "drawn": 3,
+      "lost": 13,
+      "gf": 21,
+      "ga": 42,
+      "gd": -21
+    },
+    {
+      "rank": 10,
       "team": "長崎南山",
       "points": 9,
       "played": 17,
@@ -154,29 +166,18 @@
       "gf": 13,
       "ga": 57,
       "gd": -44
-    },
-    {
-      "rank": 10,
-      "team": "佐世保実業",
-      "points": 8,
-      "played": 17,
-      "won": 2,
-      "drawn": 2,
-      "lost": 13,
-      "gf": 19,
-      "ga": 40,
-      "gd": -21
     }
   ],
   "matches": [
     {
       "md": 0,
-      "date": "",
+      "date": "2026-12-05",
       "home": "創成館",
-      "hs": null,
-      "as": null,
+      "hs": 1,
+      "as": 0,
       "away": "国見2nd",
-      "status": "scheduled"
+      "status": "played",
+      "venue": "創成館高等学校S-Field"
     },
     {
       "md": 0,
@@ -185,16 +186,6 @@
       "hs": 0,
       "as": 3,
       "away": "九州文化学園",
-      "status": "played",
-      "venue": "創成館高等学校S-Field"
-    },
-    {
-      "md": 0,
-      "date": "2026-11-29",
-      "home": "創成館",
-      "hs": 0,
-      "as": 0,
-      "away": "長崎日大",
       "status": "played",
       "venue": "創成館高等学校S-Field"
     },
@@ -210,11 +201,11 @@
     },
     {
       "md": 0,
-      "date": "2026-11-22",
+      "date": "2026-11-29",
       "home": "創成館",
-      "hs": 6,
+      "hs": 0,
       "as": 0,
-      "away": "鎮西学院",
+      "away": "長崎日大",
       "status": "played",
       "venue": "創成館高等学校S-Field"
     },
@@ -230,11 +221,31 @@
     },
     {
       "md": 0,
+      "date": "2026-11-22",
+      "home": "創成館",
+      "hs": 6,
+      "as": 0,
+      "away": "鎮西学院",
+      "status": "played",
+      "venue": "創成館高等学校S-Field"
+    },
+    {
+      "md": 0,
       "date": "2026-09-19",
       "home": "創成館",
       "hs": 6,
       "as": 1,
       "away": "海星",
+      "status": "played",
+      "venue": "創成館高等学校S-Field"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-26",
+      "home": "創成館",
+      "hs": 4,
+      "as": 0,
+      "away": "佐世保実業",
       "status": "played",
       "venue": "創成館高等学校S-Field"
     },
@@ -247,16 +258,6 @@
       "away": "長崎南山",
       "status": "played",
       "venue": "長崎県立百花台公園サッカー場"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-26",
-      "home": "創成館",
-      "hs": 4,
-      "as": 0,
-      "away": "佐世保実業",
-      "status": "played",
-      "venue": "創成館高等学校S-Field"
     },
     {
       "md": 0,
@@ -280,6 +281,16 @@
     },
     {
       "md": 0,
+      "date": "2026-11-29",
+      "home": "国見2nd",
+      "hs": 4,
+      "as": 3,
+      "away": "Vファーレン長崎2nd",
+      "status": "played",
+      "venue": "創成館高等学校S-Field"
+    },
+    {
+      "md": 0,
       "date": "2026-05-05",
       "home": "国見2nd",
       "hs": 4,
@@ -290,11 +301,11 @@
     },
     {
       "md": 0,
-      "date": "2026-11-29",
+      "date": "2026-09-26",
       "home": "国見2nd",
-      "hs": 4,
-      "as": 3,
-      "away": "Vファーレン長崎2nd",
+      "hs": 3,
+      "as": 0,
+      "away": "長崎総附2nd",
       "status": "played",
       "venue": "創成館高等学校S-Field"
     },
@@ -310,16 +321,6 @@
     },
     {
       "md": 0,
-      "date": "2026-09-26",
-      "home": "国見2nd",
-      "hs": 3,
-      "as": 0,
-      "away": "長崎総附2nd",
-      "status": "played",
-      "venue": "創成館高等学校S-Field"
-    },
-    {
-      "md": 0,
       "date": "2026-04-12",
       "home": "国見2nd",
       "hs": 3,
@@ -330,21 +331,21 @@
     },
     {
       "md": 0,
-      "date": "2026-04-05",
-      "home": "国見2nd",
-      "hs": 5,
-      "as": 1,
-      "away": "長崎南山",
-      "status": "played",
-      "venue": "長崎県立百花台公園サッカー場"
-    },
-    {
-      "md": 0,
       "date": "2026-09-21",
       "home": "国見2nd",
       "hs": 2,
       "as": 2,
       "away": "佐世保実業",
+      "status": "played",
+      "venue": "長崎県立百花台公園サッカー場"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-05",
+      "home": "国見2nd",
+      "hs": 5,
+      "as": 1,
+      "away": "長崎南山",
       "status": "played",
       "venue": "長崎県立百花台公園サッカー場"
     },
@@ -370,16 +371,6 @@
     },
     {
       "md": 0,
-      "date": "2026-10-03",
-      "home": "九州文化学園",
-      "hs": 2,
-      "as": 3,
-      "away": "長崎日大",
-      "status": "played",
-      "venue": "スポーツパークいさはや"
-    },
-    {
-      "md": 0,
       "date": "2026-04-12",
       "home": "九州文化学園",
       "hs": 3,
@@ -390,11 +381,11 @@
     },
     {
       "md": 0,
-      "date": "2026-05-16",
+      "date": "2026-10-03",
       "home": "九州文化学園",
-      "hs": 4,
-      "as": 2,
-      "away": "鎮西学院",
+      "hs": 2,
+      "as": 3,
+      "away": "長崎日大",
       "status": "played",
       "venue": "スポーツパークいさはや"
     },
@@ -407,6 +398,16 @@
       "away": "長崎総附2nd",
       "status": "played",
       "venue": "創成館高等学校S-Field"
+    },
+    {
+      "md": 0,
+      "date": "2026-05-16",
+      "home": "九州文化学園",
+      "hs": 4,
+      "as": 2,
+      "away": "鎮西学院",
+      "status": "played",
+      "venue": "スポーツパークいさはや"
     },
     {
       "md": 0,
@@ -420,6 +421,16 @@
     },
     {
       "md": 0,
+      "date": "2026-12-06",
+      "home": "九州文化学園",
+      "hs": 2,
+      "as": 2,
+      "away": "佐世保実業",
+      "status": "played",
+      "venue": "スポーツパークいさはや"
+    },
+    {
+      "md": 0,
       "date": "2026-09-19",
       "home": "九州文化学園",
       "hs": 5,
@@ -427,104 +438,6 @@
       "away": "長崎南山",
       "status": "played",
       "venue": "創成館高等学校S-Field"
-    },
-    {
-      "md": 0,
-      "date": "",
-      "home": "九州文化学園",
-      "hs": null,
-      "as": null,
-      "away": "佐世保実業",
-      "status": "scheduled"
-    },
-    {
-      "md": 0,
-      "date": "2026-05-17",
-      "home": "長崎日大",
-      "hs": 0,
-      "as": 1,
-      "away": "創成館",
-      "status": "played",
-      "venue": "創成館高等学校S-Field"
-    },
-    {
-      "md": 0,
-      "date": "2026-10-10",
-      "home": "長崎日大",
-      "hs": 2,
-      "as": 3,
-      "away": "国見2nd",
-      "status": "played",
-      "venue": "島原市営平成町人工芝グラウンド(山側)"
-    },
-    {
-      "md": 0,
-      "date": "2026-05-02",
-      "home": "長崎日大",
-      "hs": 4,
-      "as": 0,
-      "away": "九州文化学園",
-      "status": "played",
-      "venue": "長﨑国際大サッカーG"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-27",
-      "home": "長崎日大",
-      "hs": 3,
-      "as": 4,
-      "away": "Vファーレン長崎2nd",
-      "status": "played",
-      "venue": "南島原市多目的運動広場"
-    },
-    {
-      "md": 0,
-      "date": "",
-      "home": "長崎日大",
-      "hs": null,
-      "as": null,
-      "away": "鎮西学院",
-      "status": "scheduled"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-21",
-      "home": "長崎日大",
-      "hs": 3,
-      "as": 2,
-      "away": "長崎総附2nd",
-      "status": "played",
-      "venue": "長崎県立百花台公園サッカー場"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-05",
-      "home": "長崎日大",
-      "hs": 3,
-      "as": 0,
-      "away": "海星",
-      "status": "played",
-      "venue": "長崎県立百花台公園サッカー場"
-    },
-    {
-      "md": 0,
-      "date": "2026-11-23",
-      "home": "長崎日大",
-      "hs": 0,
-      "as": 1,
-      "away": "長崎南山",
-      "status": "played",
-      "venue": "スポーツパークいさはや"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-11",
-      "home": "長崎日大",
-      "hs": 3,
-      "as": 1,
-      "away": "佐世保実業",
-      "status": "played",
-      "venue": "長崎県立百花台公園サッカー場"
     },
     {
       "md": 0,
@@ -568,6 +481,16 @@
     },
     {
       "md": 0,
+      "date": "2026-12-05",
+      "home": "Vファーレン長崎2nd",
+      "hs": 2,
+      "as": 2,
+      "away": "長崎総附2nd",
+      "status": "played",
+      "venue": "創成館高等学校S-Field"
+    },
+    {
+      "md": 0,
       "date": "2026-04-18",
       "home": "Vファーレン長崎2nd",
       "hs": 1,
@@ -575,15 +498,6 @@
       "away": "鎮西学院",
       "status": "played",
       "venue": "島原市平成町多目的広場B"
-    },
-    {
-      "md": 0,
-      "date": "",
-      "home": "Vファーレン長崎2nd",
-      "hs": null,
-      "as": null,
-      "away": "長崎総附2nd",
-      "status": "scheduled"
     },
     {
       "md": 0,
@@ -597,6 +511,16 @@
     },
     {
       "md": 0,
+      "date": "2026-05-05",
+      "home": "Vファーレン長崎2nd",
+      "hs": 3,
+      "as": 2,
+      "away": "佐世保実業",
+      "status": "played",
+      "venue": "島原市営平成町人工芝グラウンド(山側)"
+    },
+    {
+      "md": 0,
       "date": "2026-05-02",
       "home": "Vファーレン長崎2nd",
       "hs": 6,
@@ -607,11 +531,180 @@
     },
     {
       "md": 0,
-      "date": "2026-05-05",
-      "home": "Vファーレン長崎2nd",
+      "date": "2026-05-17",
+      "home": "長崎日大",
+      "hs": 0,
+      "as": 1,
+      "away": "創成館",
+      "status": "played",
+      "venue": "創成館高等学校S-Field"
+    },
+    {
+      "md": 0,
+      "date": "2026-10-10",
+      "home": "長崎日大",
+      "hs": 2,
+      "as": 3,
+      "away": "国見2nd",
+      "status": "played",
+      "venue": "島原市営平成町人工芝グラウンド(山側)"
+    },
+    {
+      "md": 0,
+      "date": "2026-05-02",
+      "home": "長崎日大",
+      "hs": 4,
+      "as": 0,
+      "away": "九州文化学園",
+      "status": "played",
+      "venue": "長﨑国際大サッカーG"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-27",
+      "home": "長崎日大",
+      "hs": 3,
+      "as": 4,
+      "away": "Vファーレン長崎2nd",
+      "status": "played",
+      "venue": "南島原市多目的運動広場"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-21",
+      "home": "長崎日大",
       "hs": 3,
       "as": 2,
+      "away": "長崎総附2nd",
+      "status": "played",
+      "venue": "長崎県立百花台公園サッカー場"
+    },
+    {
+      "md": 0,
+      "date": "",
+      "home": "長崎日大",
+      "hs": null,
+      "as": null,
+      "away": "鎮西学院",
+      "status": "scheduled"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-05",
+      "home": "長崎日大",
+      "hs": 3,
+      "as": 0,
+      "away": "海星",
+      "status": "played",
+      "venue": "長崎県立百花台公園サッカー場"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-11",
+      "home": "長崎日大",
+      "hs": 3,
+      "as": 1,
       "away": "佐世保実業",
+      "status": "played",
+      "venue": "長崎県立百花台公園サッカー場"
+    },
+    {
+      "md": 0,
+      "date": "2026-11-23",
+      "home": "長崎日大",
+      "hs": 0,
+      "as": 1,
+      "away": "長崎南山",
+      "status": "played",
+      "venue": "スポーツパークいさはや"
+    },
+    {
+      "md": 0,
+      "date": "2026-10-04",
+      "home": "長崎総附2nd",
+      "hs": 2,
+      "as": 3,
+      "away": "創成館",
+      "status": "played",
+      "venue": "創成館高等学校S-Field"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-25",
+      "home": "長崎総附2nd",
+      "hs": 1,
+      "as": 1,
+      "away": "国見2nd",
+      "status": "played",
+      "venue": "創成館高等学校S-Field"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-05",
+      "home": "長崎総附2nd",
+      "hs": 2,
+      "as": 4,
+      "away": "九州文化学園",
+      "status": "played",
+      "venue": "スポーツパークいさはや"
+    },
+    {
+      "md": 0,
+      "date": "2026-06-28",
+      "home": "長崎総附2nd",
+      "hs": 0,
+      "as": 3,
+      "away": "Vファーレン長崎2nd",
+      "status": "played",
+      "venue": "長崎県スポーツ協会人工芝"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-18",
+      "home": "長崎総附2nd",
+      "hs": 0,
+      "as": 3,
+      "away": "長崎日大",
+      "status": "played",
+      "venue": "佐世保市総合グラウンド陸上競技場"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-12",
+      "home": "長崎総附2nd",
+      "hs": 6,
+      "as": 1,
+      "away": "鎮西学院",
+      "status": "played",
+      "venue": "佐世保市総合グラウンド陸上競技場"
+    },
+    {
+      "md": 0,
+      "date": "2026-05-16",
+      "home": "長崎総附2nd",
+      "hs": 0,
+      "as": 0,
+      "away": "海星",
+      "status": "played",
+      "venue": "スポーツパークいさはや"
+    },
+    {
+      "md": 0,
+      "date": "2026-05-10",
+      "home": "長崎総附2nd",
+      "hs": 3,
+      "as": 1,
+      "away": "佐世保実業",
+      "status": "played",
+      "venue": "佐世保市総合グラウンド陸上競技場"
+    },
+    {
+      "md": 0,
+      "date": "2026-10-10",
+      "home": "長崎総附2nd",
+      "hs": 1,
+      "as": 1,
+      "away": "長崎南山",
       "status": "played",
       "venue": "島原市営平成町人工芝グラウンド(山側)"
     },
@@ -647,16 +740,6 @@
     },
     {
       "md": 0,
-      "date": "2026-06-27",
-      "home": "鎮西学院",
-      "hs": 0,
-      "as": 0,
-      "away": "長崎日大",
-      "status": "played",
-      "venue": "南島原市多目的運動広場"
-    },
-    {
-      "md": 0,
       "date": "2026-09-21",
       "home": "鎮西学院",
       "hs": 0,
@@ -664,6 +747,16 @@
       "away": "Vファーレン長崎2nd",
       "status": "played",
       "venue": "長崎県立百花台公園サッカー場"
+    },
+    {
+      "md": 0,
+      "date": "2026-06-27",
+      "home": "鎮西学院",
+      "hs": 0,
+      "as": 0,
+      "away": "長崎日大",
+      "status": "played",
+      "venue": "南島原市多目的運動広場"
     },
     {
       "md": 0,
@@ -687,16 +780,6 @@
     },
     {
       "md": 0,
-      "date": "2026-09-27",
-      "home": "鎮西学院",
-      "hs": 0,
-      "as": 1,
-      "away": "長崎南山",
-      "status": "played",
-      "venue": "南島原市多目的運動広場"
-    },
-    {
-      "md": 0,
       "date": "2026-04-05",
       "home": "鎮西学院",
       "hs": 2,
@@ -707,93 +790,13 @@
     },
     {
       "md": 0,
-      "date": "2026-10-04",
-      "home": "長崎総附2nd",
-      "hs": 2,
-      "as": 3,
-      "away": "創成館",
-      "status": "played",
-      "venue": "創成館高等学校S-Field"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-25",
-      "home": "長崎総附2nd",
-      "hs": 1,
-      "as": 1,
-      "away": "国見2nd",
-      "status": "played",
-      "venue": "創成館高等学校S-Field"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-05",
-      "home": "長崎総附2nd",
-      "hs": 2,
-      "as": 4,
-      "away": "九州文化学園",
-      "status": "played",
-      "venue": "スポーツパークいさはや"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-18",
-      "home": "長崎総附2nd",
+      "date": "2026-09-27",
+      "home": "鎮西学院",
       "hs": 0,
-      "as": 3,
-      "away": "長崎日大",
-      "status": "played",
-      "venue": "佐世保市総合グラウンド陸上競技場"
-    },
-    {
-      "md": 0,
-      "date": "2026-06-28",
-      "home": "長崎総附2nd",
-      "hs": 0,
-      "as": 3,
-      "away": "Vファーレン長崎2nd",
-      "status": "played",
-      "venue": "長崎県スポーツ協会人工芝"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-12",
-      "home": "長崎総附2nd",
-      "hs": 6,
-      "as": 1,
-      "away": "鎮西学院",
-      "status": "played",
-      "venue": "佐世保市総合グラウンド陸上競技場"
-    },
-    {
-      "md": 0,
-      "date": "2026-05-16",
-      "home": "長崎総附2nd",
-      "hs": 0,
-      "as": 0,
-      "away": "海星",
-      "status": "played",
-      "venue": "スポーツパークいさはや"
-    },
-    {
-      "md": 0,
-      "date": "2026-10-10",
-      "home": "長崎総附2nd",
-      "hs": 1,
       "as": 1,
       "away": "長崎南山",
       "status": "played",
-      "venue": "島原市営平成町人工芝グラウンド(山側)"
-    },
-    {
-      "md": 0,
-      "date": "2026-05-10",
-      "home": "長崎総附2nd",
-      "hs": 3,
-      "as": 1,
-      "away": "佐世保実業",
-      "status": "played",
-      "venue": "佐世保市総合グラウンド陸上競技場"
+      "venue": "南島原市多目的運動広場"
     },
     {
       "md": 0,
@@ -827,6 +830,16 @@
     },
     {
       "md": 0,
+      "date": "2026-05-10",
+      "home": "海星",
+      "hs": 0,
+      "as": 4,
+      "away": "Vファーレン長崎2nd",
+      "status": "played",
+      "venue": "佐世保市総合グラウンド陸上競技場"
+    },
+    {
+      "md": 0,
       "date": "2026-09-05",
       "home": "海星",
       "hs": 2,
@@ -837,13 +850,13 @@
     },
     {
       "md": 0,
-      "date": "2026-05-10",
+      "date": "2026-11-28",
       "home": "海星",
-      "hs": 0,
-      "as": 4,
-      "away": "Vファーレン長崎2nd",
+      "hs": 1,
+      "as": 3,
+      "away": "長崎総附2nd",
       "status": "played",
-      "venue": "佐世保市総合グラウンド陸上競技場"
+      "venue": "スポーツパークいさはや"
     },
     {
       "md": 0,
@@ -857,26 +870,6 @@
     },
     {
       "md": 0,
-      "date": "2026-11-28",
-      "home": "海星",
-      "hs": 1,
-      "as": 3,
-      "away": "長崎総附2nd",
-      "status": "played",
-      "venue": "スポーツパークいさはや"
-    },
-    {
-      "md": 0,
-      "date": "2026-06-28",
-      "home": "海星",
-      "hs": 0,
-      "as": 0,
-      "away": "長崎南山",
-      "status": "played",
-      "venue": "長崎県スポーツ協会人工芝"
-    },
-    {
-      "md": 0,
       "date": "2026-05-02",
       "home": "海星",
       "hs": 3,
@@ -887,92 +880,13 @@
     },
     {
       "md": 0,
-      "date": "2026-09-12",
-      "home": "長崎南山",
+      "date": "2026-06-28",
+      "home": "海星",
       "hs": 0,
-      "as": 6,
-      "away": "創成館",
+      "as": 0,
+      "away": "長崎南山",
       "status": "played",
-      "venue": "創成館高等学校S-Field"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-05",
-      "home": "長崎南山",
-      "hs": 0,
-      "as": 5,
-      "away": "国見2nd",
-      "status": "played",
-      "venue": "創成館高等学校S-Field"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-18",
-      "home": "長崎南山",
-      "hs": 1,
-      "as": 4,
-      "away": "九州文化学園",
-      "status": "played",
-      "venue": "島原市平成町多目的広場B"
-    },
-    {
-      "md": 0,
-      "date": "2026-05-09",
-      "home": "長崎南山",
-      "hs": 0,
-      "as": 7,
-      "away": "長崎日大",
-      "status": "played",
-      "venue": "スポーツパークいさはや"
-    },
-    {
-      "md": 0,
-      "date": "2026-10-04",
-      "home": "長崎南山",
-      "hs": 2,
-      "as": 3,
-      "away": "Vファーレン長崎2nd",
-      "status": "played",
-      "venue": "創成館高等学校S-Field"
-    },
-    {
-      "md": 0,
-      "date": "2026-04-26",
-      "home": "長崎南山",
-      "hs": 2,
-      "as": 2,
-      "away": "鎮西学院",
-      "status": "played",
-      "venue": "かきどまり補助競技場"
-    },
-    {
-      "md": 0,
-      "date": "2026-05-05",
-      "home": "長崎南山",
-      "hs": 2,
-      "as": 5,
-      "away": "長崎総附2nd",
-      "status": "played",
-      "venue": "島原市営平成町人工芝グラウンド(山側)"
-    },
-    {
-      "md": 0,
-      "date": "",
-      "home": "長崎南山",
-      "hs": null,
-      "as": null,
-      "away": "海星",
-      "status": "scheduled"
-    },
-    {
-      "md": 0,
-      "date": "2026-11-28",
-      "home": "長崎南山",
-      "hs": 0,
-      "as": 3,
-      "away": "佐世保実業",
-      "status": "played",
-      "venue": "スポーツパークいさはや"
+      "venue": "長崎県スポーツ協会人工芝"
     },
     {
       "md": 0,
@@ -1006,16 +920,6 @@
     },
     {
       "md": 0,
-      "date": "2026-09-12",
-      "home": "佐世保実業",
-      "hs": 0,
-      "as": 2,
-      "away": "長崎日大",
-      "status": "played",
-      "venue": "創成館高等学校S-Field"
-    },
-    {
-      "md": 0,
       "date": "2026-11-07",
       "home": "佐世保実業",
       "hs": 2,
@@ -1026,13 +930,13 @@
     },
     {
       "md": 0,
-      "date": "2026-09-05",
+      "date": "2026-09-12",
       "home": "佐世保実業",
       "hs": 0,
       "as": 2,
-      "away": "鎮西学院",
+      "away": "長崎日大",
       "status": "played",
-      "venue": "スポーツパークいさはや"
+      "venue": "創成館高等学校S-Field"
     },
     {
       "md": 0,
@@ -1041,6 +945,16 @@
       "hs": 1,
       "as": 2,
       "away": "長崎総附2nd",
+      "status": "played",
+      "venue": "スポーツパークいさはや"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-05",
+      "home": "佐世保実業",
+      "hs": 0,
+      "as": 2,
+      "away": "鎮西学院",
       "status": "played",
       "venue": "スポーツパークいさはや"
     },
@@ -1063,38 +977,137 @@
       "away": "長崎南山",
       "status": "played",
       "venue": "南島原市多目的運動広場"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-12",
+      "home": "長崎南山",
+      "hs": 0,
+      "as": 6,
+      "away": "創成館",
+      "status": "played",
+      "venue": "創成館高等学校S-Field"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-05",
+      "home": "長崎南山",
+      "hs": 0,
+      "as": 5,
+      "away": "国見2nd",
+      "status": "played",
+      "venue": "創成館高等学校S-Field"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-18",
+      "home": "長崎南山",
+      "hs": 1,
+      "as": 4,
+      "away": "九州文化学園",
+      "status": "played",
+      "venue": "島原市平成町多目的広場B"
+    },
+    {
+      "md": 0,
+      "date": "2026-10-04",
+      "home": "長崎南山",
+      "hs": 2,
+      "as": 3,
+      "away": "Vファーレン長崎2nd",
+      "status": "played",
+      "venue": "創成館高等学校S-Field"
+    },
+    {
+      "md": 0,
+      "date": "2026-05-09",
+      "home": "長崎南山",
+      "hs": 0,
+      "as": 7,
+      "away": "長崎日大",
+      "status": "played",
+      "venue": "スポーツパークいさはや"
+    },
+    {
+      "md": 0,
+      "date": "2026-05-05",
+      "home": "長崎南山",
+      "hs": 2,
+      "as": 5,
+      "away": "長崎総附2nd",
+      "status": "played",
+      "venue": "島原市営平成町人工芝グラウンド(山側)"
+    },
+    {
+      "md": 0,
+      "date": "2026-04-26",
+      "home": "長崎南山",
+      "hs": 2,
+      "as": 2,
+      "away": "鎮西学院",
+      "status": "played",
+      "venue": "かきどまり補助競技場"
+    },
+    {
+      "md": 0,
+      "date": "",
+      "home": "長崎南山",
+      "hs": null,
+      "as": null,
+      "away": "海星",
+      "status": "scheduled"
+    },
+    {
+      "md": 0,
+      "date": "2026-11-28",
+      "home": "長崎南山",
+      "hs": 0,
+      "as": 3,
+      "away": "佐世保実業",
+      "status": "played",
+      "venue": "スポーツパークいさはや"
     }
   ],
   "source_standings": [
     {
       "team": "創成館",
-      "pts": 39,
-      "played": 17,
-      "won": 12,
+      "pts": 42,
+      "played": 18,
+      "won": 13,
       "drawn": 3,
       "lost": 2,
-      "gf": 44,
+      "gf": 45,
       "ga": 16
     },
     {
       "team": "国見2nd",
       "pts": 36,
-      "played": 17,
+      "played": 18,
       "won": 11,
       "drawn": 3,
-      "lost": 3,
+      "lost": 4,
       "gf": 49,
-      "ga": 27
+      "ga": 28
     },
     {
       "team": "九州文化学園",
-      "pts": 33,
-      "played": 17,
+      "pts": 34,
+      "played": 18,
       "won": 10,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 4,
+      "gf": 48,
+      "ga": 33
+    },
+    {
+      "team": "Vファーレン長崎2nd",
+      "pts": 31,
+      "played": 18,
+      "won": 9,
+      "drawn": 4,
+      "lost": 5,
       "gf": 46,
-      "ga": 31
+      "ga": 30
     },
     {
       "team": "長崎日大",
@@ -1107,14 +1120,14 @@
       "ga": 20
     },
     {
-      "team": "Vファーレン長崎2nd",
-      "pts": 30,
-      "played": 17,
-      "won": 9,
-      "drawn": 3,
-      "lost": 5,
-      "gf": 44,
-      "ga": 28
+      "team": "長崎総附2nd",
+      "pts": 20,
+      "played": 18,
+      "won": 5,
+      "drawn": 5,
+      "lost": 8,
+      "gf": 32,
+      "ga": 35
     },
     {
       "team": "鎮西学院",
@@ -1127,16 +1140,6 @@
       "ga": 36
     },
     {
-      "team": "長崎総附2nd",
-      "pts": 19,
-      "played": 17,
-      "won": 5,
-      "drawn": 4,
-      "lost": 8,
-      "gf": 30,
-      "ga": 33
-    },
-    {
       "team": "海星",
       "pts": 14,
       "played": 17,
@@ -1147,6 +1150,16 @@
       "ga": 40
     },
     {
+      "team": "佐世保実業",
+      "pts": 9,
+      "played": 18,
+      "won": 2,
+      "drawn": 3,
+      "lost": 13,
+      "gf": 21,
+      "ga": 42
+    },
+    {
       "team": "長崎南山",
       "pts": 9,
       "played": 17,
@@ -1155,16 +1168,6 @@
       "lost": 12,
       "gf": 13,
       "ga": 57
-    },
-    {
-      "team": "佐世保実業",
-      "pts": 8,
-      "played": 17,
-      "won": 2,
-      "drawn": 2,
-      "lost": 13,
-      "gf": 19,
-      "ga": 40
     }
   ]
 }
