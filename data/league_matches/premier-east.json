@@ -57,6 +57,18 @@
   "official_standings": [
     {
       "rank": 1,
+      "team": "流通経済大柏",
+      "pts": 49,
+      "played": 21,
+      "won": 16,
+      "drawn": 1,
+      "lost": 4,
+      "gf": 52,
+      "ga": 22,
+      "gd": 30
+    },
+    {
+      "rank": 2,
       "team": "鹿島アントラーズユース",
       "pts": 46,
       "played": 21,
@@ -66,18 +78,6 @@
       "gf": 62,
       "ga": 31,
       "gd": 31
-    },
-    {
-      "rank": 2,
-      "team": "流通経済大柏",
-      "pts": 46,
-      "played": 20,
-      "won": 15,
-      "drawn": 1,
-      "lost": 4,
-      "gf": 48,
-      "ga": 21,
-      "gd": 27
     },
     {
       "rank": 3,
@@ -167,13 +167,13 @@
       "rank": 10,
       "team": "川崎フロンターレU-18",
       "pts": 15,
-      "played": 20,
+      "played": 21,
       "won": 4,
       "drawn": 3,
-      "lost": 13,
-      "gf": 29,
-      "ga": 52,
-      "gd": -23
+      "lost": 14,
+      "gf": 30,
+      "ga": 56,
+      "gd": -26
     },
     {
       "rank": 11,
@@ -3951,12 +3951,37 @@
       "md": 21,
       "date": "2026-12-06",
       "home": "流通経済大柏",
-      "hs": null,
-      "as": null,
+      "hs": 4,
+      "as": 1,
       "away": "川崎フロンターレU-18",
-      "status": "scheduled",
+      "status": "played",
       "venue": "流通経済大学付属柏高校グラウンド(人工芝)",
-      "kickoff": "14:00"
+      "kickoff": "14:00",
+      "reportUrl": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/east/schedule_result/pdf/m2106.pdf",
+      "homeScorers": [
+        {
+          "minute": "13",
+          "name": "メンディー サイモン友"
+        },
+        {
+          "minute": "31",
+          "name": "メンディー サイモン友"
+        },
+        {
+          "minute": "35",
+          "name": "大徳 剛矢"
+        },
+        {
+          "minute": "66",
+          "name": "古川 蒼真"
+        }
+      ],
+      "awayScorers": [
+        {
+          "minute": "90",
+          "name": "小川 尋斗"
+        }
+      ]
     },
     {
       "md": 21,
@@ -3968,6 +3993,7 @@
       "status": "played",
       "venue": "鹿島アントラーズ クラブハウスグラウンド(天然芝)",
       "kickoff": "14:00",
+      "reportUrl": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/east/schedule_result/pdf/m2105.pdf",
       "homeScorers": [
         {
           "minute": "52",
