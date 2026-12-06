@@ -4,7 +4,7 @@
       "expected": "jfa",
       "actual": "jfa",
       "reason": "",
-      "matchesPlayed": 122,
+      "matchesPlayed": 125,
       "venueCount": 132,
       "venueCountPrev": 132,
       "consecutiveFallback": 0,
@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-06T15:53:26+09:00",
+  "updatedAt": "2026-12-06T16:01:21+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -1343,10 +1343,10 @@
       "since": ""
     },
     "team_season:aomori-yamada": {
-      "result": "gate_failed",
-      "note": "得点の合計が合わない（一覧29＋一覧外8＋OG0＝37 ≠ 順位表33）",
+      "result": "ok",
+      "note": "試合21・選手30（新規取得1）",
       "date": "2026-12-06",
-      "since": "2026-12-06"
+      "since": ""
     },
     "team_season:avispa-fukuoka-u18": {
       "result": "ok",
@@ -1362,7 +1362,7 @@
     },
     "team_season:fc-tokyo-u18": {
       "result": "ok",
-      "note": "試合20・選手41（新規取得0）",
+      "note": "試合21・選手45（新規取得1）",
       "date": "2026-12-06",
       "since": ""
     },
@@ -1392,21 +1392,21 @@
     },
     "team_season:kashima-youth": {
       "result": "ok",
-      "note": "試合20・選手31（新規取得0）",
+      "note": "試合21・選手31（新規取得1）",
       "date": "2026-12-06",
       "since": ""
     },
     "team_season:kashiwa-reysol-u18": {
-      "result": "gate_failed",
-      "note": "得点の合計が合わない（一覧32＋一覧外2＋OG0＝34 ≠ 順位表32）",
-      "date": "2026-12-06",
-      "since": "2026-12-06"
-    },
-    "team_season:kawasaki-frontale-u18": {
       "result": "ok",
-      "note": "試合20・選手33（新規取得0）",
+      "note": "試合21・選手30（新規取得1）",
       "date": "2026-12-06",
       "since": ""
+    },
+    "team_season:kawasaki-frontale-u18": {
+      "result": "gate_failed",
+      "note": "得点の合計が合わない（一覧29＋一覧外0＋OG1＝30 ≠ 順位表29）",
+      "date": "2026-12-06",
+      "since": "2026-12-06"
     },
     "team_season:maebashi-ikuei": {
       "result": "ok",
@@ -1427,10 +1427,10 @@
       "since": ""
     },
     "team_season:ryukei-kashiwa": {
-      "result": "ok",
-      "note": "試合20・選手30（新規取得0）",
+      "result": "gate_failed",
+      "note": "得点の合計が合わない（一覧51＋一覧外0＋OG1＝52 ≠ 順位表48）",
       "date": "2026-12-06",
-      "since": ""
+      "since": "2026-12-06"
     },
     "team_season:sagan-tosu-u18": {
       "result": "ok",
@@ -1457,10 +1457,10 @@
       "since": ""
     },
     "team_season:tokyo-verdy-youth": {
-      "result": "gate_failed",
-      "note": "得点の合計が合わない（一覧35＋一覧外0＋OG1＝36 ≠ 順位表34）",
+      "result": "ok",
+      "note": "試合21・選手29（新規取得1）／選手一覧を据え置き（出場試合数が合わない 2件：23 渡部 直宏: 一覧6 ≠ 出場記録5）",
       "date": "2026-12-06",
-      "since": "2026-12-06"
+      "since": ""
     },
     "team_season:vegalta-sendai-youth": {
       "result": "ok",
@@ -1475,10 +1475,10 @@
       "since": ""
     },
     "team_season:yokohama-fc-youth": {
-      "result": "gate_failed",
-      "note": "得点の合計が合わない（一覧26＋一覧外2＋OG0＝28 ≠ 順位表27）",
+      "result": "ok",
+      "note": "試合21・選手30（新規取得1）",
       "date": "2026-12-06",
-      "since": "2026-12-06"
+      "since": ""
     },
     "team_season:yonago-kita": {
       "result": "ok",

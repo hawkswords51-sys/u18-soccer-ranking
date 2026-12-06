@@ -57,6 +57,18 @@
   "official_standings": [
     {
       "rank": 1,
+      "team": "鹿島アントラーズユース",
+      "pts": 46,
+      "played": 21,
+      "won": 15,
+      "drawn": 1,
+      "lost": 5,
+      "gf": 62,
+      "ga": 31,
+      "gd": 31
+    },
+    {
+      "rank": 2,
       "team": "流通経済大柏",
       "pts": 46,
       "played": 20,
@@ -68,40 +80,28 @@
       "gd": 27
     },
     {
-      "rank": 2,
-      "team": "鹿島アントラーズユース",
-      "pts": 43,
-      "played": 20,
-      "won": 14,
-      "drawn": 1,
-      "lost": 5,
-      "gf": 60,
-      "ga": 31,
-      "gd": 29
-    },
-    {
       "rank": 3,
       "team": "柏レイソルU-18",
-      "pts": 42,
-      "played": 20,
-      "won": 13,
+      "pts": 45,
+      "played": 21,
+      "won": 14,
       "drawn": 3,
       "lost": 4,
-      "gf": 32,
-      "ga": 12,
-      "gd": 20
+      "gf": 34,
+      "ga": 13,
+      "gd": 21
     },
     {
       "rank": 4,
       "team": "FC東京U-18",
       "pts": 38,
-      "played": 20,
+      "played": 21,
       "won": 12,
       "drawn": 2,
-      "lost": 6,
+      "lost": 7,
       "gf": 44,
-      "ga": 25,
-      "gd": 19
+      "ga": 27,
+      "gd": 17
     },
     {
       "rank": 5,
@@ -118,14 +118,14 @@
     {
       "rank": 6,
       "team": "青森山田",
-      "pts": 29,
-      "played": 20,
-      "won": 9,
+      "pts": 32,
+      "played": 21,
+      "won": 10,
       "drawn": 2,
       "lost": 9,
-      "gf": 33,
-      "ga": 34,
-      "gd": -1
+      "gf": 37,
+      "ga": 36,
+      "gd": 1
     },
     {
       "rank": 7,
@@ -143,13 +143,13 @@
       "rank": 8,
       "team": "東京ヴェルディユース",
       "pts": 25,
-      "played": 20,
+      "played": 21,
       "won": 7,
       "drawn": 4,
-      "lost": 9,
-      "gf": 34,
-      "ga": 42,
-      "gd": -8
+      "lost": 10,
+      "gf": 36,
+      "ga": 46,
+      "gd": -10
     },
     {
       "rank": 9,
@@ -191,13 +191,13 @@
       "rank": 12,
       "team": "横浜FCユース",
       "pts": 13,
-      "played": 20,
+      "played": 21,
       "won": 3,
       "drawn": 4,
-      "lost": 13,
-      "gf": 27,
-      "ga": 48,
-      "gd": -21
+      "lost": 14,
+      "gf": 28,
+      "ga": 50,
+      "gd": -22
     }
   ],
   "matches": [
@@ -3883,23 +3883,69 @@
       "md": 21,
       "date": "2026-12-06",
       "home": "東京ヴェルディユース",
-      "hs": null,
-      "as": null,
+      "hs": 2,
+      "as": 4,
       "away": "青森山田",
-      "status": "scheduled",
+      "status": "played",
       "venue": "ヴェルディグラウンド（人工芝）",
-      "kickoff": "12:00"
+      "kickoff": "12:00",
+      "reportUrl": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/east/schedule_result/pdf/m2103.pdf",
+      "homeScorers": [
+        {
+          "minute": "50",
+          "name": "千葉 大輔"
+        },
+        {
+          "minute": "55",
+          "name": "鈴木 暖人"
+        }
+      ],
+      "awayScorers": [
+        {
+          "minute": "14",
+          "name": "藤原 優人"
+        },
+        {
+          "minute": "33",
+          "name": "木村 魁心"
+        },
+        {
+          "minute": "36",
+          "name": "森明 陽磨"
+        },
+        {
+          "minute": "87",
+          "name": "木村 魁心"
+        }
+      ]
     },
     {
       "md": 21,
       "date": "2026-12-06",
       "home": "横浜FCユース",
-      "hs": null,
-      "as": null,
+      "hs": 1,
+      "as": 2,
       "away": "柏レイソルU-18",
-      "status": "scheduled",
+      "status": "played",
       "venue": "神奈川県立保土ヶ谷公園サッカー場",
-      "kickoff": "12:00"
+      "kickoff": "12:00",
+      "reportUrl": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/east/schedule_result/pdf/m2104.pdf",
+      "homeScorers": [
+        {
+          "minute": "76",
+          "name": "山崎 善士"
+        }
+      ],
+      "awayScorers": [
+        {
+          "minute": "62",
+          "name": "巻渕 彪悟"
+        },
+        {
+          "minute": "83",
+          "name": "丸山 寿貴斗"
+        }
+      ]
     },
     {
       "md": 21,
@@ -3916,12 +3962,23 @@
       "md": 21,
       "date": "2026-12-06",
       "home": "鹿島アントラーズユース",
-      "hs": null,
-      "as": null,
+      "hs": 2,
+      "as": 0,
       "away": "FC東京U-18",
-      "status": "scheduled",
+      "status": "played",
       "venue": "鹿島アントラーズ クラブハウスグラウンド(天然芝)",
-      "kickoff": "14:00"
+      "kickoff": "14:00",
+      "homeScorers": [
+        {
+          "minute": "52",
+          "name": "林 勘太"
+        },
+        {
+          "minute": "73",
+          "name": "石渡 智也"
+        }
+      ],
+      "awayScorers": []
     },
     {
       "md": 22,
