@@ -43,10 +43,10 @@
       "matchesPlayed": 89,
       "venueCount": 90,
       "venueCountPrev": 90,
-      "consecutiveFallback": 0,
+      "consecutiveFallback": 1,
       "consecutiveFallbackPrev": 0,
-      "fallbackSince": "",
-      "fallbackDays": 0
+      "fallbackSince": "2026-12-06",
+      "fallbackDays": 1
     },
     "prince-kanto-1": {
       "expected": "jfa",
@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-06T12:39:04+09:00",
+  "updatedAt": "2026-12-06T12:39:11+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -571,9 +571,9 @@
       "source": "official",
       "sourceName": "神奈川県サッカー協会 公式（2種大会部会）",
       "last_change": "2026-12-06",
-      "result_since": "",
-      "result_streak": 0,
-      "status": "ok",
+      "result_since": "2026-12-06",
+      "result_streak": 1,
+      "status": "warn",
       "last_updated": "2026-12-06",
       "verify_items": [
         {
@@ -1135,13 +1135,13 @@
       "single_round": false,
       "dup_pairs": 45,
       "played_without_date": 1,
-      "played": 83,
+      "played": 85,
       "total": 90,
       "teams": 10,
-      "latest_match": "2026-11-28",
+      "latest_match": "2026-12-06",
       "source": "official",
       "sourceName": "栃木県サッカー協会 公式（LSIN cloud）",
-      "last_change": "2026-11-29",
+      "last_change": "2026-12-06",
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
@@ -1317,7 +1317,7 @@
     },
     "_meta": {
       "checked": "2026-12-06",
-      "national_latest": "2026-12-05",
+      "national_latest": "2026-12-06",
       "nationalStaleDays": 32,
       "prefStaleDays": 14,
       "fetchFailDays": 3
