@@ -106,14 +106,14 @@
     {
       "rank": 5,
       "team": "サンフレッチェ広島F.Cユース",
-      "pts": 32,
-      "played": 20,
-      "won": 9,
+      "pts": 35,
+      "played": 21,
+      "won": 10,
       "drawn": 5,
       "lost": 6,
-      "gf": 36,
+      "gf": 41,
       "ga": 31,
-      "gd": 5
+      "gd": 10
     },
     {
       "rank": 6,
@@ -191,13 +191,13 @@
       "rank": 12,
       "team": "ファジアーノ岡山U-18",
       "pts": 5,
-      "played": 20,
+      "played": 21,
       "won": 1,
       "drawn": 2,
-      "lost": 17,
+      "lost": 18,
       "gf": 17,
-      "ga": 61,
-      "gd": -44
+      "ga": 66,
+      "gd": -49
     }
   ],
   "matches": [
@@ -3875,12 +3875,36 @@
       "md": 21,
       "date": "2026-12-06",
       "home": "サンフレッチェ広島F.Cユース",
-      "hs": null,
-      "as": null,
+      "hs": 5,
+      "as": 0,
       "away": "ファジアーノ岡山U-18",
-      "status": "scheduled",
+      "status": "played",
       "venue": "安芸高田市サッカー公園",
-      "kickoff": "11:00"
+      "kickoff": "11:00",
+      "reportUrl": "https://www.jfa.jp/match/takamado_jfa_u18_premier2026/west/schedule_result/pdf/m2112.pdf",
+      "homeScorers": [
+        {
+          "minute": "52",
+          "name": "信重 亮二朗"
+        },
+        {
+          "minute": "64",
+          "name": "信重 亮二朗"
+        },
+        {
+          "minute": "70",
+          "name": "森井 莉人"
+        },
+        {
+          "minute": "74",
+          "name": "信重 亮二朗"
+        },
+        {
+          "minute": "90+1",
+          "name": "信重 亮二朗"
+        }
+      ],
+      "awayScorers": []
     },
     {
       "md": 21,

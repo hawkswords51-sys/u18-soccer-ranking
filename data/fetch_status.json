@@ -16,7 +16,7 @@
       "expected": "jfa",
       "actual": "jfa",
       "reason": "",
-      "matchesPlayed": 124,
+      "matchesPlayed": 125,
       "venueCount": 132,
       "venueCountPrev": 132,
       "consecutiveFallback": 0,
@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-06T12:39:11+09:00",
+  "updatedAt": "2026-12-06T13:58:37+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -1356,7 +1356,7 @@
     },
     "team_season:fagiano-okayama-u18": {
       "result": "ok",
-      "note": "試合20・選手38（新規取得0）",
+      "note": "試合21・選手38（新規取得1）",
       "date": "2026-12-06",
       "since": ""
     },
@@ -1440,7 +1440,7 @@
     },
     "team_season:sanfrecce-hiroshima-youth": {
       "result": "ok",
-      "note": "試合20・選手32（新規取得0）",
+      "note": "試合21・選手32（新規取得1）",
       "date": "2026-12-06",
       "since": ""
     },
@@ -1457,10 +1457,10 @@
       "since": ""
     },
     "team_season:tokyo-verdy-youth": {
-      "result": "ok",
-      "note": "試合20・選手29（新規取得0）／選手一覧を据え置き（出場試合数が合わない 2件：23 渡部 直宏: 一覧6 ≠ 出場記録5）",
+      "result": "gate_failed",
+      "note": "得点の合計が合わない（一覧35＋一覧外0＋OG1＝36 ≠ 順位表34）",
       "date": "2026-12-06",
-      "since": ""
+      "since": "2026-12-06"
     },
     "team_season:vegalta-sendai-youth": {
       "result": "ok",
@@ -1475,10 +1475,10 @@
       "since": ""
     },
     "team_season:yokohama-fc-youth": {
-      "result": "ok",
-      "note": "試合20・選手30（新規取得0）",
+      "result": "gate_failed",
+      "note": "得点の合計が合わない（一覧26＋一覧外2＋OG0＝28 ≠ 順位表27）",
       "date": "2026-12-06",
-      "since": ""
+      "since": "2026-12-06"
     },
     "team_season:yonago-kita": {
       "result": "ok",
