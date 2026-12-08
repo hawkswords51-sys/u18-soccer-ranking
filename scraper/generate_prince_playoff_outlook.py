@@ -446,7 +446,7 @@ def region_html(w: World, region: dict, outs: dict) -> str:
                 hp, ap = winners[src[0]], winners[src[1]]
                 win = decide(g, hp, ap)
                 winners[g["game"]] = win
-                mid = score_html(g) if win else '<br><span class="ppo-sub">vs</span><br>'
+                mid = score_html(g) if win else '<br><span class="ppo-vs">vs</span><br>'
                 card = (team_cell(hp) + win_badge(g, hp, win) + mid + team_cell(ap) + win_badge(g, ap, win))
             elif g.get("text"):
                 winners[g["game"]] = None
@@ -465,7 +465,7 @@ def region_html(w: World, region: dict, outs: dict) -> str:
                 (hs, hp), (as_, ap) = side(g["home"]), side(g["away"])
                 win = decide(g, hp, ap)
                 winners[g["game"]] = win
-                mid = score_html(g) if win else '<br><span class="ppo-sub">vs</span><br>'
+                mid = score_html(g) if win else '<br><span class="ppo-vs">vs</span><br>'
                 card = hs + win_badge(g, hp, win) + mid + as_ + win_badge(g, ap, win)
             rows.append(f'<tr><td>{escape(g["game"])}</td><td>{escape(g["when"])}<br>'
                         f'<span class="ppo-sub">{escape(g["venue"])}</span></td><td>{card}</td></tr>')
@@ -490,17 +490,22 @@ STYLE = (
     ".ppo-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 14px;}"
     # 見出しは左寄せ（ブラウザ初期値の th＝中央 だと中身とずれる）。1列目の幅を固定して9地域の表で列の位置をそろえる
     ".ppo-table{width:100%;table-layout:fixed;}"
-    ".ppo-table th,.ppo-table td{padding:6px 12px 6px 0;vertical-align:top;text-align:left;}"
-    ".ppo-table th:first-child,.ppo-table td:first-child{width:5.5em;white-space:nowrap;}"
-    ".ppo-table.ppo-bracket th:nth-child(2),.ppo-table.ppo-bracket td:nth-child(2){width:8.5em;}"
+    ".ppo-table th,.ppo-table td{padding:10px 12px;vertical-align:top;text-align:left;}"
+    ".ppo-table.ppo-bracket{min-width:520px;}"
+    ".ppo-table.ppo-bracket td{padding:12px 12px;}"
+    ".ppo-table th:first-child,.ppo-table td:first-child{width:6.5em;white-space:nowrap;}"
+    ".ppo-table.ppo-bracket th:nth-child(2),.ppo-table.ppo-bracket td:nth-child(2){width:11.5em;}"
     # [2026-11-29] 試合名が長い（「3回戦（ブロック決勝）」「第3参入決定戦」）と1列目からはみ出して日時に重なったので、日程表だけ1列目を広げて折り返す
-    ".ppo-table.ppo-bracket th:first-child,.ppo-table.ppo-bracket td:first-child{width:7em;white-space:normal;}"
+    ".ppo-table.ppo-bracket th:first-child,.ppo-table.ppo-bracket td:first-child{width:8em;white-space:normal;}"
     ".ppo-table td{overflow-wrap:anywhere;}"
     ".ppo-h3{margin:22px 0 6px;font-size:1.05em;}"
     ".ppo-sub{font-size:0.82em;color:var(--text-light,#6b7280);}"
     ".ppo-note{font-size:0.82em;color:var(--text-light,#6b7280);}"
+    ".ppo-vs{display:inline-block;margin:3px 0;padding:0 7px;border-radius:999px;font-size:0.75em;font-weight:600;"
+    "letter-spacing:0.04em;color:var(--text-light,#6b7280);background:rgba(148,163,184,0.16);line-height:1.5;}"
     ".ppo-badge{display:inline-block;font-size:0.75em;font-weight:700;padding:1px 6px;border-radius:4px;"
     "background:var(--accent-color,#2563eb);color:#fff;}"
+    "@media (max-width:600px){.ppo-table th,.ppo-table td{padding:8px 8px;}.ppo-table.ppo-bracket td{padding:10px 8px;}}"
     "</style>"
 )
 
