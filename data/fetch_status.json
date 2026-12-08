@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-08T16:44:03+09:00",
+  "updatedAt": "2026-12-08T17:07:16+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -458,7 +458,7 @@
     },
     "ibaraki": {
       "result": "ok",
-      "result_note": "消化86試合に更新（検算一致）",
+      "result_note": "消化90試合に更新（検算一致）",
       "result_date": "2026-12-08",
       "season": "2026",
       "complete": false,
@@ -556,8 +556,8 @@
       "last_updated": "2026-11-21"
     },
     "kanagawa": {
-      "result": "verify_failed",
-      "result_note": "検算不一致 湘南工科大附Ａ.played 試合17≠表16; 湘南工科大附Ａ.won 試合7≠表6 …（順位表と個別試合が未整合。待機）",
+      "result": "ok",
+      "result_note": "消化85試合に更新（検算一致）",
       "result_date": "2026-12-08",
       "season": "2026",
       "complete": false,
@@ -574,45 +574,7 @@
       "result_since": "2026-12-08",
       "result_streak": 1,
       "status": "warn",
-      "last_updated": "2026-12-07",
-      "verify_items": [
-        {
-          "team": "湘南工科大附Ａ",
-          "item": "湘南工科大附Ａ.played 試合17≠表16"
-        },
-        {
-          "team": "湘南工科大附Ａ",
-          "item": "湘南工科大附Ａ.won 試合7≠表6"
-        },
-        {
-          "team": "湘南工科大附Ａ",
-          "item": "湘南工科大附Ａ.gf 試合32≠表26"
-        },
-        {
-          "team": "湘南工科大附Ａ",
-          "item": "湘南工科大附Ａ.ga 試合36≠表33"
-        },
-        {
-          "team": "湘南工科大附Ａ",
-          "item": "湘南工科大附Ａ.pts 試合22≠表19"
-        },
-        {
-          "team": "川崎橘A",
-          "item": "川崎橘A.played 試合17≠表16"
-        },
-        {
-          "team": "川崎橘A",
-          "item": "川崎橘A.lost 試合9≠表8"
-        },
-        {
-          "team": "川崎橘A",
-          "item": "川崎橘A.gf 試合14≠表11"
-        },
-        {
-          "team": "川崎橘A",
-          "item": "川崎橘A.ga 試合27≠表21"
-        }
-      ]
+      "last_updated": "2026-12-07"
     },
     "kochi": {
       "season": "2026",

@@ -1560,39 +1560,39 @@
         "leagueRank": 9
       },
       {
-        "name": "明秀学園日立高校",
-        "league": "茨城IFAリーグ",
-        "points": 40,
-        "played": 17,
-        "won": 13,
-        "drawn": 1,
-        "lost": 3,
-        "goalsFor": 45,
-        "goalsAgainst": 13,
-        "leagueRank": 1,
-        "rank": 4,
-        "prefectureRank": 4,
-        "aliases": [
-          "明秀日立A",
-          "明秀日立"
-        ]
-      },
-      {
         "id": "ib004",
         "name": "第一学院高校",
         "league": "茨城IFAリーグ",
-        "rank": 5,
-        "points": 39,
-        "played": 17,
-        "won": 12,
+        "rank": 4,
+        "points": 42,
+        "played": 18,
+        "won": 13,
         "drawn": 3,
         "lost": 2,
-        "goalsFor": 46,
-        "goalsAgainst": 19,
-        "prefectureRank": 5,
-        "leagueRank": 2,
+        "goalsFor": 49,
+        "goalsAgainst": 21,
+        "prefectureRank": 4,
+        "leagueRank": 1,
         "aliases": [
           "第一学院A"
+        ]
+      },
+      {
+        "name": "明秀学園日立高校",
+        "league": "茨城IFAリーグ",
+        "points": 40,
+        "played": 18,
+        "won": 13,
+        "drawn": 1,
+        "lost": 4,
+        "goalsFor": 47,
+        "goalsAgainst": 16,
+        "leagueRank": 2,
+        "rank": 5,
+        "prefectureRank": 5,
+        "aliases": [
+          "明秀日立A",
+          "明秀日立"
         ]
       },
       {
@@ -1601,12 +1601,12 @@
         "league": "茨城IFAリーグ",
         "rank": 6,
         "points": 35,
-        "played": 17,
+        "played": 18,
         "won": 10,
         "drawn": 5,
-        "lost": 2,
-        "goalsFor": 27,
-        "goalsAgainst": 15,
+        "lost": 3,
+        "goalsFor": 30,
+        "goalsAgainst": 19,
         "prefectureRank": 6,
         "leagueRank": 3,
         "aliases": [
@@ -1618,13 +1618,13 @@
         "league": "茨城IFAリーグ",
         "rank": 7,
         "prefectureRank": 7,
-        "points": 29,
-        "played": 17,
-        "won": 9,
+        "points": 32,
+        "played": 18,
+        "won": 10,
         "drawn": 2,
         "lost": 6,
-        "goalsFor": 31,
-        "goalsAgainst": 23,
+        "goalsFor": 35,
+        "goalsAgainst": 26,
         "leagueRank": 4,
         "aliases": [
           "水戸啓明A"
@@ -1633,13 +1633,13 @@
       {
         "name": "鹿島学園高校2nd",
         "league": "茨城IFAリーグ",
-        "points": 28,
-        "played": 17,
-        "won": 8,
+        "points": 31,
+        "played": 18,
+        "won": 9,
         "drawn": 4,
         "lost": 5,
-        "goalsFor": 22,
-        "goalsAgainst": 20,
+        "goalsFor": 25,
+        "goalsAgainst": 21,
         "leagueRank": 5,
         "rank": 8,
         "prefectureRank": 8
@@ -1649,13 +1649,13 @@
         "name": "水戸ホーリーホックユース",
         "league": "茨城IFAリーグ",
         "rank": 9,
-        "points": 24,
-        "played": 17,
-        "won": 6,
+        "points": 27,
+        "played": 18,
+        "won": 7,
         "drawn": 6,
         "lost": 5,
-        "goalsFor": 28,
-        "goalsAgainst": 27,
+        "goalsFor": 30,
+        "goalsAgainst": 28,
         "prefectureRank": 9,
         "leagueRank": 6,
         "aliases": [
@@ -1668,12 +1668,12 @@
         "league": "茨城IFAリーグ",
         "rank": 10,
         "points": 21,
-        "played": 17,
+        "played": 18,
         "won": 6,
         "drawn": 3,
-        "lost": 8,
-        "goalsFor": 22,
-        "goalsAgainst": 21,
+        "lost": 9,
+        "goalsFor": 23,
+        "goalsAgainst": 23,
         "prefectureRank": 10,
         "leagueRank": 7,
         "aliases": [
@@ -1704,12 +1704,12 @@
         "rank": 12,
         "prefectureRank": 12,
         "points": 10,
-        "played": 17,
+        "played": 18,
         "won": 3,
         "drawn": 1,
-        "lost": 13,
-        "goalsFor": 13,
-        "goalsAgainst": 38,
+        "lost": 14,
+        "goalsFor": 14,
+        "goalsAgainst": 41,
         "leagueRank": 9,
         "aliases": [
           "水戸葵陵A"
@@ -3405,6 +3405,28 @@
         ]
       },
       {
+        "id": "k011",
+        "name": "湘南工科大学附属高校",
+        "league": "神奈川県K1",
+        "rank": 11,
+        "points": 22,
+        "played": 17,
+        "won": 7,
+        "drawn": 1,
+        "lost": 9,
+        "goalsFor": 32,
+        "goalsAgainst": 36,
+        "goalDiff": -4,
+        "prefectureRank": 11,
+        "leagueRank": 5,
+        "aliases": [
+          "湘南工科大附A",
+          "湘南工科大附高校",
+          "湘南工科大附Ａ",
+          "湘南工大附"
+        ]
+      },
+      {
         "name": "桐蔭学園高校2nd",
         "league": "神奈川県K1",
         "points": 22,
@@ -3414,9 +3436,9 @@
         "lost": 5,
         "goalsFor": 16,
         "goalsAgainst": 22,
-        "leagueRank": 5,
-        "rank": 11,
-        "prefectureRank": 11,
+        "leagueRank": 6,
+        "rank": 12,
+        "prefectureRank": 12,
         "aliases": [
           "桐蔭学園B"
         ]
@@ -3425,7 +3447,7 @@
         "id": "k010",
         "name": "横浜創英高校",
         "league": "神奈川県K1",
-        "rank": 12,
+        "rank": 13,
         "points": 19,
         "played": 17,
         "won": 5,
@@ -3434,32 +3456,10 @@
         "goalsFor": 18,
         "goalsAgainst": 23,
         "goalDiff": -5,
-        "prefectureRank": 12,
-        "leagueRank": 6,
-        "aliases": [
-          "横浜創英A"
-        ]
-      },
-      {
-        "id": "k011",
-        "name": "湘南工科大学附属高校",
-        "league": "神奈川県K1",
-        "rank": 13,
-        "points": 19,
-        "played": 16,
-        "won": 6,
-        "drawn": 1,
-        "lost": 9,
-        "goalsFor": 26,
-        "goalsAgainst": 33,
-        "goalDiff": -7,
         "prefectureRank": 13,
         "leagueRank": 7,
         "aliases": [
-          "湘南工科大附A",
-          "湘南工科大附高校",
-          "湘南工科大附Ａ",
-          "湘南工大附"
+          "横浜創英A"
         ]
       },
       {
@@ -3506,12 +3506,12 @@
         "name": "川崎市立橘高校",
         "league": "神奈川県K1",
         "points": 14,
-        "played": 16,
+        "played": 17,
         "won": 3,
         "drawn": 5,
-        "lost": 8,
-        "goalsFor": 11,
-        "goalsAgainst": 21,
+        "lost": 9,
+        "goalsFor": 14,
+        "goalsAgainst": 27,
         "leagueRank": 10,
         "rank": 16,
         "prefectureRank": 16,
@@ -11319,8 +11319,8 @@
     ]
   },
   "_meta": {
-    "lastUpdated": "2026-12-08 16:43",
+    "lastUpdated": "2026-12-08 17:07",
     "year": 2026,
-    "updatedCount": 0
+    "updatedCount": 38
   }
 }
