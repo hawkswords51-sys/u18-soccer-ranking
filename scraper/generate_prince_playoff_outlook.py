@@ -491,16 +491,17 @@ def region_html(w: World, region: dict, outs: dict) -> str:
                 winners[gid] = win
                 mid = score_html(g) if win else '<br><span class="ppo-vs">vs</span><br>'
                 card = hs + win_badge(g, hp, win) + mid + as_ + win_badge(g, ap, win)
-            rows.append(f'<tr><td>{escape(g["game"])}</td><td>{escape(g["when"])}<br>'
-                        f'<span class="ppo-sub">{escape(g["venue"])}</span></td><td>{card}</td></tr>')
+            venue_html = f'<br><span class="ppo-sub">{escape(g["venue"])}</span>' if g.get("venue") else ""
+            rows.append(f'<tr><td>{escape(g["game"])}</td><td>{escape(g["when"])}{venue_html}</td><td>{card}</td></tr>')
         all_conf = all(outs[p].get("confirmed") for p in region["prefs"])
         any_conf = any(outs[p].get("confirmed") or any(x.get("confirmed") for x in outs[p].get("picked") or [])
                        for p in region["prefs"])
+        has_result = any(g.get("result") for g in br["games"])
         blocked = "".join(blocked_html(outs[p]).replace("<br>", f'<br><span class="ppo-sub">{escape(region["prefs"][p])}</span> ', 1)
                           for p in region["prefs"] if outs[p].get("blocked"))
         if all_conf:
-            conf_msg = "出場チームと結果は公式の発表によります。"
-            col_head = "組み合わせ・結果"
+            conf_msg = "出場チームと結果は公式の発表によります。" if has_result else "出場チームと組み合わせは確定しています。"
+            col_head = "組み合わせ・結果" if has_result else "組み合わせ"
         elif any_conf:
             conf_msg = "確定したチームは公式の発表、未定の枠は県1部の今の順位から入れています。"
             col_head = "組み合わせ（未定の枠は暫定）"
