@@ -3,7 +3,7 @@
   "season": "2026",
   "source": "https://fukuoka-fa-u18.com/order/1/2026/all",
   "sourceName": "福岡県サッカー協会 公式",
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-08",
   "teams": [
     {
       "name": "ギラヴァンツ北九州A",
@@ -26,12 +26,12 @@
       "short": "東福岡B"
     },
     {
-      "name": "筑陽学園",
-      "short": "筑陽学園"
-    },
-    {
       "name": "東海大福岡B",
       "short": "東海大福岡B"
+    },
+    {
+      "name": "筑陽学園",
+      "short": "筑陽学園"
     },
     {
       "name": "希望が丘",
@@ -87,13 +87,13 @@
       "rank": 4,
       "team": "飯塚B",
       "points": 32,
-      "played": 17,
+      "played": 18,
       "won": 10,
       "drawn": 2,
-      "lost": 5,
+      "lost": 6,
       "gf": 39,
-      "ga": 28,
-      "gd": 11
+      "ga": 31,
+      "gd": 8
     },
     {
       "rank": 5,
@@ -109,6 +109,18 @@
     },
     {
       "rank": 6,
+      "team": "東海大福岡B",
+      "points": 24,
+      "played": 18,
+      "won": 7,
+      "drawn": 3,
+      "lost": 8,
+      "gf": 39,
+      "ga": 42,
+      "gd": -3
+    },
+    {
+      "rank": 7,
       "team": "筑陽学園",
       "points": 23,
       "played": 17,
@@ -118,18 +130,6 @@
       "gf": 19,
       "ga": 27,
       "gd": -8
-    },
-    {
-      "rank": 7,
-      "team": "東海大福岡B",
-      "points": 21,
-      "played": 17,
-      "won": 6,
-      "drawn": 3,
-      "lost": 8,
-      "gf": 36,
-      "ga": 42,
-      "gd": -6
     },
     {
       "rank": 8,
@@ -210,21 +210,21 @@
     },
     {
       "md": 0,
-      "date": "2026-11-21",
-      "home": "ギラヴァンツ北九州A",
-      "hs": 4,
-      "as": 0,
-      "away": "筑陽学園",
-      "status": "played",
-      "venue": "三菱ケミカルG"
-    },
-    {
-      "md": 0,
       "date": "2026-05-02",
       "home": "ギラヴァンツ北九州A",
       "hs": 4,
       "as": 0,
       "away": "東海大福岡B",
+      "status": "played",
+      "venue": "三菱ケミカルG"
+    },
+    {
+      "md": 0,
+      "date": "2026-11-21",
+      "home": "ギラヴァンツ北九州A",
+      "hs": 4,
+      "as": 0,
+      "away": "筑陽学園",
       "status": "played",
       "venue": "三菱ケミカルG"
     },
@@ -300,16 +300,6 @@
     },
     {
       "md": 0,
-      "date": "2026-09-27",
-      "home": "アビスパ福岡B",
-      "hs": 4,
-      "as": 1,
-      "away": "筑陽学園",
-      "status": "played",
-      "venue": "福大大濠高校"
-    },
-    {
-      "md": 0,
       "date": "2026-04-04",
       "home": "アビスパ福岡B",
       "hs": 4,
@@ -317,6 +307,16 @@
       "away": "東海大福岡B",
       "status": "played",
       "venue": "東海大福岡G"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-27",
+      "home": "アビスパ福岡B",
+      "hs": 4,
+      "as": 1,
+      "away": "筑陽学園",
+      "status": "played",
+      "venue": "福大大濠高校"
     },
     {
       "md": 0,
@@ -390,21 +390,21 @@
     },
     {
       "md": 0,
-      "date": "2026-05-06",
-      "home": "福大若葉",
-      "hs": 1,
-      "as": 0,
-      "away": "筑陽学園",
-      "status": "played",
-      "venue": "福岡大学"
-    },
-    {
-      "md": 0,
       "date": "2026-09-19",
       "home": "福大若葉",
       "hs": 2,
       "as": 3,
       "away": "東海大福岡B",
+      "status": "played",
+      "venue": "福岡大学"
+    },
+    {
+      "md": 0,
+      "date": "2026-05-06",
+      "home": "福大若葉",
+      "hs": 1,
+      "as": 0,
+      "away": "筑陽学園",
       "status": "played",
       "venue": "福岡大学"
     },
@@ -480,6 +480,16 @@
     },
     {
       "md": 0,
+      "date": "2026-12-05",
+      "home": "飯塚B",
+      "hs": 0,
+      "as": 3,
+      "away": "東海大福岡B",
+      "status": "played",
+      "venue": "東海大福岡G"
+    },
+    {
+      "md": 0,
       "date": "2026-04-26",
       "home": "飯塚B",
       "hs": 0,
@@ -487,15 +497,6 @@
       "away": "筑陽学園",
       "status": "played",
       "venue": "飯塚高校"
-    },
-    {
-      "md": 0,
-      "date": "",
-      "home": "飯塚B",
-      "hs": null,
-      "as": null,
-      "away": "東海大福岡B",
-      "status": "scheduled"
     },
     {
       "md": 0,
@@ -569,15 +570,6 @@
     },
     {
       "md": 0,
-      "date": "",
-      "home": "東福岡B",
-      "hs": null,
-      "as": null,
-      "away": "筑陽学園",
-      "status": "scheduled"
-    },
-    {
-      "md": 0,
       "date": "2026-04-12",
       "home": "東福岡B",
       "hs": 2,
@@ -585,6 +577,15 @@
       "away": "東海大福岡B",
       "status": "played",
       "venue": "東福岡G"
+    },
+    {
+      "md": 0,
+      "date": "",
+      "home": "東福岡B",
+      "hs": null,
+      "as": null,
+      "away": "筑陽学園",
+      "status": "scheduled"
     },
     {
       "md": 0,
@@ -615,96 +616,6 @@
       "away": "福大大濠",
       "status": "played",
       "venue": "東福岡G"
-    },
-    {
-      "md": 0,
-      "date": "2026-06-06",
-      "home": "筑陽学園",
-      "hs": 0,
-      "as": 4,
-      "away": "ギラヴァンツ北九州A",
-      "status": "played",
-      "venue": "福岡フットボールセンターC"
-    },
-    {
-      "md": 0,
-      "date": "2026-05-02",
-      "home": "筑陽学園",
-      "hs": 0,
-      "as": 0,
-      "away": "アビスパ福岡B",
-      "status": "played",
-      "venue": "福岡フットボールセンターD"
-    },
-    {
-      "md": 0,
-      "date": "2026-11-15",
-      "home": "筑陽学園",
-      "hs": 0,
-      "as": 1,
-      "away": "福大若葉",
-      "status": "played",
-      "venue": "福大大濠高校"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-19",
-      "home": "筑陽学園",
-      "hs": 0,
-      "as": 2,
-      "away": "飯塚B",
-      "status": "played",
-      "venue": "福岡フットボールセンターA"
-    },
-    {
-      "md": 0,
-      "date": "2026-11-29",
-      "home": "筑陽学園",
-      "hs": 1,
-      "as": 0,
-      "away": "東福岡B",
-      "status": "played",
-      "venue": "東福岡G"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-12",
-      "home": "筑陽学園",
-      "hs": 2,
-      "as": 0,
-      "away": "東海大福岡B",
-      "status": "played",
-      "venue": "福岡フットボールセンターC"
-    },
-    {
-      "md": 0,
-      "date": "2026-08-29",
-      "home": "筑陽学園",
-      "hs": 0,
-      "as": 2,
-      "away": "希望が丘",
-      "status": "played",
-      "venue": "グローバルアリーナ"
-    },
-    {
-      "md": 0,
-      "date": "2026-09-05",
-      "home": "筑陽学園",
-      "hs": 1,
-      "as": 2,
-      "away": "博多",
-      "status": "played",
-      "venue": "福岡フットボールセンターA"
-    },
-    {
-      "md": 0,
-      "date": "2026-07-11",
-      "home": "筑陽学園",
-      "hs": 3,
-      "as": 2,
-      "away": "福大大濠",
-      "status": "played",
-      "venue": "福大大濠高校"
     },
     {
       "md": 0,
@@ -798,6 +709,96 @@
     },
     {
       "md": 0,
+      "date": "2026-06-06",
+      "home": "筑陽学園",
+      "hs": 0,
+      "as": 4,
+      "away": "ギラヴァンツ北九州A",
+      "status": "played",
+      "venue": "福岡フットボールセンターC"
+    },
+    {
+      "md": 0,
+      "date": "2026-05-02",
+      "home": "筑陽学園",
+      "hs": 0,
+      "as": 0,
+      "away": "アビスパ福岡B",
+      "status": "played",
+      "venue": "福岡フットボールセンターD"
+    },
+    {
+      "md": 0,
+      "date": "2026-11-15",
+      "home": "筑陽学園",
+      "hs": 0,
+      "as": 1,
+      "away": "福大若葉",
+      "status": "played",
+      "venue": "福大大濠高校"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-19",
+      "home": "筑陽学園",
+      "hs": 0,
+      "as": 2,
+      "away": "飯塚B",
+      "status": "played",
+      "venue": "福岡フットボールセンターA"
+    },
+    {
+      "md": 0,
+      "date": "2026-11-29",
+      "home": "筑陽学園",
+      "hs": 1,
+      "as": 0,
+      "away": "東福岡B",
+      "status": "played",
+      "venue": "東福岡G"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-12",
+      "home": "筑陽学園",
+      "hs": 2,
+      "as": 0,
+      "away": "東海大福岡B",
+      "status": "played",
+      "venue": "福岡フットボールセンターC"
+    },
+    {
+      "md": 0,
+      "date": "2026-08-29",
+      "home": "筑陽学園",
+      "hs": 0,
+      "as": 2,
+      "away": "希望が丘",
+      "status": "played",
+      "venue": "グローバルアリーナ"
+    },
+    {
+      "md": 0,
+      "date": "2026-09-05",
+      "home": "筑陽学園",
+      "hs": 1,
+      "as": 2,
+      "away": "博多",
+      "status": "played",
+      "venue": "福岡フットボールセンターA"
+    },
+    {
+      "md": 0,
+      "date": "2026-07-11",
+      "home": "筑陽学園",
+      "hs": 3,
+      "as": 2,
+      "away": "福大大濠",
+      "status": "played",
+      "venue": "福大大濠高校"
+    },
+    {
+      "md": 0,
       "date": "2026-04-26",
       "home": "希望が丘",
       "hs": 1,
@@ -848,21 +849,21 @@
     },
     {
       "md": 0,
-      "date": "2026-06-27",
-      "home": "希望が丘",
-      "hs": 0,
-      "as": 0,
-      "away": "筑陽学園",
-      "status": "played",
-      "venue": "東海大福岡G"
-    },
-    {
-      "md": 0,
       "date": "2026-09-05",
       "home": "希望が丘",
       "hs": 1,
       "as": 0,
       "away": "東海大福岡B",
+      "status": "played",
+      "venue": "東海大福岡G"
+    },
+    {
+      "md": 0,
+      "date": "2026-06-27",
+      "home": "希望が丘",
+      "hs": 0,
+      "as": 0,
+      "away": "筑陽学園",
       "status": "played",
       "venue": "東海大福岡G"
     },
@@ -938,21 +939,21 @@
     },
     {
       "md": 0,
-      "date": "2026-05-09",
-      "home": "博多",
-      "hs": 1,
-      "as": 2,
-      "away": "筑陽学園",
-      "status": "played",
-      "venue": "東海大福岡G"
-    },
-    {
-      "md": 0,
       "date": "2026-05-05",
       "home": "博多",
       "hs": 3,
       "as": 4,
       "away": "東海大福岡B",
+      "status": "played",
+      "venue": "東海大福岡G"
+    },
+    {
+      "md": 0,
+      "date": "2026-05-09",
+      "home": "博多",
+      "hs": 1,
+      "as": 2,
+      "away": "筑陽学園",
       "status": "played",
       "venue": "東海大福岡G"
     },
@@ -1028,21 +1029,21 @@
     },
     {
       "md": 0,
-      "date": "2026-06-21",
-      "home": "福大大濠",
-      "hs": 1,
-      "as": 3,
-      "away": "筑陽学園",
-      "status": "played",
-      "venue": "福大大濠高校"
-    },
-    {
-      "md": 0,
       "date": "2026-11-22",
       "home": "福大大濠",
       "hs": 0,
       "as": 8,
       "away": "東海大福岡B",
+      "status": "played",
+      "venue": "福大大濠高校"
+    },
+    {
+      "md": 0,
+      "date": "2026-06-21",
+      "home": "福大大濠",
+      "hs": 1,
+      "as": 3,
+      "away": "筑陽学園",
       "status": "played",
       "venue": "福大大濠高校"
     },
@@ -1101,12 +1102,12 @@
     {
       "team": "飯塚B",
       "pts": 32,
-      "played": 17,
+      "played": 18,
       "won": 10,
       "drawn": 2,
-      "lost": 5,
+      "lost": 6,
       "gf": 39,
-      "ga": 28
+      "ga": 31
     },
     {
       "team": "東福岡B",
@@ -1119,6 +1120,16 @@
       "ga": 25
     },
     {
+      "team": "東海大福岡B",
+      "pts": 24,
+      "played": 18,
+      "won": 7,
+      "drawn": 3,
+      "lost": 8,
+      "gf": 39,
+      "ga": 42
+    },
+    {
       "team": "筑陽学園",
       "pts": 23,
       "played": 17,
@@ -1127,16 +1138,6 @@
       "lost": 8,
       "gf": 19,
       "ga": 27
-    },
-    {
-      "team": "東海大福岡B",
-      "pts": 21,
-      "played": 17,
-      "won": 6,
-      "drawn": 3,
-      "lost": 8,
-      "gf": 36,
-      "ga": 42
     },
     {
       "team": "希望が丘",
