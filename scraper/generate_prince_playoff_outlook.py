@@ -300,9 +300,10 @@ class World:
         if n_slots is None:
             raise NeedsCheck(f"{pref}: 枠の数が分からない（league_zones.yml にも extra_slots にも無い）")
         st = sorted((data or {}).get("official_standings") or [], key=lambda r: int(r["rank"]))
-        if conf:
+        conf_teams = conf.get("teams", []) if conf else []
+        if conf and all(t is not None for t in conf_teams):
             return {"pref": pref, "slots": n_slots, "confirmed": True, "note": conf.get("note", ""),
-                    "picked": [{"team": t, "notes": []} for t in conf.get("teams", [])], "blocked": []}
+                    "picked": [{"team": t, "notes": [], "confirmed": True} for t in conf_teams], "blocked": []}
         if not st:
             return {"pref": pref, "slots": n_slots, "picked": [], "blocked": [], "nodata": True}
         remaining = {}
@@ -329,10 +330,27 @@ class World:
         if picked and tie_partners:
             names = "・".join(t["team"] for t in tie_partners)
             picked[-1]["notes"].insert(0, f"（{names}と同勝点・公式順位による）")
-        # 条件つきの繰り下げがあれば、押し出されうる側（枠の最後から）にも印を付ける（2026-11-24）
-        for j, b in enumerate(x for x in blocked if x["cond"]):
-            if j < len(picked):
-                picked[-(j + 1)]["notes"].append(f"※{DISPLAY.get(b['team'], b['team'])}が出場になった場合は入れ替わり")
+        # 部分確定（conf_teams に確定チームと null が混在）の枠を上書き（2026-12-08 宮城1位のみ確定など）
+        if conf:
+            for idx, ct in enumerate(conf_teams):
+                if ct is not None:
+                    while len(picked) <= idx:
+                        picked.append({"team": ct, "notes": [], "confirmed": True})
+                    picked[idx] = {"team": ct, "notes": [], "confirmed": True}
+        # 条件つきの繰り下げがあれば、押し出されうる側（未確定の枠の最後から）にも印を付ける（2026-11-24）
+        open_picked = [p for p in picked if not p.get("confirmed")]
+        cond_blocked = [x for x in blocked if x["cond"]]
+        if open_picked and cond_blocked:
+            if len(cond_blocked) <= len(open_picked):
+                for j, b in enumerate(cond_blocked):
+                    open_picked[-(j + 1)]["notes"].append(f"※{DISPLAY.get(b['team'], b['team'])}が出場になった場合は入れ替わり")
+            else:
+                k_keep = len(open_picked) - 1
+                for j in range(k_keep):
+                    b = cond_blocked[j]
+                    open_picked[-(j + 1)]["notes"].append(f"※{DISPLAY.get(b['team'], b['team'])}が出場になった場合は入れ替わり")
+                names = "・".join(DISPLAY.get(b["team"], b["team"]) for b in cond_blocked[k_keep:])
+                open_picked[-1]["notes"].append(f"※{names}が出場になった場合は入れ替わり")
         return {"pref": pref, "slots": n_slots, "picked": picked, "blocked": blocked}
 
 
@@ -441,44 +459,61 @@ def region_html(w: World, region: dict, outs: dict) -> str:
             return f' <span class="ppo-badge">{escape(label)}</span>'
 
         for g in br["games"]:
+            gid = g.get("id", g["game"])
             src = g.get("from")
             if src and all(s_ in winners and winners[s_] for s_ in src):
                 hp, ap = winners[src[0]], winners[src[1]]
                 win = decide(g, hp, ap)
-                winners[g["game"]] = win
+                winners[gid] = win
                 mid = score_html(g) if win else '<br><span class="ppo-vs">vs</span><br>'
                 card = (team_cell(hp) + win_badge(g, hp, win) + mid + team_cell(ap) + win_badge(g, ap, win))
             elif g.get("text"):
-                winners[g["game"]] = None
+                winners[gid] = None
                 card = escape(g["text"])
             else:
                 def side(ref):
+                    if isinstance(ref, dict) and "from" in ref:
+                        wp = winners.get(ref["from"])
+                        if wp is not None:
+                            return team_cell(wp), wp
+                        return f'<span class="ppo-sub">{escape(ref.get("label", ""))}</span>', None
                     pref, k = ref
                     o = outs[pref]
                     nm = region["prefs"][pref]
                     p = o["picked"][k - 1] if len(o["picked"]) >= k else None
-                    badge = '<span class="ppo-badge">確定</span> ' if o.get("confirmed") else ""
+                    badge = '<span class="ppo-badge">確定</span> ' if (o.get("confirmed") or (p and p.get("confirmed"))) else ""
                     label = (f"{nm}{PREF_SUFFIX.get(pref, '県')}{f'第{k}' if style == '第◯代表' else ''}代表"
                              if rep else nm)
                     return (f'<a href="/prefectures/{pref}/">{escape(label)}</a>{"" if rep else f"{k}位"} '
                             + (badge + team_cell(p) if p else '<span class="ppo-sub">未定</span>')), p
                 (hs, hp), (as_, ap) = side(g["home"]), side(g["away"])
                 win = decide(g, hp, ap)
-                winners[g["game"]] = win
+                winners[gid] = win
                 mid = score_html(g) if win else '<br><span class="ppo-vs">vs</span><br>'
                 card = hs + win_badge(g, hp, win) + mid + as_ + win_badge(g, ap, win)
             rows.append(f'<tr><td>{escape(g["game"])}</td><td>{escape(g["when"])}<br>'
                         f'<span class="ppo-sub">{escape(g["venue"])}</span></td><td>{card}</td></tr>')
         all_conf = all(outs[p].get("confirmed") for p in region["prefs"])
+        any_conf = any(outs[p].get("confirmed") or any(x.get("confirmed") for x in outs[p].get("picked") or [])
+                       for p in region["prefs"])
         blocked = "".join(blocked_html(outs[p]).replace("<br>", f'<br><span class="ppo-sub">{escape(region["prefs"][p])}</span> ', 1)
                           for p in region["prefs"] if outs[p].get("blocked"))
+        if all_conf:
+            conf_msg = "出場チームと結果は公式の発表によります。"
+            col_head = "組み合わせ・結果"
+        elif any_conf:
+            conf_msg = "確定したチームは公式の発表、未定の枠は県1部の今の順位から入れています。"
+            col_head = "組み合わせ（未定の枠は暫定）"
+        else:
+            conf_msg = "チーム名だけを県1部の今の順位から入れています。"
+            col_head = "組み合わせ（暫定のチーム名）"
         return (head + f'<p class="ih-note">組み合わせ（試合番号・日時・会場・{"「◯府県第◯代表」" if style == "第◯代表" else "「◯県代表」" if rep else "「◯県◯位」"}）は '
                 f'<a href="{escape(br["source_url"])}" target="_blank" rel="noopener">{escape(br["source_label"])}</a> の発表（'
                 f'{escape(br["venue_note"])}）。'
-                + ("出場チームと結果は公式の発表によります。" if all_conf else "チーム名だけを県1部の今の順位から入れています。")
+                + conf_msg
                 + (escape(br["note"]) if br.get("note") else "") + '</p>'
                 '<div class="ppo-scroll"><table class="ih-history-table ppo-table ppo-bracket"><thead><tr><th>試合</th><th>日時・会場</th>'
-                '<th>' + ("組み合わせ・結果" if all_conf else "組み合わせ（暫定のチーム名）") + '</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>"
+                '<th>' + col_head + '</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>"
                 + (f'<p class="ih-note">{blocked[4:]}</p>' if blocked else ""))
     rows = "".join(pref_row(outs[p], nm) for p, nm in region["prefs"].items())
     return (head + note + '<div class="ppo-scroll"><table class="ih-history-table ppo-table"><thead><tr><th>県</th>'
