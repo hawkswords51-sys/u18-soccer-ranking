@@ -6,6 +6,7 @@ year: 2026
 category: 選手権予選
 status: 終了
 block_brackets: Aブロック, Bブロック
+jfa_labels: 帝京=東京A, 堀越=東京B
 sources:
   - https://koko-soccer.com/score/4529
   - https://koko-soccer.com/score/4460

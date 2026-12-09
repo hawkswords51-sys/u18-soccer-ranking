@@ -379,6 +379,14 @@ def analyze(slug):
             reps.append((label, w if w else "確認中"))
             a, b, _, score = r["played"][0]
             final_matches.append((label, a, b, w, score, r["dates"]))
+    # [2026-12-09] 東京の代表欄は JFA の呼び方（東京A／東京B）で出す。都の予選の「A/Bブロック」と
+    #   JFA の「東京A/B」は一致しない（2026年度：堀越＝予選Aブロック優勝だが JFA では東京B）。
+    #   md の frontmatter `jfa_labels: 帝京=東京A, 堀越=東京B` で校名ごとに指定し、A→B の順に並べる。
+    #   チームページのバッジ用 final_matches は予選の見出しのまま（県予選の事実なので変えない）。
+    jfa = dict(p.split("=", 1) for p in (s.strip() for s in meta.get("jfa_labels", "").split(",")) if "=" in p)
+    if jfa:
+        jfa = {k.strip(): v.strip() for k, v in jfa.items()}
+        reps = sorted(((jfa.get(w, lb), w) for lb, w in reps), key=lambda x: x[0])
     played_rounds = [r for r in rounds if r["played"]]
     n_played = sum(len(r["played"]) for r in rounds)
     latest = None
@@ -1015,7 +1023,8 @@ def update_prefs(html, drawn=False):
             for lb, w in all_info[slug]["reps"]:
                 if w and w != "確認中":
                     n_reps += 1
-                    rep_list.append(f"{name}{lb}・{w}" if lb else f"{name}・{w}")
+                    lb_txt = lb if lb.startswith(name) else f"{name}{lb}"  # JFA表記「東京A」は県名入り
+                    rep_list.append(f"{lb_txt}・{w}" if lb else f"{name}・{w}")
     n_started = sum(1 for i in all_info.values() if i["n_played"] > 0)
     if n_reps > TOTAL_REPS:
         print(f"[要確認] 選手権2026: 代表が{n_reps}校と48を超えた。要約・47県一覧は書き換えない。")
