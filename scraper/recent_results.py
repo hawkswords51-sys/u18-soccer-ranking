@@ -341,9 +341,25 @@ def render_recent_results_html(slug: str, label: str = "", link_fn=None) -> str:
                 "        </ul>",
             ]
     else:
-        html.append(
-            '        <p class="rr-done">全日程が終了しました。最終順位は下の順位表をご覧ください。</p>'
-        )
+        # [2026-12-10] 「次節が無い」だけでは全日程終了と言えない。最終節そのものが延期になると
+        #   その節が「直近節」になり次節が無くなる（プリンス九州2部 第18節 12/6 の4試合が悪天候で延期）。
+        #   リーグ全体に未実施の試合が残っていれば「全日程終了」は出さない。
+        #   日付が今日以降の未実施試合があれば「残り」、無ければ（過去日付・日付なし）振替日未定とみなす。
+        left = [m for m in data.get("matches", []) if not _is_played(m)]
+        if left:
+            from jst import today as _jst_today
+            t = _jst_today().isoformat()
+            has_future = any(str(m.get("date") or "") >= t for m in left)
+            if has_future:
+                msg = f"未実施の試合が残っています（あと{len(left)}試合）。順位は全試合の終了後に確定します。"
+            else:
+                msg = (f"延期などで未実施の試合が{len(left)}試合残っています（日程未定）。"
+                       "順位は残りの試合の終了後に確定します。")
+            html.append(f'        <p class="rr-done">{msg}</p>')
+        else:
+            html.append(
+                '        <p class="rr-done">全日程が終了しました。最終順位は下の順位表をご覧ください。</p>'
+            )
 
     src = data.get("source", "")
     last_updated = data.get("lastUpdated", "")
