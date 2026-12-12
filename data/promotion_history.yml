@@ -35,7 +35,7 @@ seasons:
   - id: "2026-2027"
     label: "2026年 → 2027年"
     status: in_progress
-    as_of: "2026-12-11"
+    as_of: "2026-12-12"
     playoff:
       name: "高円宮杯 JFA U-18サッカープレミアリーグ 2026 プレーオフ"
       dates: "2026年12月11日（金）・13日（日）／広島"
@@ -75,6 +75,7 @@ seasons:
           final: { home: "聖和学園", home_slot: "東北2", away: "静岡学園", away_slot: "東海1", date: "12/13(日)", time: "11:00", venue: "ホットスタッフ" }
     decided:           # もう決まったこと（確かめられたものだけ）
       - { text: "プレミア参入戦 1回戦（12月11日）：市立船橋・北海道コンサドーレ札幌U-18（A）、V・ファーレン長崎U-18・山梨学院高等学校（B）、セレッソ大阪U-18・尚志（C）、聖和学園・静岡学園（D）の8チームが2回戦へ", kind: info }
+      - { text: "プリンス東海参入戦 1回戦（12月12日）：FC岐阜・豊川（A）、飛龍・美濃加茂（B）が昇格決定戦（12月13日）へ", kind: info }
       - { text: "1回戦敗退でプリンス残留が確定（8チーム）：岡山学芸館・立正大淞南（中国＝2チームとも残留）、星稜（北信越1部）、愛媛FC U-18（四国）、ジェフユナイテッド千葉U-18（関東1部）、清水エスパルスユース（東海）、京都サンガF.C.（関西1部）、鹿児島城西（九州1部）", kind: stay }
       - { text: "ジュビロ磐田U-18・ファジアーノ岡山U-18：プレミアWESTの下位2チームが確定し、ジュビロ磐田U-18はプリンス東海、ファジアーノ岡山U-18はプリンス中国へ降格", kind: down }
       - { text: "新潟明訓2nd・市立長野：北信越の参入戦を勝ち、プリンス北信越2部へ昇格（11月23日）", kind: new }
@@ -113,6 +114,18 @@ seasons:
             matches:
               - { home: "新潟明訓2nd", home_slot: "新潟2位", score: "3-2", away: "松商学園", away_slot: "長野1位", winner: home }
               - { home: "市立長野", home_slot: "長野2位", score: "1-1", pk: "3-1", away: "上越2nd", away_slot: "新潟1位", winner: home }
+      - region: 東海
+        dates: "2026年12月12日（土）・13日（日）"
+        source_name: "ジュニアサッカーNEWS（参照：東海サッカー協会）"
+        source: "https://www.juniorsoccer-news.com/post-1980403"
+        note: "昇格決定戦は12月13日（FC岐阜 vs 豊川、飛龍 vs 美濃加茂）。勝者2チームがプリンス東海へ昇格。"
+        rounds:
+          - name: "1回戦（12/12）"
+            matches:
+              - { home: "FC岐阜", home_slot: "岐阜1位", score: "2-0", away: "常葉大橘", away_slot: "静岡2位", winner: home }
+              - { home: "海星", home_slot: "三重1位", score: "2-4", away: "豊川", away_slot: "愛知2位", winner: away }
+              - { home: "飛龍", home_slot: "静岡1位", score: "3-1", away: "宇治山田商", away_slot: "三重2位", winner: home }
+              - { home: "名古屋", home_slot: "愛知1位", score: "1-3", away: "美濃加茂", away_slot: "岐阜2位", winner: away }
     leagues: []
   - id: "2025-2026"
     label: "2025年 → 2026年"
