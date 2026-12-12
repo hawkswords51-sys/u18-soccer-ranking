@@ -27,6 +27,7 @@ import yaml
 from pathlib import Path
 from datetime import datetime as _dt, timedelta as _td, timezone as _tz
 from scorer_table import render_scorer_ranking_html
+from ad_unit import render_ad_block
 
 
 class _JSTDate:
@@ -1361,7 +1362,7 @@ def main():
         {rounds_html}
       </section>
 
-      <section class="lp-section">
+{render_ad_block(indent="      ")}      <section class="lp-section">
         <h2><i class="fas fa-circle-question"></i> よくある質問</h2>
         {faq_html}
       </section>

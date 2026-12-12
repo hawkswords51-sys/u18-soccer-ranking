@@ -32,6 +32,7 @@ from scorer_table import SCORER_RULE_NOTE, render_scorer_ranking_html
 from prefecture_intro import render_prefecture_intro_html, render_ranking_method_html
 import generate_jyouth_page as _bracket  # トーナメント表(SVG)描画を再利用
 from pref_order import league_category, pref_sort_key  # 県内総合順位の並べ替えルール（正本）
+from ad_unit import render_ad_block
 
 class _JSTDate:
     """GitHubのサーバーは世界標準時のため、日本時間の「今日」を返す"""
@@ -2332,6 +2333,7 @@ __TEAM_ROWS__
         </table>
       </div>
 __RANKING_METHOD__
+__AD_SLOT_1__
 __PREF_RECENT_RESULTS__
 __PREF_CROSS_TABLE__
 __PREF_SCORER_RANKING__
@@ -2368,6 +2370,7 @@ __PREFECTURE_INTRO__
 </section>
 
       <!-- ★ FAQ セクション (Phase 9-A ステップ2 で追加) -->
+__AD_SLOT_2__
       <section class="lp-section lp-faq">
         <h2><i class="fas fa-question-circle"></i> よくある質問</h2>
 __FAQ_HTML__
@@ -2901,6 +2904,8 @@ def generate_page(pref, all_prefs):
         .replace("__PRINCE_PREFS_HTML__", prince_prefs_html)
         .replace("__ALL_PREFS_HTML__", all_prefs_html)
         .replace("__LEAGUE_LINKS_HTML__", league_links_html)
+        .replace("__AD_SLOT_1__", render_ad_block(indent="      "))
+        .replace("__AD_SLOT_2__", render_ad_block(indent="      "))
     )
 
 def update_sitemap(all_prefs):

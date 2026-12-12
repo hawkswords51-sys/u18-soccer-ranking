@@ -19,6 +19,7 @@ from html import escape as html_escape
 from pathlib import Path
 
 import pro_signings as ps
+from ad_unit import render_ad_block
 
 BASE_DIR = Path(__file__).parent.parent
 OUTPUT_DIR = BASE_DIR / "pro-signings"
@@ -243,6 +244,7 @@ __SCHEMA__
     </section>
     <p lang="en" style="font-size:0.9rem;margin:12px 0;">🌐 English: <a href="/en/pro-signings/">Pro signings in English</a></p>
     __SECTIONS__
+__AD_SLOT__
     <section class="ps-cat-sec">
       <h2><i class="fas fa-circle-info"></i> 「内定」と「プロ契約済み」はどう違うのか</h2>
       <p style="line-height:1.9;margin:0 0 12px;">
@@ -343,6 +345,7 @@ def main() -> int:
             .replace("__SCHEMA__", build_schema(data))
             .replace("__AI_SUMMARY__", build_ai_summary(data))
             .replace("__SECTIONS__", sections)
+            .replace("__AD_SLOT__", render_ad_block(indent="    "))
             .replace("__SEASON__", html_escape(season))
             .replace("__SOURCE_HUB__", html_escape(str(data.get("source_hub", ""))))
             .replace("__SOURCE_ASOF__", html_escape(str(data.get("source_asof", ""))))

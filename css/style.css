@@ -6176,3 +6176,25 @@ tr.zone-row > td:first-child {
 .tournament-prelim {
     margin-top: 4px;
 }
+
+/* === 手動配置ディスプレイ広告（セクション区切り専用／2026-12-12） ===
+   自動広告のページ内フォーマットをオフにし、表やリストを分断しない区切りだけに配置。
+   ※ポリシー遵守のため display:none 等で広告を隠さないこと。 */
+.ad-slot-box {
+    margin: 28px auto;
+    padding: 10px 0 12px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+}
+.ad-slot-box__label {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    margin: 0 0 8px;
+    text-align: center;
+    line-height: 1.2;
+}
+

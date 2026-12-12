@@ -33,6 +33,7 @@ import re
 from pathlib import Path
 from datetime import date, datetime
 from jst import today as _jst_today, now as _jst_now
+from ad_unit import render_ad_block
 # ⚠️ 他の generate_*.py と違い、ここでは date を JSTシムに差し替えないこと。
 #    format_date() / _to_dt() が isinstance(d, (date, datetime)) で型判定しており、
 #    差し替えると判定が外れて日付が「2026年9月3日」→「2026-09-03」に退行する。
@@ -271,6 +272,7 @@ __TAGS_HTML__
         <div class="blog-article__body">
 __AI_SUMMARY__
 __TOC_HTML__
+__AD_SLOT_1__
 __ARTICLE_BODY__
 __FAQ_HTML__
         </div>
@@ -295,6 +297,7 @@ __AUTHOR_BOX__
         </footer>
       </article>
 
+__AD_SLOT_2__
       <!-- 関連記事 -->
       <section class="lp-section">
         <h2><i class="fas fa-newspaper"></i> 同じカテゴリの最新記事</h2>
@@ -707,6 +710,8 @@ def generate_article_page(article, all_articles):
         .replace("__RELATED_HTML__", related_html)
         .replace("__CANONICAL_URL_ENC__", url_encode(canonical))
         .replace("__TITLE_URL_ENC__", url_encode(title))
+        .replace("__AD_SLOT_1__", render_ad_block(indent="          "))
+        .replace("__AD_SLOT_2__", render_ad_block(indent="      "))
     )
 
 

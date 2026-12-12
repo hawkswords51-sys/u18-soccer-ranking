@@ -29,6 +29,7 @@ from home_pickup import update_home_pickup
 from scorer_table import render_scorer_ranking_html
 from league_zones import resolve_zones, zone_row_attrs, render_zone_legend_html
 from pref_order import league_category  # プレミア/プリンス/県リーグの分類（正本）
+from ad_unit import render_ad_block
 from league_contents import (
     TACTICAL_PREMIER_EAST, WATCHING_PREMIER_EAST,
     TACTICAL_PREMIER_WEST, WATCHING_PREMIER_WEST,
@@ -1384,6 +1385,7 @@ __TEAM_ROWS__
         </table>
       </div>
 __ZONE_LEGEND__
+__AD_SLOT_1__
       __CROSS_TABLE__
       __SCORER_RANKING__
       __LEAGUE_STATS__
@@ -1422,6 +1424,7 @@ __PAST_CHAMPIONS_SECTION__
 
 __LEAGUE_CHRONICLE_SECTION__
 
+__AD_SLOT_2__
       <section class="lp-section lp-faq">
         <h2><i class="fas fa-question-circle"></i> よくある質問</h2>
 __FAQ_HTML__
@@ -1792,6 +1795,8 @@ def generate_league_page(league_name, slug, label, category, description, season
         .replace("__PROFILE_NOTICE__", profile_notice)
         .replace("__TACTICAL_POINTS__", tactical_points) 
         .replace("__WATCHING_POINTS__", watching_points)
+        .replace("__AD_SLOT_1__", render_ad_block(indent="      "))
+        .replace("__AD_SLOT_2__", render_ad_block(indent="      "))
     )
 
 def render_premier_final_card(final):

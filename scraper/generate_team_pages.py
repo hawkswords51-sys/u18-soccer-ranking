@@ -32,6 +32,7 @@ import team_season as ts  # シーズンデータ3欄（jfa_team を書いたチ
 import senshuken_badge as sb  # 選手権 都道府県代表バッジ（2026-10-28・代表に決まったチームだけ）
 import team_history as th  # 年度別の成績（A-1・2026-11-13。TEAM_HISTORY_ENABLED で表示）
 import reverse_links as rl  # 【試作 2026-11-23】卒業生のプロ内定・U-16への逆リンク
+from ad_unit import render_ad_block
 
 
 # =========================================================================
@@ -722,12 +723,13 @@ def render_team_page(profile: dict, badge_map: dict | None = None,
         season_html += th.render_history_html(meta, BASE_DIR)
     # 【試作 2026-11-23】逆リンク（卒業生のプロ内定・U-16）。該当が無いチームは空文字で無変更
     season_html += rl.render_reverse_links_html(meta, BASE_DIR)
-    if season_html:
-        anchor = "<h2>関連リンク</h2>"
-        if anchor in body_html:
-            body_html = body_html.replace(anchor, season_html + anchor, 1)
-        else:
-            body_html += season_html
+    # 手動配置ディスプレイ広告（関連リンクの直前、無ければ本文末尾に1か所）
+    ad_html = render_ad_block(indent="      ")
+    anchor = "<h2>関連リンク</h2>"
+    if anchor in body_html:
+        body_html = body_html.replace(anchor, season_html + ad_html + anchor, 1)
+    else:
+        body_html += season_html + ad_html
 
     if meta.get("id") in TEAM_COMPACT_TITLE_IDS:
         title = f"{meta.get('name', '')}サッカー部｜{TEAM_TITLE_SEASON} 順位・登録メンバー・OB"

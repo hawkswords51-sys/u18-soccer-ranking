@@ -18,6 +18,7 @@ from html import escape as html_escape
 from pathlib import Path
 
 import national_team as nt
+from ad_unit import render_ad_block
 
 BASE_DIR = Path(__file__).parent.parent
 OUTPUT_DIR = BASE_DIR / "national-team"
@@ -343,6 +344,7 @@ __SCHEMA__
     <p lang="en" style="font-size:0.9rem;margin:12px 0;">🌐 English: <a href="/en/national-team/">Japan national team call-ups in English</a></p>
     <div class="nt-jump">__JUMP__</div>
     __SECTIONS__
+__AD_SLOT__
     <section class="nt-cat">
       <h2><i class="fas fa-circle-info"></i> 年代別日本代表の仕組みと、このページの見方</h2>
       <p style="line-height:1.9;margin:0 0 12px;">
@@ -421,6 +423,7 @@ def main() -> int:
             .replace("__AI_SUMMARY__", build_ai_summary(data))
             .replace("__JUMP__", jump)
             .replace("__SECTIONS__", sections)
+            .replace("__AD_SLOT__", render_ad_block(indent="    "))
             .replace("__UPDATED__", html_escape(str(data.get("updated", "")))))
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
