@@ -3,7 +3,7 @@
   "season": "2026",
   "source": "https://kumamoto-fa.net/league/competition/gamelist/?id=1006",
   "sourceName": "熊本県サッカー協会 公式",
-  "lastUpdated": "2026-12-06",
+  "lastUpdated": "2026-12-14",
   "teams": [
     {
       "name": "熊本商業",
@@ -50,37 +50,37 @@
     {
       "rank": 1,
       "team": "熊本商業",
-      "points": 45,
-      "played": 17,
-      "won": 15,
+      "points": 48,
+      "played": 18,
+      "won": 16,
       "drawn": 0,
       "lost": 2,
-      "gf": 43,
+      "gf": 53,
       "ga": 12,
-      "gd": 31
+      "gd": 41
     },
     {
       "rank": 2,
       "team": "秀岳館",
-      "points": 32,
-      "played": 16,
-      "won": 10,
+      "points": 38,
+      "played": 18,
+      "won": 12,
       "drawn": 2,
       "lost": 4,
-      "gf": 39,
+      "gf": 46,
       "ga": 15,
-      "gd": 24
+      "gd": 31
     },
     {
       "rank": 3,
       "team": "熊本国府",
-      "points": 32,
-      "played": 17,
+      "points": 33,
+      "played": 18,
       "won": 9,
-      "drawn": 5,
+      "drawn": 6,
       "lost": 3,
-      "gf": 45,
-      "ga": 22,
+      "gf": 46,
+      "ga": 23,
       "gd": 23
     },
     {
@@ -98,74 +98,74 @@
     {
       "rank": 5,
       "team": "慶誠",
-      "points": 28,
-      "played": 16,
+      "points": 29,
+      "played": 18,
       "won": 9,
-      "drawn": 1,
-      "lost": 6,
-      "gf": 50,
-      "ga": 29,
-      "gd": 21
+      "drawn": 2,
+      "lost": 7,
+      "gf": 51,
+      "ga": 32,
+      "gd": 19
     },
     {
       "rank": 6,
       "team": "ルーテル",
+      "points": 26,
+      "played": 18,
+      "won": 8,
+      "drawn": 2,
+      "lost": 8,
+      "gf": 41,
+      "ga": 19,
+      "gd": 22
+    },
+    {
+      "rank": 7,
+      "team": "学園大付",
+      "points": 24,
+      "played": 18,
+      "won": 8,
+      "drawn": 0,
+      "lost": 10,
+      "gf": 38,
+      "ga": 43,
+      "gd": -5
+    },
+    {
+      "rank": 8,
+      "team": "ロアッソ2nd",
       "points": 23,
       "played": 17,
       "won": 7,
       "drawn": 2,
       "lost": 8,
-      "gf": 38,
-      "ga": 19,
-      "gd": 19
-    },
-    {
-      "rank": 7,
-      "team": "ロアッソ2nd",
-      "points": 23,
-      "played": 16,
-      "won": 7,
-      "drawn": 2,
-      "lost": 7,
-      "gf": 31,
-      "ga": 22,
-      "gd": 9
-    },
-    {
-      "rank": 8,
-      "team": "学園大付",
-      "points": 21,
-      "played": 16,
-      "won": 7,
-      "drawn": 0,
-      "lost": 9,
-      "gf": 35,
-      "ga": 37,
-      "gd": -2
+      "gf": 32,
+      "ga": 25,
+      "gd": 7
     },
     {
       "rank": 9,
       "team": "城北",
       "points": 5,
-      "played": 17,
+      "played": 18,
       "won": 1,
       "drawn": 2,
-      "lost": 14,
+      "lost": 15,
       "gf": 17,
-      "ga": 68,
-      "gd": -51
+      "ga": 78,
+      "gd": -61
     },
     {
       "rank": 10,
       "team": "文徳",
       "points": 2,
-      "played": 17,
+      "played": 18,
       "won": 0,
       "drawn": 2,
-      "lost": 15,
+      "lost": 16,
       "gf": 7,
-      "ga": 90,
-      "gd": -83
+      "ga": 93,
+      "gd": -86
     }
   ],
   "matches": [
@@ -321,12 +321,13 @@
     },
     {
       "md": 0,
-      "date": "",
+      "date": "2026-12-13",
       "home": "秀岳館",
-      "hs": null,
-      "as": null,
+      "hs": 5,
+      "as": 0,
       "away": "学園大付",
-      "status": "scheduled"
+      "status": "played",
+      "venue": "秀岳館人工芝G"
     },
     {
       "md": 17,
@@ -539,21 +540,23 @@
     },
     {
       "md": 0,
-      "date": "",
+      "date": "2026-12-06",
       "home": "慶誠",
-      "hs": null,
-      "as": null,
+      "hs": 0,
+      "as": 2,
       "away": "秀岳館",
-      "status": "scheduled"
+      "status": "played",
+      "venue": "秀岳館グラウンド"
     },
     {
       "md": 0,
-      "date": "",
+      "date": "2026-12-12",
       "home": "慶誠",
-      "hs": null,
-      "as": null,
+      "hs": 1,
+      "as": 1,
       "away": "熊本国府",
-      "status": "scheduled"
+      "status": "played",
+      "venue": "緑川天然"
     },
     {
       "md": 1,
@@ -857,12 +860,13 @@
     },
     {
       "md": 0,
-      "date": "",
+      "date": "2026-12-06",
       "home": "学園大付",
-      "hs": null,
-      "as": null,
+      "hs": 3,
+      "as": 1,
       "away": "ロアッソ2nd",
-      "status": "scheduled"
+      "status": "played",
+      "venue": "運動公園スポーツ広場"
     },
     {
       "md": 4,
@@ -886,12 +890,13 @@
     },
     {
       "md": 0,
-      "date": "",
+      "date": "2026-12-12",
       "home": "城北",
-      "hs": null,
-      "as": null,
+      "hs": 0,
+      "as": 10,
       "away": "熊本商業",
-      "status": "scheduled"
+      "status": "played",
+      "venue": "スポーツ広場"
     },
     {
       "md": 8,
@@ -1025,12 +1030,13 @@
     },
     {
       "md": 0,
-      "date": "",
+      "date": "2026-12-13",
       "home": "文徳",
-      "hs": null,
-      "as": null,
+      "hs": 0,
+      "as": 3,
       "away": "ルーテル",
-      "status": "scheduled"
+      "status": "played",
+      "venue": "野々島G"
     },
     {
       "md": 13,
@@ -1066,33 +1072,33 @@
   "source_standings": [
     {
       "team": "熊本商業",
-      "played": 17,
-      "pts": 45,
-      "won": 15,
+      "played": 18,
+      "pts": 48,
+      "won": 16,
       "drawn": 0,
       "lost": 2,
-      "gf": 43,
+      "gf": 53,
       "ga": 12
     },
     {
       "team": "秀岳館",
-      "played": 16,
-      "pts": 32,
-      "won": 10,
+      "played": 18,
+      "pts": 38,
+      "won": 12,
       "drawn": 2,
       "lost": 4,
-      "gf": 39,
+      "gf": 46,
       "ga": 15
     },
     {
       "team": "熊本国府",
-      "played": 17,
-      "pts": 32,
+      "played": 18,
+      "pts": 33,
       "won": 9,
-      "drawn": 5,
+      "drawn": 6,
       "lost": 3,
-      "gf": 45,
-      "ga": 22
+      "gf": 46,
+      "ga": 23
     },
     {
       "team": "東海星翔2nd",
@@ -1106,63 +1112,63 @@
     },
     {
       "team": "慶誠",
-      "played": 16,
-      "pts": 28,
+      "played": 18,
+      "pts": 29,
       "won": 9,
-      "drawn": 1,
-      "lost": 6,
-      "gf": 50,
-      "ga": 29
+      "drawn": 2,
+      "lost": 7,
+      "gf": 51,
+      "ga": 32
     },
     {
       "team": "ルーテル",
+      "played": 18,
+      "pts": 26,
+      "won": 8,
+      "drawn": 2,
+      "lost": 8,
+      "gf": 41,
+      "ga": 19
+    },
+    {
+      "team": "学園大付",
+      "played": 18,
+      "pts": 24,
+      "won": 8,
+      "drawn": 0,
+      "lost": 10,
+      "gf": 38,
+      "ga": 43
+    },
+    {
+      "team": "ロアッソ2nd",
       "played": 17,
       "pts": 23,
       "won": 7,
       "drawn": 2,
       "lost": 8,
-      "gf": 38,
-      "ga": 19
-    },
-    {
-      "team": "ロアッソ2nd",
-      "played": 16,
-      "pts": 23,
-      "won": 7,
-      "drawn": 2,
-      "lost": 7,
-      "gf": 31,
-      "ga": 22
-    },
-    {
-      "team": "学園大付",
-      "played": 16,
-      "pts": 21,
-      "won": 7,
-      "drawn": 0,
-      "lost": 9,
-      "gf": 35,
-      "ga": 37
+      "gf": 32,
+      "ga": 25
     },
     {
       "team": "城北",
-      "played": 17,
+      "played": 18,
       "pts": 5,
       "won": 1,
       "drawn": 2,
-      "lost": 14,
+      "lost": 15,
       "gf": 17,
-      "ga": 68
+      "ga": 78
     },
     {
       "team": "文徳",
-      "played": 17,
+      "played": 18,
       "pts": 2,
       "won": 0,
       "drawn": 2,
-      "lost": 15,
+      "lost": 16,
       "gf": 7,
-      "ga": 90
+      "ga": 93
     }
   ]
 }
