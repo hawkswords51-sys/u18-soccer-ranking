@@ -213,10 +213,11 @@ leagues:
         type: playoff
         label: "プレミアリーグ参入戦 出場圏"
         confidence: confirmed
-      - ranks: [9, 10]
+      # 2026-12-13確定：V・ファーレン長崎U-18のプレミア昇格・九州勢降格なしにより要項9条③で降格1枠（10位のみ）。9位FC琉球U-18は1部残留
+      - ranks: [10]
         type: relegation
         label: "九州2部へ降格"
-        confidence: standard
+        confidence: confirmed
 
   prince-kyushu-2:
     source: "プリンスリーグ九州 公式 大会要項"
@@ -226,10 +227,11 @@ leagues:
         type: promotion
         label: "九州1部へ昇格"
         confidence: confirmed
-      - ranks: [9, 10]
+      # 2026-12-13確定：要項9条③により降格1枠（10位のみ）。9位鹿児島は2部残留
+      - ranks: [10]
         type: relegation
         label: "県FAリーグへ降格"
-        confidence: standard
+        confidence: confirmed
 
   # ==========================================================
   # 都道府県リーグ1部 → 地域プリンスリーグ参入戦の出場圏
