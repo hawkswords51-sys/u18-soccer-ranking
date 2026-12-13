@@ -2,7 +2,7 @@
   "league": "高円宮杯 JFA U-18 サッカーリーグ 2026 神奈川 K1（神奈川県1部）",
   "season": "2026",
   "source": "https://www.kanagawa-fa.gr.jp/cms/u18-league/2026/div1/",
-  "lastUpdated": "2026-12-12",
+  "lastUpdated": "2026-12-13",
   "teams": [
     {
       "name": "湘南ベルマーレA",
@@ -37,50 +37,50 @@
       "short": "相洋A"
     },
     {
-      "name": "日大藤沢B",
-      "short": "日大藤沢B"
-    },
-    {
       "name": "川崎橘A",
       "short": "川崎橘A"
+    },
+    {
+      "name": "日大藤沢B",
+      "short": "日大藤沢B"
     }
   ],
   "official_standings": [
     {
       "rank": 1,
       "team": "湘南ベルマーレA",
-      "points": 44,
-      "played": 17,
-      "won": 14,
+      "points": 47,
+      "played": 18,
+      "won": 15,
       "drawn": 2,
       "lost": 1,
-      "gf": 41,
-      "ga": 7,
-      "gd": 34
+      "gf": 43,
+      "ga": 8,
+      "gd": 35
     },
     {
       "rank": 2,
       "team": "東海大相模A",
       "points": 35,
-      "played": 17,
+      "played": 18,
       "won": 11,
       "drawn": 2,
-      "lost": 4,
-      "gf": 37,
-      "ga": 24,
-      "gd": 13
+      "lost": 5,
+      "gf": 40,
+      "ga": 28,
+      "gd": 12
     },
     {
       "rank": 3,
       "team": "法政二A",
       "points": 26,
-      "played": 17,
+      "played": 18,
       "won": 7,
       "drawn": 5,
-      "lost": 5,
-      "gf": 23,
-      "ga": 18,
-      "gd": 5
+      "lost": 6,
+      "gf": 24,
+      "ga": 20,
+      "gd": 4
     },
     {
       "rank": 4,
@@ -121,29 +121,41 @@
     {
       "rank": 7,
       "team": "横浜創英A",
-      "points": 19,
-      "played": 17,
+      "points": 20,
+      "played": 18,
       "won": 5,
-      "drawn": 4,
+      "drawn": 5,
       "lost": 8,
-      "gf": 18,
-      "ga": 23,
+      "gf": 19,
+      "ga": 24,
       "gd": -5
     },
     {
       "rank": 8,
       "team": "相洋A",
-      "points": 16,
-      "played": 17,
+      "points": 17,
+      "played": 18,
       "won": 5,
-      "drawn": 1,
+      "drawn": 2,
       "lost": 11,
-      "gf": 21,
-      "ga": 28,
+      "gf": 22,
+      "ga": 29,
       "gd": -7
     },
     {
       "rank": 9,
+      "team": "川崎橘A",
+      "points": 17,
+      "played": 18,
+      "won": 4,
+      "drawn": 5,
+      "lost": 9,
+      "gf": 18,
+      "ga": 30,
+      "gd": -12
+    },
+    {
+      "rank": 10,
       "team": "日大藤沢B",
       "points": 15,
       "played": 17,
@@ -153,18 +165,6 @@
       "gf": 15,
       "ga": 30,
       "gd": -15
-    },
-    {
-      "rank": 10,
-      "team": "川崎橘A",
-      "points": 14,
-      "played": 17,
-      "won": 3,
-      "drawn": 5,
-      "lost": 9,
-      "gf": 14,
-      "ga": 27,
-      "gd": -13
     }
   ],
   "matches": [
@@ -232,21 +232,21 @@
       "status": "played"
     },
     {
-      "md": 1,
-      "date": "2026-03-07",
-      "home": "湘南ベルマーレA",
-      "hs": 5,
-      "as": 2,
-      "away": "日大藤沢B",
-      "status": "played"
-    },
-    {
       "md": 2,
       "date": "2026-03-15",
       "home": "湘南ベルマーレA",
       "hs": 5,
       "as": 1,
       "away": "川崎橘A",
+      "status": "played"
+    },
+    {
+      "md": 1,
+      "date": "2026-03-07",
+      "home": "湘南ベルマーレA",
+      "hs": 5,
+      "as": 2,
+      "away": "日大藤沢B",
       "status": "played"
     },
     {
@@ -313,15 +313,6 @@
       "status": "played"
     },
     {
-      "md": 6,
-      "date": "2026-04-25",
-      "home": "東海大相模A",
-      "hs": 4,
-      "as": 1,
-      "away": "日大藤沢B",
-      "status": "played"
-    },
-    {
       "md": 9,
       "date": "2026-06-21",
       "home": "東海大相模A",
@@ -331,13 +322,22 @@
       "status": "played"
     },
     {
-      "md": 0,
-      "date": "",
-      "home": "法政二A",
-      "hs": null,
-      "as": null,
-      "away": "湘南ベルマーレA",
-      "status": "scheduled"
+      "md": 6,
+      "date": "2026-04-25",
+      "home": "東海大相模A",
+      "hs": 4,
+      "as": 1,
+      "away": "日大藤沢B",
+      "status": "played"
+    },
+    {
+      "md": 18,
+      "date": "2026-12-12",
+      "home": "湘南ベルマーレA",
+      "hs": 2,
+      "as": 1,
+      "away": "法政二A",
+      "status": "played"
     },
     {
       "md": 7,
@@ -394,21 +394,21 @@
       "status": "played"
     },
     {
-      "md": 8,
-      "date": "2026-05-17",
-      "home": "法政二A",
-      "hs": 2,
-      "as": 0,
-      "away": "日大藤沢B",
-      "status": "played"
-    },
-    {
       "md": 1,
       "date": "2026-03-07",
       "home": "法政二A",
       "hs": 0,
       "as": 0,
       "away": "川崎橘A",
+      "status": "played"
+    },
+    {
+      "md": 8,
+      "date": "2026-05-17",
+      "home": "法政二A",
+      "hs": 2,
+      "as": 0,
+      "away": "日大藤沢B",
       "status": "played"
     },
     {
@@ -475,21 +475,21 @@
       "status": "played"
     },
     {
-      "md": 9,
-      "date": "2026-06-21",
-      "home": "桐光学園B",
-      "hs": 1,
-      "as": 1,
-      "away": "日大藤沢B",
-      "status": "played"
-    },
-    {
       "md": 6,
       "date": "2026-04-25",
       "home": "桐光学園B",
       "hs": 2,
       "as": 1,
       "away": "川崎橘A",
+      "status": "played"
+    },
+    {
+      "md": 9,
+      "date": "2026-06-21",
+      "home": "桐光学園B",
+      "hs": 1,
+      "as": 1,
+      "away": "日大藤沢B",
       "status": "played"
     },
     {
@@ -556,21 +556,21 @@
       "status": "played"
     },
     {
-      "md": 4,
-      "date": "2026-04-05",
-      "home": "湘南工科大附Ａ",
-      "hs": 3,
-      "as": 1,
-      "away": "日大藤沢B",
-      "status": "played"
-    },
-    {
       "md": 8,
       "date": "2026-05-16",
       "home": "湘南工科大附Ａ",
       "hs": 0,
       "as": 2,
       "away": "川崎橘A",
+      "status": "played"
+    },
+    {
+      "md": 4,
+      "date": "2026-04-05",
+      "home": "湘南工科大附Ａ",
+      "hs": 3,
+      "as": 1,
+      "away": "日大藤沢B",
       "status": "played"
     },
     {
@@ -637,21 +637,21 @@
       "status": "played"
     },
     {
-      "md": 5,
-      "date": "2026-04-11",
-      "home": "桐蔭学園B",
-      "hs": 2,
-      "as": 1,
-      "away": "日大藤沢B",
-      "status": "played"
-    },
-    {
       "md": 4,
       "date": "2026-04-04",
       "home": "桐蔭学園B",
       "hs": 0,
       "as": 0,
       "away": "川崎橘A",
+      "status": "played"
+    },
+    {
+      "md": 5,
+      "date": "2026-04-11",
+      "home": "桐蔭学園B",
+      "hs": 2,
+      "as": 1,
+      "away": "日大藤沢B",
       "status": "played"
     },
     {
@@ -709,21 +709,12 @@
       "status": "played"
     },
     {
-      "md": 0,
-      "date": "",
-      "home": "横浜創英A",
-      "hs": null,
-      "as": null,
-      "away": "相洋A",
-      "status": "scheduled"
-    },
-    {
-      "md": 7,
-      "date": "2026-05-10",
-      "home": "横浜創英A",
+      "md": 18,
+      "date": "2026-12-12",
+      "home": "相洋A",
       "hs": 1,
-      "as": 0,
-      "away": "日大藤沢B",
+      "as": 1,
+      "away": "横浜創英A",
       "status": "played"
     },
     {
@@ -733,6 +724,15 @@
       "hs": 0,
       "as": 0,
       "away": "川崎橘A",
+      "status": "played"
+    },
+    {
+      "md": 7,
+      "date": "2026-05-10",
+      "home": "横浜創英A",
+      "hs": 1,
+      "as": 0,
+      "away": "日大藤沢B",
       "status": "played"
     },
     {
@@ -799,6 +799,15 @@
       "status": "played"
     },
     {
+      "md": 7,
+      "date": "2026-05-10",
+      "home": "相洋A",
+      "hs": 0,
+      "as": 1,
+      "away": "川崎橘A",
+      "status": "played"
+    },
+    {
       "md": 2,
       "date": "2026-03-15",
       "home": "相洋A",
@@ -808,12 +817,84 @@
       "status": "played"
     },
     {
-      "md": 7,
-      "date": "2026-05-10",
-      "home": "相洋A",
-      "hs": 0,
+      "md": 11,
+      "date": "2026-09-26",
+      "home": "湘南ベルマーレA",
+      "hs": 1,
       "as": 1,
       "away": "川崎橘A",
+      "status": "played"
+    },
+    {
+      "md": 18,
+      "date": "2026-12-12",
+      "home": "東海大相模A",
+      "hs": 3,
+      "as": 4,
+      "away": "川崎橘A",
+      "status": "played"
+    },
+    {
+      "md": 10,
+      "date": "2026-08-30",
+      "home": "法政二A",
+      "hs": 1,
+      "as": 0,
+      "away": "川崎橘A",
+      "status": "played"
+    },
+    {
+      "md": 15,
+      "date": "2026-11-22",
+      "home": "桐光学園B",
+      "hs": 4,
+      "as": 0,
+      "away": "川崎橘A",
+      "status": "played"
+    },
+    {
+      "md": 17,
+      "date": "2026-12-06",
+      "home": "湘南工科大附Ａ",
+      "hs": 6,
+      "as": 3,
+      "away": "川崎橘A",
+      "status": "played"
+    },
+    {
+      "md": 13,
+      "date": "2026-09-19",
+      "home": "桐蔭学園B",
+      "hs": 2,
+      "as": 1,
+      "away": "川崎橘A",
+      "status": "played"
+    },
+    {
+      "md": 14,
+      "date": "2026-11-14",
+      "home": "横浜創英A",
+      "hs": 1,
+      "as": 1,
+      "away": "川崎橘A",
+      "status": "played"
+    },
+    {
+      "md": 16,
+      "date": "2026-11-28",
+      "home": "相洋A",
+      "hs": 1,
+      "as": 0,
+      "away": "川崎橘A",
+      "status": "played"
+    },
+    {
+      "md": 3,
+      "date": "2026-03-21",
+      "home": "川崎橘A",
+      "hs": 0,
+      "as": 1,
+      "away": "日大藤沢B",
       "status": "played"
     },
     {
@@ -896,120 +977,39 @@
       "as": 1,
       "away": "日大藤沢B",
       "status": "played"
-    },
-    {
-      "md": 11,
-      "date": "2026-09-26",
-      "home": "湘南ベルマーレA",
-      "hs": 1,
-      "as": 1,
-      "away": "川崎橘A",
-      "status": "played"
-    },
-    {
-      "md": 0,
-      "date": "",
-      "home": "川崎橘A",
-      "hs": null,
-      "as": null,
-      "away": "東海大相模A",
-      "status": "scheduled"
-    },
-    {
-      "md": 10,
-      "date": "2026-08-30",
-      "home": "法政二A",
-      "hs": 1,
-      "as": 0,
-      "away": "川崎橘A",
-      "status": "played"
-    },
-    {
-      "md": 15,
-      "date": "2026-11-22",
-      "home": "桐光学園B",
-      "hs": 4,
-      "as": 0,
-      "away": "川崎橘A",
-      "status": "played"
-    },
-    {
-      "md": 17,
-      "date": "2026-12-06",
-      "home": "湘南工科大附Ａ",
-      "hs": 6,
-      "as": 3,
-      "away": "川崎橘A",
-      "status": "played"
-    },
-    {
-      "md": 13,
-      "date": "2026-09-19",
-      "home": "桐蔭学園B",
-      "hs": 2,
-      "as": 1,
-      "away": "川崎橘A",
-      "status": "played"
-    },
-    {
-      "md": 14,
-      "date": "2026-11-14",
-      "home": "横浜創英A",
-      "hs": 1,
-      "as": 1,
-      "away": "川崎橘A",
-      "status": "played"
-    },
-    {
-      "md": 16,
-      "date": "2026-11-28",
-      "home": "相洋A",
-      "hs": 1,
-      "as": 0,
-      "away": "川崎橘A",
-      "status": "played"
-    },
-    {
-      "md": 3,
-      "date": "2026-03-21",
-      "home": "川崎橘A",
-      "hs": 0,
-      "as": 1,
-      "away": "日大藤沢B",
-      "status": "played"
     }
   ],
   "sourceName": "神奈川県サッカー協会 公式（2種大会部会）",
   "source_standings": [
     {
       "team": "湘南ベルマーレA",
-      "pts": 44,
-      "played": 17,
-      "won": 14,
+      "pts": 47,
+      "played": 18,
+      "won": 15,
       "drawn": 2,
       "lost": 1,
-      "gf": 41,
-      "ga": 7
+      "gf": 43,
+      "ga": 8
     },
     {
       "team": "東海大相模A",
       "pts": 35,
-      "played": 17,
+      "played": 18,
       "won": 11,
       "drawn": 2,
-      "lost": 4,
-      "gf": 37,
-      "ga": 24
+      "lost": 5,
+      "gf": 40,
+      "ga": 28
     },
     {
       "team": "法政二A",
       "pts": 26,
-      "played": 17,
+      "played": 18,
       "won": 7,
       "drawn": 5,
-      "lost": 5,
-      "gf": 23,
-      "ga": 18
+      "lost": 6,
+      "gf": 24,
+      "ga": 20
     },
     {
       "team": "桐光学園B",
@@ -1043,23 +1043,33 @@
     },
     {
       "team": "横浜創英A",
-      "pts": 19,
-      "played": 17,
+      "pts": 20,
+      "played": 18,
       "won": 5,
-      "drawn": 4,
+      "drawn": 5,
       "lost": 8,
-      "gf": 18,
-      "ga": 23
+      "gf": 19,
+      "ga": 24
     },
     {
       "team": "相洋A",
-      "pts": 16,
-      "played": 17,
+      "pts": 17,
+      "played": 18,
       "won": 5,
-      "drawn": 1,
+      "drawn": 2,
       "lost": 11,
-      "gf": 21,
-      "ga": 28
+      "gf": 22,
+      "ga": 29
+    },
+    {
+      "team": "川崎橘A",
+      "pts": 17,
+      "played": 18,
+      "won": 4,
+      "drawn": 5,
+      "lost": 9,
+      "gf": 18,
+      "ga": 30
     },
     {
       "team": "日大藤沢B",
@@ -1070,16 +1080,6 @@
       "lost": 10,
       "gf": 15,
       "ga": 30
-    },
-    {
-      "team": "川崎橘A",
-      "pts": 14,
-      "played": 17,
-      "won": 3,
-      "drawn": 5,
-      "lost": 9,
-      "gf": 14,
-      "ga": 27
     }
   ]
 }

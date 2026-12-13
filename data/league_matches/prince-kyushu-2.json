@@ -3,7 +3,7 @@
   "season": "2026",
   "source": "https://www.jfa.jp/match/takamado_jfa_u18_prince2026/kyushu/#league2",
   "sourceName": "JFA公式",
-  "lastUpdated": "2026-12-12",
+  "lastUpdated": "2026-12-13",
   "teams": [
     {
       "name": "佐賀東",
@@ -73,6 +73,18 @@
     },
     {
       "rank": 3,
+      "team": "九州国際大付",
+      "pts": 27,
+      "played": 18,
+      "won": 8,
+      "drawn": 3,
+      "lost": 7,
+      "gf": 28,
+      "ga": 25,
+      "gd": 3
+    },
+    {
+      "rank": 4,
       "team": "日章学園2nd",
       "pts": 26,
       "played": 18,
@@ -84,7 +96,7 @@
       "gd": 1
     },
     {
-      "rank": 4,
+      "rank": 5,
       "team": "鵬翔",
       "pts": 25,
       "played": 18,
@@ -94,18 +106,6 @@
       "gf": 25,
       "ga": 29,
       "gd": -4
-    },
-    {
-      "rank": 5,
-      "team": "九州国際大付",
-      "pts": 24,
-      "played": 17,
-      "won": 7,
-      "drawn": 3,
-      "lost": 7,
-      "gf": 25,
-      "ga": 23,
-      "gd": 2
     },
     {
       "rank": 6,
@@ -147,13 +147,13 @@
       "rank": 9,
       "team": "鹿児島",
       "pts": 19,
-      "played": 17,
+      "played": 18,
       "won": 5,
       "drawn": 4,
-      "lost": 8,
-      "gf": 23,
-      "ga": 38,
-      "gd": -15
+      "lost": 9,
+      "gf": 25,
+      "ga": 41,
+      "gd": -16
     },
     {
       "rank": 10,
@@ -1141,10 +1141,10 @@
       "md": 18,
       "date": "2026-12-13",
       "home": "九州国際大付",
-      "hs": null,
-      "as": null,
+      "hs": 3,
+      "as": 2,
       "away": "鹿児島",
-      "status": "scheduled",
+      "status": "played",
       "venue": "九州国際大学KIUフィールド",
       "kickoff": "11:00"
     },
