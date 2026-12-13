@@ -58,26 +58,26 @@
     {
       "rank": 1,
       "team": "流通経済大柏",
-      "pts": 49,
-      "played": 21,
+      "pts": 50,
+      "played": 22,
       "won": 16,
-      "drawn": 1,
+      "drawn": 2,
       "lost": 4,
-      "gf": 52,
-      "ga": 22,
+      "gf": 53,
+      "ga": 23,
       "gd": 30
     },
     {
       "rank": 2,
       "team": "鹿島アントラーズユース",
-      "pts": 46,
-      "played": 21,
-      "won": 15,
+      "pts": 49,
+      "played": 22,
+      "won": 16,
       "drawn": 1,
       "lost": 5,
-      "gf": 62,
+      "gf": 64,
       "ga": 31,
-      "gd": 31
+      "gd": 33
     },
     {
       "rank": 3,
@@ -94,38 +94,38 @@
     {
       "rank": 4,
       "team": "FC東京U-18",
-      "pts": 38,
-      "played": 21,
+      "pts": 39,
+      "played": 22,
       "won": 12,
-      "drawn": 2,
+      "drawn": 3,
       "lost": 7,
-      "gf": 44,
-      "ga": 27,
+      "gf": 45,
+      "ga": 28,
       "gd": 17
     },
     {
       "rank": 5,
       "team": "前橋育英",
       "pts": 34,
-      "played": 21,
+      "played": 22,
       "won": 10,
       "drawn": 4,
-      "lost": 7,
-      "gf": 39,
-      "ga": 28,
-      "gd": 11
+      "lost": 8,
+      "gf": 40,
+      "ga": 32,
+      "gd": 8
     },
     {
       "rank": 6,
       "team": "青森山田",
       "pts": 32,
-      "played": 21,
+      "played": 22,
       "won": 10,
       "drawn": 2,
-      "lost": 9,
+      "lost": 10,
       "gf": 37,
-      "ga": 36,
-      "gd": 1
+      "ga": 39,
+      "gd": -2
     },
     {
       "rank": 7,
@@ -143,61 +143,61 @@
       "rank": 8,
       "team": "東京ヴェルディユース",
       "pts": 25,
-      "played": 21,
+      "played": 22,
       "won": 7,
       "drawn": 4,
-      "lost": 10,
+      "lost": 11,
       "gf": 36,
-      "ga": 46,
-      "gd": -10
+      "ga": 48,
+      "gd": -12
     },
     {
       "rank": 9,
       "team": "昌平",
-      "pts": 22,
-      "played": 21,
-      "won": 6,
+      "pts": 25,
+      "played": 22,
+      "won": 7,
       "drawn": 4,
       "lost": 11,
-      "gf": 33,
-      "ga": 50,
-      "gd": -17
+      "gf": 37,
+      "ga": 51,
+      "gd": -14
     },
     {
       "rank": 10,
       "team": "川崎フロンターレU-18",
-      "pts": 15,
-      "played": 21,
-      "won": 4,
+      "pts": 18,
+      "played": 22,
+      "won": 5,
       "drawn": 3,
       "lost": 14,
-      "gf": 30,
+      "gf": 33,
       "ga": 56,
-      "gd": -26
+      "gd": -23
     },
     {
       "rank": 11,
-      "team": "ベガルタ仙台ユース",
-      "pts": 15,
-      "played": 21,
-      "won": 3,
-      "drawn": 6,
-      "lost": 12,
-      "gf": 19,
-      "ga": 53,
-      "gd": -34
+      "team": "横浜FCユース",
+      "pts": 16,
+      "played": 22,
+      "won": 4,
+      "drawn": 4,
+      "lost": 14,
+      "gf": 30,
+      "ga": 50,
+      "gd": -20
     },
     {
       "rank": 12,
-      "team": "横浜FCユース",
-      "pts": 13,
-      "played": 21,
+      "team": "ベガルタ仙台ユース",
+      "pts": 15,
+      "played": 22,
       "won": 3,
-      "drawn": 4,
-      "lost": 14,
-      "gf": 28,
-      "ga": 50,
-      "gd": -22
+      "drawn": 6,
+      "lost": 13,
+      "gf": 19,
+      "ga": 55,
+      "gd": -36
     }
   ],
   "matches": [
@@ -4010,34 +4010,85 @@
       "md": 22,
       "date": "2026-12-13",
       "home": "FC東京U-18",
-      "hs": null,
-      "as": null,
+      "hs": 1,
+      "as": 1,
       "away": "流通経済大柏",
-      "status": "scheduled",
+      "status": "played",
       "venue": "東京ガス武蔵野苑多目的グランド(人工芝)",
-      "kickoff": "13:00"
+      "kickoff": "13:00",
+      "homeScorers": [
+        {
+          "minute": "18",
+          "name": "樋口 佳"
+        }
+      ],
+      "awayScorers": [
+        {
+          "minute": "53",
+          "name": "古川 蒼真"
+        }
+      ]
     },
     {
       "md": 22,
       "date": "2026-12-13",
       "home": "前橋育英",
-      "hs": null,
-      "as": null,
+      "hs": 1,
+      "as": 4,
       "away": "昌平",
-      "status": "scheduled",
+      "status": "played",
       "venue": "アースケア敷島サッカー･ラグビー場",
-      "kickoff": "13:00"
+      "kickoff": "13:00",
+      "homeScorers": [
+        {
+          "minute": "55",
+          "name": "山本 翼"
+        }
+      ],
+      "awayScorers": [
+        {
+          "minute": "6",
+          "name": "飯島 碧大"
+        },
+        {
+          "minute": "18",
+          "name": "長谷川 昂星"
+        },
+        {
+          "minute": "19",
+          "name": "人見 大地"
+        },
+        {
+          "minute": "83",
+          "name": "長谷川 昂星"
+        }
+      ]
     },
     {
       "md": 22,
       "date": "2026-12-13",
       "home": "川崎フロンターレU-18",
-      "hs": null,
-      "as": null,
+      "hs": 3,
+      "as": 0,
       "away": "青森山田",
-      "status": "scheduled",
+      "status": "played",
       "venue": "Uvanceとどろきスタジアム by Fujitsu",
-      "kickoff": "13:00"
+      "kickoff": "13:00",
+      "homeScorers": [
+        {
+          "minute": "13",
+          "name": "廣瀬 寧生"
+        },
+        {
+          "minute": "56",
+          "name": "廣瀬 寧生"
+        },
+        {
+          "minute": "61",
+          "name": "藤田 明日翔"
+        }
+      ],
+      "awayScorers": []
     },
     {
       "md": 22,
@@ -4054,23 +4105,45 @@
       "md": 22,
       "date": "2026-12-13",
       "home": "横浜FCユース",
-      "hs": null,
-      "as": null,
+      "hs": 2,
+      "as": 0,
       "away": "東京ヴェルディユース",
-      "status": "scheduled",
+      "status": "played",
       "venue": "神奈川県立保土ヶ谷公園サッカー場",
-      "kickoff": "13:00"
+      "kickoff": "13:00",
+      "homeScorers": [
+        {
+          "minute": "13",
+          "name": "吉田 雅哉"
+        },
+        {
+          "minute": "48",
+          "name": "齋藤 翔"
+        }
+      ],
+      "awayScorers": []
     },
     {
       "md": 22,
       "date": "2026-12-13",
       "home": "鹿島アントラーズユース",
-      "hs": null,
-      "as": null,
+      "hs": 2,
+      "as": 0,
       "away": "ベガルタ仙台ユース",
-      "status": "scheduled",
+      "status": "played",
       "venue": "鹿島アントラーズ クラブハウスグラウンド(天然芝)",
-      "kickoff": "13:00"
+      "kickoff": "13:00",
+      "homeScorers": [
+        {
+          "minute": "44",
+          "name": "髙木 瑛人"
+        },
+        {
+          "minute": "48",
+          "name": "石渡 智也"
+        }
+      ],
+      "awayScorers": []
     }
   ]
 }
