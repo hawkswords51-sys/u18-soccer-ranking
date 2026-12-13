@@ -646,7 +646,9 @@ def sec_provisional(c, out, prov):
     if len(champs) < n_up:
         r2_n = sum(1 for v in po_st.values() if v == "r2")
         if r2_n and when:
-            w(f"<p class='prh-lead'>{e(when[2])}のプレミア参入戦 2回戦（{e(when[1])}）で決まります（1回戦を勝ち抜いた{r2_n}チームが進出）。組み合わせは下の2.のとおりです。</p>")
+            rest = n_up - len(champs)
+            prefix = f"残り{rest}枠は" if champs else ""
+            w(f"<p class='prh-lead'>{prefix}{e(when[2])}のプレミア参入戦 2回戦（{e(when[1])}）で決まります（{r2_n}チームが進出）。組み合わせは下の2.のとおりです。</p>")
         else:
             ws = f"{when[0]}のプレミア参入戦（{when[1]}）" if when else "プレミア参入戦"
             w(f"<p class='prh-lead'>{e(ws)}で決まります。出場{sum(int(x.get('slots', 0)) for x in P.get('entrants') or [])}チームは下の2.のとおりです。</p>")

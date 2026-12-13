@@ -35,7 +35,7 @@ seasons:
   - id: "2026-2027"
     label: "2026年 → 2027年"
     status: in_progress
-    as_of: "2026-12-12"
+    as_of: "2026-12-13"
     playoff:
       name: "高円宮杯 JFA U-18サッカープレミアリーグ 2026 プレーオフ"
       dates: "2026年12月11日（金）・13日（日）／広島"
@@ -67,16 +67,18 @@ seasons:
           r1:
             - { home: "セレッソ大阪U-18", home_slot: "関西1", score: "3-2", et: true, away: "ジェフユナイテッド千葉U-18", away_slot: "関東2", winner: home }
             - { home: "尚志", home_slot: "東北1", score: "4-1", away: "愛媛FC U-18", away_slot: "四国", winner: home }
-          final: { home: "セレッソ大阪U-18", home_slot: "関西1", away: "尚志", away_slot: "東北1", date: "12/13(日)", time: "11:00", venue: "広島第一球技場" }
+          final: { home: "セレッソ大阪U-18", home_slot: "関西1", score: "1-0", away: "尚志", away_slot: "東北1", winner: home }
         - block: D
           r1:
             - { home: "岡山学芸館", home_slot: "中国1", score: "0-0", pk: "1-3", away: "聖和学園", away_slot: "東北2", winner: away }
             - { home: "静岡学園", home_slot: "東海1", score: "2-1", et: true, away: "鹿児島城西", away_slot: "九州2", winner: home }
-          final: { home: "聖和学園", home_slot: "東北2", away: "静岡学園", away_slot: "東海1", date: "12/13(日)", time: "11:00", venue: "ホットスタッフ" }
+          final: { home: "聖和学園", home_slot: "東北2", score: "0-5", away: "静岡学園", away_slot: "東海1", winner: away }
     decided:           # もう決まったこと（確かめられたものだけ）
-      - { text: "プレミア参入戦 1回戦（12月11日）：市立船橋・北海道コンサドーレ札幌U-18（A）、V・ファーレン長崎U-18・山梨学院高等学校（B）、セレッソ大阪U-18・尚志（C）、聖和学園・静岡学園（D）の8チームが2回戦へ", kind: info }
-      - { text: "プリンス東海参入戦 1回戦（12月12日）：FC岐阜・豊川（A）、飛龍・美濃加茂（B）が昇格決定戦（12月13日）へ", kind: info }
+      - { text: "プレミア参入戦 2回戦（12月13日・C・Dブロック）：セレッソ大阪U-18（関西1位・1-0）、静岡学園（東海1位・5-0）のプレミアリーグ昇格が決定（A・Bブロックは13:30開始）", kind: up }
+      - { text: "2回戦敗退でプリンス残留が確定（C・Dブロック）：尚志・聖和学園（東北＝2チームとも残留）", kind: stay }
       - { text: "1回戦敗退でプリンス残留が確定（8チーム）：岡山学芸館・立正大淞南（中国＝2チームとも残留）、星稜（北信越1部）、愛媛FC U-18（四国）、ジェフユナイテッド千葉U-18（関東1部）、清水エスパルスユース（東海）、京都サンガF.C.（関西1部）、鹿児島城西（九州1部）", kind: stay }
+      - { text: "豊川：東海の参入戦（昇格決定戦A・2-1でFC岐阜に勝利）を勝ち、プリンス東海へ昇格（12月13日）", kind: new }
+      - { text: "プリンス東海参入戦 1回戦（12月12日）：FC岐阜・豊川（A）、飛龍・美濃加茂（B）が昇格決定戦（12月13日）へ（昇格決定戦Bは13:30開始）", kind: info }
       - { text: "ジュビロ磐田U-18・ファジアーノ岡山U-18：プレミアWESTの下位2チームが確定し、ジュビロ磐田U-18はプリンス東海、ファジアーノ岡山U-18はプリンス中国へ降格", kind: down }
       - { text: "新潟明訓2nd・市立長野：北信越の参入戦を勝ち、プリンス北信越2部へ昇格（11月23日）", kind: new }
       - { text: "佐賀東：プリンス九州2部の2位以内が確定し、九州1部へ昇格", kind: up }
@@ -86,12 +88,12 @@ seasons:
     #   ページの「暫定」の部分（いまの順位からの見通し）は yml に書かず、生成スクリプトが毎回計算する。
     joined_confirmed:
       - { league: "プリンス東海", team: "ジュビロ磐田U-18", from: "プレミアWEST" }
+      - { league: "プリンス東海", team: "豊川", from_pref: "愛知" }
       - { league: "プリンス中国", team: "ファジアーノ岡山U-18", from: "プレミアWEST" }
       - { league: "プリンス北信越2部", team: "新潟明訓2nd", from_pref: "新潟" }
       - { league: "プリンス北信越2部", team: "市立長野", from_pref: "長野" }
     upcoming:          # これから決まること
-      - { date: "12/12（土）・13（日）", text: "東海の参入戦（13日に昇格2チーム決定）" }
-      - { date: "12/13（日）", text: "プレミア参入戦 2回戦＝昇格4チーム決定／プレミア最終節＝EASTの降格2チーム決定" }
+      - { date: "12/13（日）", text: "プレミア参入戦 2回戦（A・Bブロック＝残り昇格2チーム決定）／プレミア最終節＝EASTの降格2チーム決定／東海の参入戦（昇格決定戦B＝残り1チーム決定）" }
       - { date: "12/17（木）〜21（月）", text: "東北の参入戦（21日に昇格2チーム決定。22日に3チーム目を決める試合の場合あり）" }
       - { date: "12/19（土）〜23（水）", text: "関東の参入戦（21日に代表①②。23日は代表③の場合あり）" }
       - { date: "12/19（土）・20（日）", text: "関西の参入戦（20日に昇格3チーム決定）／四国の参入戦（19日に昇格2チーム決定）／九州の参入戦（20日に昇格2チーム決定）" }
@@ -118,7 +120,8 @@ seasons:
         dates: "2026年12月12日（土）・13日（日）"
         source_name: "高校サッカードットコム"
         source: "https://koko-soccer.com/score/4646"
-        note: "昇格決定戦は12月13日（FC岐阜 vs 豊川、飛龍 vs 美濃加茂）。勝者2チームがプリンス東海へ昇格。"
+        promoted: ["豊川"]
+        note: "昇格決定戦Aは豊川がプリンス東海へ昇格。昇格決定戦B（12月13日 13:30・飛龍 vs 美濃加茂）の勝者も昇格。"
         rounds:
           - name: "1回戦（12/12）"
             matches:
@@ -126,6 +129,10 @@ seasons:
               - { home: "海星", home_slot: "三重1位", score: "2-4", away: "豊川", away_slot: "愛知2位", winner: away }
               - { home: "飛龍", home_slot: "静岡1位", score: "3-1", away: "宇治山田商", away_slot: "三重2位", winner: home }
               - { home: "名古屋", home_slot: "愛知1位", score: "1-3", away: "美濃加茂", away_slot: "岐阜2位", winner: away }
+          - name: "昇格決定戦（12/13）"
+            decides: true
+            matches:
+              - { home: "FC岐阜", home_slot: "岐阜1位", score: "1-2", away: "豊川", away_slot: "愛知2位", winner: away }
     leagues: []
   - id: "2025-2026"
     label: "2025年 → 2026年"
