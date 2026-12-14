@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-14T13:46:15+09:00",
+  "updatedAt": "2026-12-14T13:46:20+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -223,7 +223,7 @@
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
       "result_date": "2026-12-14",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "aomori": {
       "season": "2026",
@@ -244,7 +244,7 @@
       "result": "ok",
       "result_note": "消化72試合に更新（検算一致）",
       "result_date": "2026-12-14",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "chiba": {
       "result": "ok",
@@ -281,7 +281,7 @@
       "sourceName": "愛媛県サッカー協会 公式",
       "last_change": "2026-12-04",
       "result_since": "2026-12-09",
-      "result_streak": 10,
+      "result_streak": 11,
       "status": "warn",
       "last_updated": "2026-12-08",
       "result": "fetch_error",
@@ -307,7 +307,7 @@
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
       "result_date": "2026-12-14",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "fukuoka": {
       "result": "ok",
@@ -328,7 +328,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "fukushima": {
       "season": "2026",
@@ -346,31 +346,31 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13",
+      "last_updated": "2026-12-14",
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
       "result_date": "2026-12-14"
     },
     "gifu": {
       "season": "2026",
-      "complete": false,
+      "complete": true,
       "single_round": false,
       "dup_pairs": 45,
       "played_without_date": 0,
-      "played": 88,
+      "played": 90,
       "total": 90,
       "teams": 10,
-      "latest_match": "2026-11-23",
+      "latest_match": "2026-12-05",
       "source": "official",
       "sourceName": "岐阜県サッカー協会 公式（8月末の第11節まで）／岐阜少年サッカー応援団（junior-soccer.jp・それ以降は有志の入力）",
-      "last_change": "2026-11-24",
+      "last_change": "2026-12-14",
       "result_since": "",
       "result_streak": 0,
-      "status": "warn",
+      "status": "ok",
       "result": "ok",
       "result_note": "公式消化55 < 現在90（公式側が遅れている。退行防止）",
       "result_date": "2026-12-14",
-      "last_updated": "2026-11-24"
+      "last_updated": "2026-12-14"
     },
     "gunma": {
       "result": "ok",
@@ -391,7 +391,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "hiroshima": {
       "result": "ok",
@@ -412,7 +412,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "hokkaido": {
       "result": "ok",
@@ -429,7 +429,7 @@
       "latest_match": "2026-10-03",
       "source": "official",
       "sourceName": "北海道FAリーグ 試合結果（kawakitanet・有志運営）",
-      "last_updated": "2026-12-13",
+      "last_updated": "2026-12-14",
       "last_change": "2026-10-04",
       "result_since": "",
       "result_streak": 0,
@@ -454,7 +454,7 @@
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
       "result_date": "2026-12-14",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "ibaraki": {
       "result": "ok",
@@ -475,7 +475,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "ishikawa": {
       "season": "2026",
@@ -574,7 +574,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "kochi": {
       "season": "2026",
@@ -592,7 +592,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13",
+      "last_updated": "2026-12-14",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
       "result_date": "2026-12-14"
@@ -606,17 +606,17 @@
       "single_round": false,
       "dup_pairs": 45,
       "played_without_date": 0,
-      "played": 83,
+      "played": 89,
       "total": 90,
       "teams": 10,
-      "latest_match": "2026-11-29",
+      "latest_match": "2026-12-13",
       "source": "goalnote (saved HTML・manual)",
       "sourceName": "熊本県サッカー協会 公式",
-      "last_change": "2026-11-30",
+      "last_change": "2026-12-14",
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-14"
     },
     "kyoto": {
       "season": "2026",
@@ -634,7 +634,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13",
+      "last_updated": "2026-12-14",
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
       "result_date": "2026-12-14"
@@ -658,7 +658,7 @@
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
       "result_date": "2026-12-14",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "miyagi": {
       "season": "2026",
@@ -697,7 +697,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "nagano": {
       "season": "2026",
@@ -718,28 +718,28 @@
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
       "result_date": "2026-12-14",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "nagasaki": {
       "result": "ok",
       "result_note": "消化65試合に更新（検算一致）",
       "result_date": "2026-09-30",
       "season": "2026",
-      "complete": false,
+      "complete": true,
       "single_round": false,
       "dup_pairs": 45,
       "played_without_date": 0,
-      "played": 88,
+      "played": 90,
       "total": 90,
       "teams": 10,
       "latest_match": "2026-12-06",
       "source": "goalnote (saved HTML・manual)",
       "sourceName": "長崎県サッカー協会 公式（GoalNote）",
-      "last_change": "2026-12-06",
+      "last_change": "2026-12-14",
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-14"
     },
     "nara": {
       "season": "2026",
@@ -757,7 +757,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13",
+      "last_updated": "2026-12-14",
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
       "result_date": "2026-12-14"
@@ -781,7 +781,7 @@
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
       "result_date": "2026-12-14",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "oita": {
       "season": "2026",
@@ -802,7 +802,7 @@
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
       "result_date": "2026-12-14",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "okayama": {
       "result": "ok",
@@ -823,7 +823,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "okinawa": {
       "result": "ok",
@@ -844,7 +844,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "osaka": {
       "season": "2026",
@@ -862,7 +862,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13",
+      "last_updated": "2026-12-14",
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
       "result_date": "2026-12-14"
@@ -879,7 +879,7 @@
       "latest_match": "2026-12-06",
       "source": "official",
       "sourceName": "大阪府サッカー協会 公式",
-      "last_updated": "2026-12-13",
+      "last_updated": "2026-12-14",
       "last_change": "2026-12-07",
       "result_since": "",
       "result_streak": 0,
@@ -900,7 +900,7 @@
       "latest_match": "2026-11-29",
       "source": "official",
       "sourceName": "大阪府サッカー協会 公式",
-      "last_updated": "2026-12-13",
+      "last_updated": "2026-12-14",
       "last_change": "2026-11-29",
       "result_since": "",
       "result_streak": 0,
@@ -921,7 +921,7 @@
       "latest_match": "2026-12-06",
       "source": "official",
       "sourceName": "大阪府サッカー協会 公式",
-      "last_updated": "2026-12-13",
+      "last_updated": "2026-12-14",
       "last_change": "2026-12-07",
       "result_since": "",
       "result_streak": 0,
@@ -949,7 +949,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "saitama": {
       "season": "2026",
@@ -967,7 +967,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13",
+      "last_updated": "2026-12-14",
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
       "result_date": "2026-12-14"
@@ -991,7 +991,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "shimane": {
       "result": "ok",
@@ -1012,7 +1012,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "shizuoka": {
       "season": "2026",
@@ -1051,7 +1051,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "tokushima": {
       "season": "2026",
@@ -1072,7 +1072,7 @@
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
       "result_date": "2026-12-14",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "tokyo": {
       "result": "ok",
@@ -1093,7 +1093,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "tottori": {
       "result": "ok",
@@ -1135,7 +1135,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "wakayama": {
       "season": "2026",
@@ -1153,7 +1153,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "warn",
-      "last_updated": "2026-12-13",
+      "last_updated": "2026-12-14",
       "result": "ok",
       "result_note": "消化88試合に更新（検算一致）",
       "result_date": "2026-12-14"
@@ -1177,7 +1177,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "yamaguchi": {
       "result": "ok",
@@ -1198,7 +1198,7 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "yamanashi": {
       "season": "2026",
@@ -1219,11 +1219,11 @@
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
       "result_date": "2026-12-14",
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-14"
     },
     "_meta": {
-      "checked": "2026-12-13",
-      "national_latest": "2026-12-12",
+      "checked": "2026-12-14",
+      "national_latest": "2026-12-13",
       "nationalStaleDays": 32,
       "prefStaleDays": 14,
       "fetchFailDays": 3
