@@ -72,7 +72,7 @@ W杯OB母校という新しい切り口だけでなく、高校サッカー史�
 
 [市立船橋](https://u18-soccer.com/teams/ichiritsu-funabashi/)は千葉決勝で**プレミアリーグEAST首位の流通経済大柏**に1-1からのPK 3-0で勝って優勝。後半ロスタイムに追いつかれながら、PK戦で1本も決めさせなかった。
 
-これら4校に加え、福井・[丸岡](https://u18-soccer.com/teams/maruoka/)（7大会連続37回目）、富山・[富山第一](https://u18-soccer.com/teams/toyama-daiichi/)（4大会連続32度目）、三重・[四日市中央工業](https://u18-soccer.com/teams/yokkaichi-chuo-kogyo/)（2大会連続32回目）など、出場回数30回以上の伝統校も顔を揃えている。
+これら4校に加え、福井・[丸岡](https://u18-soccer.com/teams/maruoka/)（7大会連続37回目）、富山・[富山第一](https://u18-soccer.com/teams/toyama-daiichi/)（5大会連続33回目）、三重・[四日市中央工業](https://u18-soccer.com/teams/yokkaichi-chuo-kogyo/)（2大会連続32回目）など、出場回数30回以上の伝統校も顔を揃えている。
 
 ## 第3章：新興・公立校の躍進
 
@@ -132,7 +132,7 @@ W杯OB母校という新しい切り口だけでなく、高校サッカー史�
 | 県 | 代表校 |
 |---|---|
 | 新潟 | [新潟明訓高校](https://u18-soccer.com/teams/niigata-meikun/)（8大会ぶり8度目） |
-| 富山 | [富山第一高校](https://u18-soccer.com/teams/toyama-daiichi/)（4大会連続32度目） |
+| 富山 | [富山第一高校](https://u18-soccer.com/teams/toyama-daiichi/)（5大会連続33回目） |
 | 石川 | [鵬学園高校](https://u18-soccer.com/teams/ohtori-gakuen/)（2大会ぶり2度目） |
 | 福井 | [丸岡高校](https://u18-soccer.com/teams/maruoka/)（7大会連続37回目） |
 | 山梨 | [山梨学院高校](https://u18-soccer.com/teams/yamanashi-gakuin/)（5大会連続10回目） |
@@ -151,13 +151,13 @@ W杯OB母校という新しい切り口だけでなく、高校サッカー史�
 
 | 県 | 代表校 |
 |---|---|
-| 滋賀 | [近江高校](https://u18-soccer.com/teams/omi/)（2大会連続4度目） |
+| 滋賀 | [近江高校](https://u18-soccer.com/teams/omi/)（2大会ぶり5回目） |
 | 京都 | [東山高校](https://u18-soccer.com/teams/higashiyama/)（2大会ぶり7度目） |
 | 大阪A | [近畿大学附属高校](https://u18-soccer.com/teams/kindai-fuzoku/)（12大会ぶり10回目） |
 | 大阪B | [大阪桐蔭高校](https://u18-soccer.com/teams/osaka-toin/)（5大会ぶり9回目） |
 | 兵庫 | [滝川第二高校](https://u18-soccer.com/teams/takigawa-daini/)（2大会連続25度目） |
 | 奈良 | [畝傍高校](https://u18-soccer.com/teams/unebi/)（51年ぶり4度目） |
-| 和歌山 | [初芝橋本高校](https://u18-soccer.com/teams/hatsushiba-hashimoto/)（2大会ぶり18度目） |
+| 和歌山 | [初芝橋本高校](https://u18-soccer.com/teams/hatsushiba-hashimoto/)（3大会ぶり19回目） |
 
 ### 中国
 
