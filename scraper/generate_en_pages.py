@@ -851,7 +851,9 @@ def render_pro_signings(out_root, names, extra, players, season):
         # [2026-11-14] 特例「中学」（中学生年代のチームからの内定）は英語ページに出さない。
         #   所属の町クラブに公式の英語表記が無く、英語名の辞書はローマ字を推測しない決まりのため
         #   （入れると「英語名が未登録」でページ全体が更新されなくなる）。日本語版には出る。
-        for pl in [p for p in data["signings"] if p["status"] == status and p.get("cat") != "中学"]:
+        # [2026-12-16] 特例「海外クラブ」（日本の高校・ユース→海外のプロクラブ）も英語ページに出さない（Kei決定）。
+        #   海外クラブの英語名・選手のローマ字が公式に無いことが多く、未登録だとページ全体が更新されなくなるため。
+        for pl in [p for p in data["signings"] if p["status"] == status and p.get("cat") not in ("中学", "海外クラブ")]:
             team = club_html(pl["team"], names, extra)
             dest_club = club_html(pl["dest"], names, extra)
             if team is None or dest_club is None:

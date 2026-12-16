@@ -93,7 +93,11 @@ def _section(title: str, subtitle: str, players: list, show_dest: bool, empty_ms
                        # [2026-11-14] 特例「中学」＝中学生年代（U-15）のチームからの加入内定（Kei決定）
                        '<p class="ps-special">特例として掲載：このページは日本のU-18年代（高体連・Jクラブユース）が対象ですが、'
                        '中学生年代（U-15）のチームからJリーグクラブへの加入が内定した選手も、U-18年代でプロ入りする選手として参考に載せています。</p>'
-                       if cat == "中学" else "")
+                       if cat == "中学" else
+                       # [2026-12-16] 特例「海外クラブ」＝日本の高校・ユースから海外のプロクラブへの加入内定（Kei決定）
+                       '<p class="ps-special">特例として掲載：このページはJリーグへ進む選手が対象ですが、'
+                       '日本の高校・ユースから海外のプロクラブへの加入が内定した選手も参考に載せています。</p>'
+                       if cat == "海外クラブ" else "")
             blocks.append(
                 '<div class="ps-team">'
                 f'<h3 class="ps-team-name">{_team_link(g)} {cat_badge}</h3>'
@@ -113,8 +117,10 @@ def _section(title: str, subtitle: str, players: list, show_dest: bool, empty_ms
 
 def build_ai_summary(data: dict) -> str:
     sign = data.get("signings") or []
-    naitei = [p for p in sign if p.get("status") != "pro"]
-    pro = [p for p in sign if p.get("status") == "pro"]
+    # [2026-12-16] 海外クラブへの内定（特例）は「Jリーグへ進む内定者」に数えず、別に書く
+    abroad = [p for p in sign if p.get("cat") == "海外クラブ"]
+    naitei = [p for p in sign if p.get("status") != "pro" and p.get("cat") != "海外クラブ"]
+    pro = [p for p in sign if p.get("status") == "pro" and p.get("cat") != "海外クラブ"]
     hs = sum(1 for p in naitei if p.get("cat") == "高体連")
     ov = sum(1 for p in naitei if p.get("cat") == "海外")
     jh = sum(1 for p in naitei if p.get("cat") == "中学")
@@ -126,7 +132,8 @@ def build_ai_summary(data: dict) -> str:
         f"「①これから加入する内定者{len(naitei)}名（高体連{hs}名・Jクラブユース{yth}名{ov_txt}）」と"
         f"「②すでにプロ契約を結びトップチームに登録済みの選手{len(pro)}名」に分けて、"
         f"現所属チーム別に一覧できるまとめです。"
-        f"近年のJクラブ育成組織では「高校在学中にプロ契約を結び、2種登録でユースにも所属する」形が一般的になり、"
+        + (f"ほかに、海外のプロクラブへの加入が内定した選手{len(abroad)}名を特例として別に載せています。" if abroad else "")
+        + f"近年のJクラブ育成組織では「高校在学中にプロ契約を結び、2種登録でユースにも所属する」形が一般的になり、"
         f"クラブの発表も「加入内定」ではなく「プロ契約締結」で出るため、両者を分けて掲載しています。"
         f"全選手をクラブ公式発表で個別に照合しています。"
     )
@@ -316,8 +323,10 @@ def main() -> int:
 
     season = str(data.get("season", ""))
     all_players = data.get("signings") or []
-    naitei = [p for p in all_players if p.get("status") != "pro"]
-    pro = [p for p in all_players if p.get("status") == "pro"]
+    # [2026-12-16] 特例「海外クラブ」は①②に混ぜず、③の枠に分ける（人数もJリーグ分だけ数える）
+    abroad = [p for p in all_players if p.get("cat") == "海外クラブ"]
+    naitei = [p for p in all_players if p.get("status") != "pro" and p.get("cat") != "海外クラブ"]
+    pro = [p for p in all_players if p.get("status") == "pro" and p.get("cat") != "海外クラブ"]
 
     title = f"{season}年 Jリーグ内定・プロ契約選手一覧【高校・ユース】｜所属チーム別"
     desc = (f"U-18年代からJリーグへ進む選手を、これから加入する「内定者」{len(naitei)}名と、"
@@ -338,6 +347,14 @@ def main() -> int:
         pro, show_dest=True,
         empty_msg="現在、掲載できる選手はありません。")
 
+    if abroad:
+        sections += _section(
+            "③ 海外クラブへの加入内定（特例）",
+            "日本の高校・ユースに在籍していて、海外のプロクラブへの加入が内定した選手です（現所属チーム別）。"
+            "①の人数には含めていません。",
+            abroad, show_dest=True,
+            empty_msg="")
+
     html = (TEMPLATE
             .replace("__GA__", GA_ID).replace("__AD__", ADSENSE_CLIENT).replace("__DOMAIN__", DOMAIN)
             .replace("__TITLE__", html_escape(title)).replace("__DESC__", html_escape(desc))
@@ -353,7 +370,7 @@ def main() -> int:
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUTPUT_DIR / "index.html").write_text(html, encoding="utf-8")
-    print(f"  [OK] /pro-signings/ を生成（内定{len(naitei)}名・プロ契約済み{len(pro)}名・"
+    print(f"  [OK] /pro-signings/ を生成（内定{len(naitei)}名・プロ契約済み{len(pro)}名・海外クラブ内定{len(abroad)}名（特例）・"
           f"うち2種登録タグ{sum(1 for p in all_players if p.get('type2'))}名）")
     update_sitemap()
     return 0

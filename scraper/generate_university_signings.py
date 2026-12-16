@@ -139,7 +139,8 @@ def hs_signing_counts():
     2種登録だけの選手は pro-signings.yml に載せない運用なので、数にも入らない。"""
     import yaml
     data = yaml.safe_load(HS_SIGNINGS.read_text(encoding="utf-8")) or {}
-    sign = data.get("signings") or []
+    # [2026-12-16] 特例「海外クラブ」（海外のプロクラブへの内定）はJリーグの人数に数えない（/pro-signings/ と同じ）
+    sign = [p for p in (data.get("signings") or []) if p.get("cat") != "海外クラブ"]
     pro = sum(1 for p in sign if p.get("status") == "pro")
     return len(sign) - pro, pro, data.get("season")
 
