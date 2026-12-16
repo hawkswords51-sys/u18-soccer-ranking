@@ -539,7 +539,8 @@ def render_ko_svg(matches, by_no):
             lines.append(f'- {short(m["home"])} {m["hs"]}-{m["as_"]}{pk} {short(m["away"])}')
         if lines:
             sections[rnd] = lines
-    svg = render_bracket_svg(sections, [])
+    # 8チームの小さい表なので、表示倍率を上げて大きく見せる（既定1.15）
+    svg = render_bracket_svg(sections, [], scale=1.5)
     if not svg:
         print("[エラー] SVGトーナメント表の生成に失敗しました")
         sys.exit(1)

@@ -779,7 +779,7 @@ def _round_names(num_levels):
     return head + tail
 
 
-def render_bracket_svg(sections, reps_lines, loc=None):
+def render_bracket_svg(sections, reps_lines, loc=None, scale=1.15):
     """「## トーナメント表(組み合わせ)」があればSVGトーナメント表のHTMLを返す。無ければ空文字。
     [2026-11-16] loc＝英語版などで「表示だけ」差し替える口（勝敗・名寄せは日本語の校名のまま）。None なら従来どおり。
       label(校名)->表示名 / pref(県名)->表示県名 / link(校名)->URLか'' / round_names(段数)->見出しのリスト /
@@ -1078,7 +1078,7 @@ def render_bracket_svg(sections, reps_lines, loc=None):
     # 表示倍率：viewBox(内部座標)はそのままに、表示サイズだけ拡大する。
     # ベクターなので文字・線も含めて一律にきれいに大きくなる（中央線などのレイアウトは不変）。
     # 大きすぎる/小さいと感じたら下の数字(1.3)を変えるだけでOK。
-    bscale = 1.15
+    bscale = scale
     svg = (f'<svg viewBox="0 0 {width:.0f} {height:.0f}" width="{width*bscale:.0f}" height="{height*bscale:.0f}" '
            f'xmlns="http://www.w3.org/2000/svg" role="img" '
            f'aria-label="{html_escape(loc["aria"]) if loc else "トーナメント表"}" style="display:block;font-family:inherit;max-width:none;">'
