@@ -428,7 +428,7 @@ def region_html(w: World, region: dict, outs: dict) -> str:
                 '<th>組み合わせ（数字は抽選の枠）</th></tr></thead><tbody>' + srows + "</tbody></table></div>")
     if br:
         style = br.get("ref_style")
-        rep = style in ("代表", "第◯代表")
+        rep = style in ("代表", "第◯代表", "県第◯代表")
         rows, winners = [], {}
 
         def decide(g, home_p, away_p):
@@ -482,8 +482,15 @@ def region_html(w: World, region: dict, outs: dict) -> str:
                     nm = region["prefs"][pref]
                     p = o["picked"][k - 1] if len(o["picked"]) >= k else None
                     badge = '<span class="ppo-badge">確定</span> ' if (o.get("confirmed") or (p and p.get("confirmed"))) else ""
-                    label = (f"{nm}{PREF_SUFFIX.get(pref, '県')}{f'第{k}' if style == '第◯代表' else ''}代表"
-                             if rep else nm)
+                    suf = PREF_SUFFIX.get(pref, "県")
+                    if style == "県第◯代表":
+                        label = f"{nm}{suf}代表" if o["slots"] == 1 else f"{nm}{suf}第{k}代表"
+                    elif style == "第◯代表":
+                        label = f"{nm}{suf}第{k}代表"
+                    elif rep:
+                        label = f"{nm}{suf}代表"
+                    else:
+                        label = nm
                     return (f'<a href="/prefectures/{pref}/">{escape(label)}</a>{"" if rep else f"{k}位"} '
                             + (badge + team_cell(p) if p else '<span class="ppo-sub">未定</span>')), p
                 (hs, hp), (as_, ap) = side(g["home"]), side(g["away"])
@@ -508,7 +515,15 @@ def region_html(w: World, region: dict, outs: dict) -> str:
         else:
             conf_msg = "チーム名だけを県1部の今の順位から入れています。"
             col_head = "組み合わせ（暫定のチーム名）"
-        return (head + f'<p class="ih-note">組み合わせ（試合番号・日時・会場・{"「◯府県第◯代表」" if style == "第◯代表" else "「◯県代表」" if rep else "「◯県◯位」"}）は '
+        if style == "第◯代表":
+            ref_desc = "「◯府県第◯代表」"
+        elif style == "県第◯代表":
+            ref_desc = "「◯県代表／第◯代表」"
+        elif rep:
+            ref_desc = "「◯県代表」"
+        else:
+            ref_desc = "「◯県◯位」"
+        return (head + f'<p class="ih-note">組み合わせ（試合番号・日時・会場・{ref_desc}）は '
                 f'<a href="{escape(br["source_url"])}" target="_blank" rel="noopener">{escape(br["source_label"])}</a> の発表（'
                 f'{escape(br["venue_note"])}）。'
                 + conf_msg
