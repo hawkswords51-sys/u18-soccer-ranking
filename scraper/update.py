@@ -1195,6 +1195,14 @@ def scrape_pref_second_divisions(data: dict) -> int:
             div2.append(entry)
         if pref_id not in data:
             data[pref_id] = {"teams": []}
+        # 取得元の更新が止まっていて既存データより試合数が少ない場合、
+        # 公式確認済みの新しい順位表を古いデータで巻き戻さない。
+        existing_div2 = data[pref_id].get("division2") or []
+        old_played = sum(t.get("played", 0) or 0 for t in existing_div2)
+        new_played = sum(t.get("played", 0) or 0 for t in div2)
+        if existing_div2 and new_played < old_played:
+            print(f"    → {pref_name}2部: 取得元の総試合数({new_played})が既存({old_played})より少ないため既存データを維持")
+            continue
         data[pref_id]["division2"] = div2
         data[pref_id]["division2_label"] = conf["label"]
         print(f"    取得チーム数(2部): {len(div2)}")
