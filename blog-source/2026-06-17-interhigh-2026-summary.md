@@ -104,7 +104,7 @@ W杯OB母校という新しい切り口だけでなく、高校サッカー史�
 
 | 県 | 代表校 |
 |---|---|
-| 北海道 | [旭川実業高校](https://u18-soccer.com/teams/asahikawa-jitsugyo/)（4大会連続10回目） |
+| 北海道 | [旭川実業高校](https://u18-soccer.com/teams/asahikawa-jitsugyo/)（2大会ぶり10回目） |
 | 青森 | [青森山田高校](https://u18-soccer.com/teams/aomori-yamada/)（2年ぶり28回目） |
 | 岩手 | [専修大学北上高校](https://u18-soccer.com/teams/senshu-kitakami/)（5大会ぶり3回目） |
 | 宮城 | [聖和学園高校](https://u18-soccer.com/teams/seiwa-gakuen/)（2大会連続6回目） |
