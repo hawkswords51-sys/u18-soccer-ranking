@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-16T13:52:07+09:00",
+  "updatedAt": "2026-12-16T15:56:19+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -394,8 +394,8 @@
       "last_updated": "2026-12-16"
     },
     "hiroshima": {
-      "result": "ok",
-      "result_note": "消化90試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://www.sportsonline.jp/reportv2/PublisherFull/viewdata.aspx?parentid=RX_ZZ&rallyid=U%5E%5BU%5E の取得に失敗 (403 Client Error: Forbidden for url: https://www.sportsonline.jp/reportv2/PublisherFull/viewdata.aspx?parentid=RX_ZZ&rallyid=U%5E%5BU%5E))",
       "result_date": "2026-12-16",
       "season": "2026",
       "complete": true,
@@ -994,8 +994,8 @@
       "last_updated": "2026-12-16"
     },
     "shimane": {
-      "result": "ok",
-      "result_note": "消化56試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://www.sportsonline.jp/reportv2/PublisherFull/viewdata.aspx?parentid=RX%5ER%5B&rallyid=U%5EYQ%5E の取得に失敗 (403 Client Error: Forbidden for url: https://www.sportsonline.jp/reportv2/PublisherFull/viewdata.aspx?parentid=RX%5ER%5B&rallyid=U%5EYQ%5E))",
       "result_date": "2026-12-16",
       "season": "2026",
       "complete": true,
@@ -1180,8 +1180,8 @@
       "last_updated": "2026-12-16"
     },
     "yamaguchi": {
-      "result": "ok",
-      "result_note": "消化56試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://www.sportsonline.jp/reportv2/PublisherFull/viewdata.aspx?parentid=RX%5eS%5d&rallyid=U%5eZ%5b%5b の取得に失敗 (403 Client Error: Forbidden for url: https://www.sportsonline.jp/reportv2/PublisherFull/viewdata.aspx?parentid=RX%5ES%5D&rallyid=U%5EZ%5B%5B))",
       "result_date": "2026-12-16",
       "season": "2026",
       "complete": true,
