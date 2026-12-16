@@ -123,6 +123,31 @@ hokushinetsu:
         up: プリンス1部へ昇格
         pref_down: 都道府県リーグへ降格
       seasons:
+        - kai: 24
+          year: 2026
+          rows:
+            - div: 1部
+              teams:
+                - { name: 星稜高, link: seiryo, mark: playoff }
+                - { name: 松本山雅FC U-18, link: matsumoto-yamaga-u18 }
+                - { name: 富山第一高, link: toyama-daiichi }
+                - { name: アルビレックス新潟U-18, link: albirex-niigata-u18 }
+                - { name: 松本国際高, link: matsumoto-kokusai }
+                - { name: 上越高, link: joetsu }
+                - { name: 日本文理高, link: nihon-bunri }
+                - { name: 帝京長岡高2nd }
+                - { name: 鵬学園高, link: ohtori-gakuen }
+                - { name: カターレ富山U-18, link: kataller-toyama-u18 }
+            - div: 2部
+              teams:
+                - { name: 新潟明訓高, link: niigata-meikun }
+                - { name: 金沢学院大附, link: kanazawa-gakuin }
+                - { name: ツエーゲン金沢U-18, link: zweigen-kanazawa-u18 }
+                - { name: 丸岡高, link: maruoka }
+                - { name: 北越高, link: hokuetsu }
+                - { name: 開志学園JSC, link: kaishi-gakuen-jsc }
+                - { name: 日本文理高2nd }
+                - { name: AC長野パルセイロU-18, link: ac-nagano-parceiro-u18 }
         - kai: 23
           year: 2025
           rows:
@@ -664,6 +689,33 @@ kanto:
         up: プリンスリーグ関東1部へ昇格
         pref_down: 都県リーグへ降格
       seasons:
+        - kai: 24
+          year: 2026
+          rows:
+            - div: 1部
+              teams:
+                - { name: 市船橋, link: ichiritsu-funabashi, mark: premier }
+                - { name: 千葉U-18, link: jef-united-chiba-u18, mark: playoff }
+                - { name: 山梨学院, link: yamanashi-gakuin, mark: playoff }
+                - { name: 流通経大柏B }
+                - { name: 浦和ユース, link: urawa-reds-youth }
+                - { name: 帝京, link: teikyo }
+                - { name: 桐蔭学園, link: toin-gakuen }
+                - { name: 甲府U-18, link: ventforet-kofu-u18 }
+                - { name: 大宮U18, link: rb-omiya-ardija-u18 }
+                - { name: 桐生第一, link: kiryu-daiichi }
+            - div: 2部
+              teams:
+                - { name: 桐光学園, link: toko-gakuen }
+                - { name: 町田ユース, link: machida-zelvia-youth }
+                - { name: 横浜Mユース, link: yokohama-fm-youth }
+                - { name: 鹿島ユースB }
+                - { name: 日体大柏, link: nittaidai-kashiwa }
+                - { name: 矢板中央, link: yaita-chuo }
+                - { name: 日大藤沢, link: nichidai-fujisawa }
+                - { name: 西武台, link: seibudai }
+                - { name: 鹿島学園, link: kashima-gakuen }
+                - { name: 栃木S U-18, link: tochigi-sc-u18 }
         - kai: 23
           year: 2025
           rows:
@@ -1266,7 +1318,7 @@ tohoku:
   # eras[fold_from_era] 以降は <details> で折りたたむ。
   fold_from_era: 1
   eras:
-    - title: 2021年〜2025年（1部制・10チーム）
+    - title: 2021年〜（1部制・10チーム）
       note: 10チームによる2回戦総当たり。上位がプレミアリーグプレーオフに進出し、下位2チームが県リーグへ自動降格する（セカンドチームはプレーオフに進めない）。
       cols: [優勝, 2位, 3位, 4位, 5位, 6位, 7位, 8位, 9位, 10位]
       legend:
@@ -1274,6 +1326,20 @@ tohoku:
         playoff: プレミアリーグプレーオフ（参入戦）敗退
         pref_down: 県リーグ降格
       seasons:
+        - kai: 24
+          year: 2026
+          rows:
+            - teams:
+                - { name: 尚志, link: shoshi, mark: playoff }
+                - { name: 青森山田2nd }
+                - { name: 聖和学園, link: seiwa-gakuen, mark: playoff }
+                - { name: 山形ユース, link: montedio-yamagata-youth }
+                - { name: 東北学院, link: tohoku-gakuin }
+                - { name: 帝京安積, link: teikyo-asaka }
+                - { name: 専大北上, link: senshu-kitakami }
+                - { name: 秋田U-18, link: blaublitz-akita-u18 }
+                - { name: 学法石川, link: gakuho-ishikawa }
+                - { name: 盛岡商業, link: morioka-shogyo }
         - kai: 23
           year: 2025
           rows:
@@ -1727,7 +1793,7 @@ tokai:
   # ---- 歴代順位 ----
   fold_from_era: 1
   eras:
-    - title: 2021年〜2025年（1部制・10チーム）
+    - title: 2021年〜（1部制・10チーム）
       note: 10チームによる2回戦総当たり。優勝チームなどがプレミアリーグ参入をかけたプレーオフに回る。
       cols: [優勝, 2位, 3位, 4位, 5位, 6位, 7位, 8位, 9位, 10位]
       legend:
@@ -1735,6 +1801,20 @@ tokai:
         premier: プレミアリーグ昇格
         down: 都道府県リーグへ降格
       seasons:
+        - kai: 24
+          year: 2026
+          rows:
+            - teams:
+                - { name: 静岡学園, link: shizuoka-gakuen, mark: premier }
+                - { name: 清水ユース, link: shimizu-s-pulse-youth, mark: playoff }
+                - { name: 浜松開誠館, link: hamamatsu-kaiseikan }
+                - { name: 帝京大可児, link: teikyo-kani }
+                - { name: 東海大翔洋, link: tokai-shizuoka-shoyo }
+                - { name: 藤枝東, link: fujieda-higashi }
+                - { name: 藤枝明誠, link: fujieda-meisei }
+                - { name: 富士市立, link: fuji-ichiritsu }
+                - { name: 三重, link: mie }
+                - { name: 愛工大名電, link: aikodai-meiden }
         - kai: 23
           year: 2025
           note: >-
@@ -2229,6 +2309,29 @@ hokkaido:
         up: プリンスリーグ北海道へ昇格
         pref_down: ブロックリーグへ降格
       seasons:
+        - kai: 24
+          year: 2026
+          rows:
+            - div: プリンス
+              teams:
+                - { name: コンサドーレ, link: consadole-sapporo-u18, mark: playoff }
+                - { name: 旭川実, link: asahikawa-jitsugyo }
+                - { name: 札幌大谷, link: sapporo-otani }
+                - { name: 札幌光星, link: sapporo-kosei }
+                - { name: 北照, link: hokusho }
+                - { name: 大谷室蘭, link: hokkaido-otani-muroran }
+                - { name: 北海, link: hokkai }
+                - { name: 帯広北, link: obihiro-kita }
+            - div: FAリーグ
+              teams:
+                - { name: 札幌創成 }
+                - { name: 東海大札幌 }
+                - { name: 旭川実2nd }
+                - { name: とわの森三愛 }
+                - { name: VITA FC }
+                - { name: 札幌大谷高2nd }
+                - { name: 札幌第一 }
+                - { name: 大谷室蘭2nd }
         - kai: 23
           year: 2025
           note: >-
@@ -2625,6 +2728,22 @@ premier_east:
         final: ファイナル（2017年まではチャンピオンシップ）優勝
         down: プリンスリーグへ降格
       seasons:
+        - kai: 16
+          year: 2026
+          rows:
+            - teams:
+                - { name: 流通経大柏, link: ryukei-kashiwa }
+                - { name: 鹿島ユース, link: kashima-youth }
+                - { name: 柏U-18, link: kashiwa-reysol-u18 }
+                - { name: F東京U-18, link: fc-tokyo-u18 }
+                - { name: 前橋育英, link: maebashi-ikuei }
+                - { name: 青森山田, link: aomori-yamada }
+                - { name: 帝京長岡, link: teikyo-nagaoka }
+                - { name: 東京Vユース, link: tokyo-verdy-youth }
+                - { name: 昌平, link: shohei }
+                - { name: 川崎U-18, link: kawasaki-frontale-u18 }
+                - { name: 横浜Cユース, link: yokohama-fc-youth, mark: down }
+                - { name: 仙台ユース, link: vegalta-sendai-youth, mark: down }
         - kai: 15
           year: 2025
           rows:
@@ -2946,6 +3065,22 @@ premier_west:
         final: ファイナル（2017年まではチャンピオンシップ）優勝
         down: プリンスリーグへ降格
       seasons:
+        - kai: 16
+          year: 2026
+          rows:
+            - teams:
+                - { name: 神戸U-18, link: vissel-kobe-u18 }
+                - { name: 鳥栖U-18, link: sagan-tosu-u18 }
+                - { name: 福岡U-18, link: avispa-fukuoka-u18 }
+                - { name: 広島ユース, link: sanfrecce-hiroshima-youth }
+                - { name: 名古屋U-18, link: nagoya-grampus-u18 }
+                - { name: 大津, link: ohtsu }
+                - { name: 米子北, link: yonago-kita }
+                - { name: G大阪ユース, link: gamba-osaka-youth }
+                - { name: 神村学園, link: kamimura-gakuen }
+                - { name: 東山, link: higashiyama }
+                - { name: 磐田U-18, link: jubilo-iwata-u18, mark: down }
+                - { name: 岡山U-18, link: fagiano-okayama-u18, mark: down }
         - kai: 15
           year: 2025
           rows:
@@ -3296,6 +3431,33 @@ kyushu:
         down: プリンス2部へ降格
         pref_down: 都道府県リーグへ降格
       seasons:
+        - kai: 24
+          year: 2026
+          rows:
+            - div: 1部
+              teams:
+                - { name: V・ファーレン長崎U-18, link: v-varen-nagasaki-u18, mark: premier }
+                - { name: 鹿児島城西, link: kagoshima-josei, mark: playoff }
+                - { name: 国見, link: kunimi }
+                - { name: 日章学園, link: nissho-gakuen }
+                - { name: ロアッソ熊本ユース, link: roasso-kumamoto-u18 }
+                - { name: 飯塚, link: iizuka }
+                - { name: 東福岡, link: higashi-fukuoka }
+                - { name: 大津2nd }
+                - { name: FC琉球, link: fc-ryukyu-u18 }
+                - { name: 東海大学付属熊本星翔, link: tokai-kumamoto-seisho }
+            - div: 2部
+              teams:
+                - { name: 佐賀東, link: saga-higashi }
+                - { name: 大分トリニータU-18, link: oita-trinita-u18 }
+                - { name: 九州国際大学付属, link: kyukoku-fu }
+                - { name: 日章学園2nd }
+                - { name: 鵬翔, link: hosho }
+                - { name: サガン鳥栖2nd }
+                - { name: 大津3rd }
+                - { name: 長崎総合科学大学附属, link: nagasaki-sokadai }
+                - { name: 鹿児島, link: kagoshima }
+                - { name: 東海大学付属福岡, link: tokai-fukuoka }
         - kai: 23
           year: 2025
           note: プレミアリーグから東福岡が降格したため、1部の降格枠が3チームに広がった。
@@ -3998,7 +4160,7 @@ shikoku:
   # ---- 歴代順位 ----
   fold_from_era: 1
   eras:
-    - title: 2013年〜2025年（10チームによる2回戦総当たり）
+    - title: 2013年〜（10チームによる2回戦総当たり）
       note: >-
         10チームの2回戦総当たり（18試合）が定着した時代。優勝チームは全国リーグ・プレミアリーグへの
         参入戦（プレーオフ）に四国代表として進み、下位チームは各県リーグからの参入戦を経て入れ替わる。
@@ -4010,6 +4172,20 @@ shikoku:
         playoff: プレミアリーグ参入戦（プレーオフ）出場
         pref_down: 県リーグへ降格
       seasons:
+        - kai: 24
+          year: 2026
+          rows:
+            - teams:
+                - { name: 愛媛FC U-18, link: ehime-fc-u18, mark: playoff }
+                - { name: 徳島ヴォルティスユース, link: tokushima-vortis-youth }
+                - { name: 高知高校, link: kochi }
+                - { name: 徳島市立高校, link: tokushima-shiritsu }
+                - { name: 今治東中等教育学校, link: imabari-higashi }
+                - { name: 大手前高松高校, link: otemae-takamatsu }
+                - { name: FC今治U-18, link: fc-imabari-u18 }
+                - { name: 徳島商業高校, link: tokushima-shogyo }
+                - { name: 新田高校, link: nitta }
+                - { name: カマタマーレ讃岐U-18, link: kamatamare-sanuki-u18 }
         - kai: 23
           year: 2025
           rows:
@@ -4489,6 +4665,33 @@ kansai:
         down: プリンス2部へ降格
         pref_down: 府県リーグへ降格
       seasons:
+        - kai: 24
+          year: 2026
+          rows:
+            - div: 1部
+              teams:
+                - { name: セレッソ大阪U-18, link: cerezo-osaka-u18, mark: premier }
+                - { name: 京都サンガF.C. U-18, link: kyoto-sanga-u18, mark: playoff }
+                - { name: 履正社, link: riseisha }
+                - { name: 近江, link: omi }
+                - { name: 京都橘, link: kyoto-tachibana }
+                - { name: 阪南大高, link: hannan-daiko }
+                - { name: 神戸弘陵, link: kobe-koryo }
+                - { name: 産大附属, link: osaka-sandai-fuzoku }
+                - { name: 興國, link: kokoku }
+                - { name: 三田学園, link: sanda-gakuen }
+            - div: 2部
+              teams:
+                - { name: 東海大仰星, link: tokai-gyosei }
+                - { name: 京都橘B }
+                - { name: 滝川第二, link: takigawa-daini }
+                - { name: 金光大阪, link: konko-osaka }
+                - { name: 大阪桐蔭, link: osaka-toin }
+                - { name: 関大北陽, link: kandai-hokuyo }
+                - { name: 近江B }
+                - { name: 京都共栄, link: kyoto-kyoei }
+                - { name: ヴィッセル神戸U-18B }
+                - { name: 関西学院, link: kwansei-gakuin }
         - kai: 23
           year: 2025
           note: 1部は最終節の直接対決で阪南大高が東山を2-1で下し、逆転で優勝した。参入戦を勝ち抜いたのは2位の東山だった。
@@ -5061,6 +5264,20 @@ chugoku:
         playoff: プレミアリーグ プレーオフ（参入戦）出場
         pref_down: 県リーグへ降格
       seasons:
+        - kai: 24
+          year: 2026
+          rows:
+            - teams:
+                - { name: 岡山学芸館高校, link: okayama-gakugeikan, mark: playoff }
+                - { name: 立正大学淞南高校, link: rissho-shonan, mark: playoff }
+                - { name: 作陽学園高校, link: sakuyo-gakuen }
+                - { name: 広島県瀬戸内高校, link: setouchi }
+                - { name: レノファ山口FC U-18, link: renofa-yamaguchi-u18 }
+                - { name: 就実高校, link: shujitsu }
+                - { name: 高川学園高校, link: takagawa-gakuen }
+                - { name: 大社高校, link: taisha }
+                - { name: 広島県立広島皆実高校, link: hiroshima-minami }
+                - { name: 岡山県立玉野光南高校, link: tamano-konan }
         - kai: 23
           year: 2025
           rows:

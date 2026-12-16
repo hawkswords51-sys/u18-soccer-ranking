@@ -74,7 +74,7 @@ TEAM_COMPACT_TITLE_IDS = {"aomori-yamada", "shizuoka-gakuen", "joetsu", "asahika
 TEAM_TITLE_SEASON = "2026"  # ← 年度切り替えで直す（fetch_jfa.py の SEASON と揃える）
 # [2026-11-13] A-1「年度別の成績」。公開は12月のシーズン凍結のとき（Kei決定）なので、それまで False。
 #   False のあいだは全ページが1バイトも変わらない。/tmp での確認は環境変数 TEAM_HISTORY_PREVIEW=1 で表示できる。
-TEAM_HISTORY_ENABLED = False
+TEAM_HISTORY_ENABLED = True
 
 
 # =========================================================================
