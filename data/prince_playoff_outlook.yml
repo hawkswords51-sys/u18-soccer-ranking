@@ -207,8 +207,8 @@ tohoku_bracket:
   games:
     - {id: "r1_1", game: "1回戦（左）", when: "12/17(木) 11:00", venue: "松島フットボールセンター P1", home: [miyagi, 2], away: [iwate, 2], result: {home: 2, away: 2, pk: [4, 2]}}
     - {id: "r1_2", game: "1回戦（左）", when: "12/17(木) 11:00", venue: "松島フットボールセンター P2", home: [akita, 1], away: [fukushima, 2], result: {home: 3, away: 0}}
-    - {id: "r1_3", game: "1回戦（右）", when: "12/17(木) 13:30", venue: "松島フットボールセンター P1", home: [aomori, 2], away: [iwate, 1]}
-    - {id: "r1_4", game: "1回戦（右）", when: "12/17(木) 13:30", venue: "松島フットボールセンター P2", home: [akita, 2], away: [yamagata, 2]}
+    - {id: "r1_3", game: "1回戦（右）", when: "12/17(木) 13:30", venue: "松島フットボールセンター P1", home: [aomori, 2], away: [iwate, 1], result: {home: 1, away: 0}}
+    - {id: "r1_4", game: "1回戦（右）", when: "12/17(木) 13:30", venue: "松島フットボールセンター P2", home: [akita, 2], away: [yamagata, 2], result: {home: 1, away: 0}}
     - {id: "r2_1", game: "2回戦（左）", when: "12/19(土) 11:00", venue: "みやぎ生協めぐみ野フットボール場C", home: [aomori, 1], away: {from: "r1_1", label: "1回戦（東北生文大 vs 盛岡大附属）の勝者"}}
     - {id: "r2_2", game: "2回戦（左）", when: "12/19(土) 11:00", venue: "SAKANアスリートパーク鳥の海", home: {from: "r1_2", label: "1回戦（ノースアジア大明桜 vs 聖光学院）の勝者"}, away: [yamagata, 1]}
     - {id: "r2_3", game: "2回戦（右）", when: "12/19(土) 13:30", venue: "みやぎ生協めぐみ野フットボール場C", home: [fukushima, 1], away: {from: "r1_3", label: "1回戦（ヴァンラーレ八戸 vs 盛岡中央）の勝者"}}
