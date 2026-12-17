@@ -452,8 +452,10 @@ def judge(records: dict, today: date, official: dict, jobs: dict,
     #   generate_u15_pref_pages.py が長野の「日付未定のまま結果が入った試合」で落ち、
     #   後ろのコミットまで止まって U-18 の更新が3回連続で止まった。continue-on-error を付けて
     #   U-18 の更新は止めないかわりに、ここで赤にする。外部通信をしないので初回から赤。
+    # [2026-12-17] 東京T2（pref_div2:tokyo）を追加。公式 tleague-u18.com から取る。
+    #   読めない・検算不一致のときは既存の division2 を据え置くので、ここで表に出す。
     for job in ("sync_teams_from_leagues", "sync_teams_from_pref", "build_tournaments",
-                "u15_hub_page", "u15_pref_pages"):
+                "u15_hub_page", "u15_pref_pages", "pref_div2:tokyo"):
         e = jobs.get(job)
         if not e:
             info.append(f"{job:12s} まだ一度も記録されていません（初回実行前）")

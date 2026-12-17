@@ -1130,11 +1130,52 @@ PREF_LEAGUE_URLS: dict[str, list[str]] = {
 # 2部(T2)も独立した順位表として掲載する。3部以下はグループ分割が多く対象外。
 # ============================================================
 PREF_SECOND_DIVISION: dict[str, dict] = {
+    # [2026-12-17] 東京T2は公式（tleague-u18.com）から取る。
+    #   以前の junior-soccer.jp（163370）は有志入力の非公式の表で、公式と得点・失点が
+    #   ずれることがあり、9月以降は GitHub から 403 で読めず14〜15試合で止まっていた。
+    #   T1 は 2026-09-07 から公式（fetch_pref_official.py の read_tokyo）。
+    #   年度切り替え: dy と ltno（T2のリーグ番号。2026年は17）を差し替える。
     "tokyo": {
-        "url": "https://junior-soccer.jp/kanto/tokyo/league/order/163370",
+        "platform": "tleague",
+        "url": "https://www.tleague-u18.com/rank.php?dy=2026&dt=2&ltno=17",
         "label": "東京T2リーグ（2部）",
+        "sourceName": "東京都U-18サッカーリーグ 公式",
     },
 }
+
+
+def _read_tleague_rank(url: str) -> list[dict]:
+    """tleague-u18.com の順位表（rank.php）を parse_standing_table と同じ形で返す。
+    ⚠️ 公式の列は「勝・敗・引」の順。列名で引く _tokyo_cols を使い、位置を決め打ちしない。"""
+    from fetch_pref_official import _tokyo_cols, _rows, _to_int, fetch_html
+    soup = BeautifulSoup(fetch_html(url), "html.parser")
+    out = []
+    for table in soup.find_all("table"):
+        rows = _rows(table)
+        head = next((r for r in rows if "勝点" in r and "チーム名" in r), None)
+        if not head:
+            continue
+        col = _tokyo_cols(head)
+        rank_i = head.index("順位") if "順位" in head else None
+        if len(col) < 8:
+            continue
+        for r in rows[rows.index(head) + 1:]:
+            if len(r) <= max(col.values()):
+                continue
+            name = r[col["team"]].strip()
+            vals = {k: _to_int(r[i]) for k, i in col.items() if k != "team"}
+            if not name or any(v is None for v in vals.values()):
+                continue
+            rank = _to_int(r[rank_i]) if rank_i is not None and len(r) > rank_i else None
+            out.append({
+                "name": name, "points": vals["pts"], "played": vals["played"],
+                "won": vals["won"], "drawn": vals["drawn"], "lost": vals["lost"],
+                "goalsFor": vals["gf"], "goalsAgainst": vals["ga"],
+                "leagueRank": rank if rank is not None else len(out) + 1,
+            })
+        if out:
+            break
+    return out
 
 
 def scrape_pref_second_divisions(data: dict) -> int:
@@ -1145,30 +1186,29 @@ def scrape_pref_second_divisions(data: dict) -> int:
         url = conf["url"]
         pref_name = PREF_ID_TO_NAME.get(pref_id, pref_id)
         print(f"\n  [{pref_name}] 県リーグ2部 取得中... {url}")
-        soup = None
-        try:
-            if _is_blocked(url):
-                raise RuntimeError("取得しないホスト")
-            resp = requests.get(url, headers=HEADERS, timeout=12)
-            resp.raise_for_status()
-            resp.encoding = resp.apparent_encoding
-            candidate = BeautifulSoup(resp.text, "html.parser")
-            if candidate.find("table"):
-                soup = candidate
-        except Exception as e:
-            print(f"    → 取得失敗: {e}")
-        if soup is None:
-            soup = _fetch_with_selenium(url)
-        if soup is None or not soup.find("table"):
-            print(f"    ⚠ {pref_name}2部: テーブル取得失敗、スキップ（既存データは維持）")
-            continue
-
-        # ページ下部のグループ表で膨張しないよう、先頭の順位表のみを対象にする
-        tables = _find_standings_tables(soup)
-        standings = parse_standing_table(tables[0]) if tables else parse_standing_table(soup)
-        if not standings:
-            print(f"    ⚠ {pref_name}2部: 解析結果0件、スキップ（既存データは維持）")
-            continue
+        job = f"pref_div2:{pref_id}"
+        if conf.get("platform") == "tleague":
+            # 公式だけを使う。読めないときは非公式の表に落とさず、既存データを維持する。
+            try:
+                standings = _read_tleague_rank(url)
+            except Exception as e:
+                standings = []
+                print(f"    → 取得失敗: {e}")
+            if not standings:
+                print(f"    ⚠ {pref_name}2部: 公式の順位表が読めない、スキップ（既存データは維持）")
+                _record_div2_job(job, "fetch_error", f"{conf.get('sourceName', '')} から読めない")
+                continue
+            bad = [s["name"] for s in standings
+                   if s["points"] != s["won"] * 3 + s["drawn"]
+                   or s["played"] != s["won"] + s["drawn"] + s["lost"]]
+            if bad:
+                print(f"    ⚠ {pref_name}2部: 検算不一致 {bad}、スキップ（既存データは維持）")
+                _record_div2_job(job, "verify_failed", f"検算不一致: {', '.join(bad)}")
+                continue
+        else:
+            standings = _scrape_div2_generic(url, pref_name)
+            if standings is None:
+                continue
 
         div2 = []
         for s_row in standings:
@@ -1202,13 +1242,54 @@ def scrape_pref_second_divisions(data: dict) -> int:
         new_played = sum(t.get("played", 0) or 0 for t in div2)
         if existing_div2 and new_played < old_played:
             print(f"    → {pref_name}2部: 取得元の総試合数({new_played})が既存({old_played})より少ないため既存データを維持")
+            _record_div2_job(job, "ok", f"据え置き：取得元の消化{new_played // 2} < 現在{old_played // 2}")
             continue
         data[pref_id]["division2"] = div2
         data[pref_id]["division2_label"] = conf["label"]
         print(f"    取得チーム数(2部): {len(div2)}")
+        _record_div2_job(job, "ok", f"{conf.get('sourceName') or url}・{len(div2)}チーム・消化{new_played // 2}試合")
         total += len(div2)
         time.sleep(0.8)
     return total
+
+
+def _record_div2_job(job: str, result: str, note: str) -> None:
+    """2部の取得結果を data/fetch_status.json の jobs に残す（見張りで気づけるように）。"""
+    try:
+        import fetch_status
+        fetch_status.set_job_result(job, result, note)
+    except Exception as e:
+        print(f"    （fetch_status への記録に失敗: {e}）")
+
+
+def _scrape_div2_generic(url: str, pref_name: str):
+    """junior-soccer.jp 等の一般的な順位表ページを読む（東京T2の公式切替前の方式）。
+    読めなければ None。"""
+    soup = None
+    try:
+        if _is_blocked(url):
+            raise RuntimeError("取得しないホスト")
+        resp = requests.get(url, headers=HEADERS, timeout=12)
+        resp.raise_for_status()
+        resp.encoding = resp.apparent_encoding
+        candidate = BeautifulSoup(resp.text, "html.parser")
+        if candidate.find("table"):
+            soup = candidate
+    except Exception as e:
+        print(f"    → 取得失敗: {e}")
+    if soup is None:
+        soup = _fetch_with_selenium(url)
+    if soup is None or not soup.find("table"):
+        print(f"    ⚠ {pref_name}2部: テーブル取得失敗、スキップ（既存データは維持）")
+        return None
+
+    # ページ下部のグループ表で膨張しないよう、先頭の順位表のみを対象にする
+    tables = _find_standings_tables(soup)
+    standings = parse_standing_table(tables[0]) if tables else parse_standing_table(soup)
+    if not standings:
+        print(f"    ⚠ {pref_name}2部: 解析結果0件、スキップ（既存データは維持）")
+        return None
+    return standings
 
 
 def scrape_pref_leagues(data: dict, already_updated: set[str]) -> int:
