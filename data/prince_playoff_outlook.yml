@@ -201,8 +201,8 @@ tohoku_bracket:
   venue_note: "12月17日（木）〜21日（月）・宮城県（予備日 12月22日（火））"
   note: "90分で、同点ならすぐPK方式（延長なし）。各ブロック1位の2チームが昇格。プレミアの昇降格（12月のプレミアプレーオフ・プレミアEASTの最終順位）しだいで、12月22日に各ブロック2位どうしの第3参入決定戦を行い、3チームになる場合があります。"
   games:
-    - {id: "r1_1", game: "1回戦（左）", when: "12/17(木) 11:00", venue: "松島フットボールセンター P1", home: [miyagi, 2], away: [iwate, 2]}
-    - {id: "r1_2", game: "1回戦（左）", when: "12/17(木) 11:00", venue: "松島フットボールセンター P2", home: [akita, 1], away: [fukushima, 2]}
+    - {id: "r1_1", game: "1回戦（左）", when: "12/17(木) 11:00", venue: "松島フットボールセンター P1", home: [miyagi, 2], away: [iwate, 2], result: {home: 2, away: 2, pk: [4, 2]}}
+    - {id: "r1_2", game: "1回戦（左）", when: "12/17(木) 11:00", venue: "松島フットボールセンター P2", home: [akita, 1], away: [fukushima, 2], result: {home: 3, away: 0}}
     - {id: "r1_3", game: "1回戦（右）", when: "12/17(木) 13:30", venue: "松島フットボールセンター P1", home: [aomori, 2], away: [iwate, 1]}
     - {id: "r1_4", game: "1回戦（右）", when: "12/17(木) 13:30", venue: "松島フットボールセンター P2", home: [akita, 2], away: [yamagata, 2]}
     - {id: "r2_1", game: "2回戦（左）", when: "12/19(土) 11:00", venue: "みやぎ生協めぐみ野フットボール場C", home: [aomori, 1], away: {from: "r1_1", label: "1回戦（宮城2位 vs 盛岡大附属）の勝者"}}
