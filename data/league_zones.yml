@@ -89,7 +89,14 @@ leagues:
         type: playoff
         label: "プレミアリーグ参入戦 出場圏"
         confidence: confirmed
-      - ranks: [9, 10]
+      # [2026-12-17] 9・10位 → 8〜10位。根拠＝東北サッカー協会 プリンス東北プレーオフ 開催要項PDF
+      #   （prince_playoff_outlook.yml の tohoku_bracket.source_url）5ページ「プレミアリーグ昇降格・残留による場合分け」②
+      #   「プレミアリーグへ昇格無しの場合、PL8 位～10 位が FA リーグへ降格」。
+      #   2026年はベガルタ仙台ユースがプレミアEASTから降格（2ndはプリンスにいない＝②）、
+      #   尚志・聖和学園はプレミア参入戦で昇格なし（12/13）＝「昇格無し」に当たる。
+      #   協会の降格発表は未確認のため confidence は standard のまま（「見通し」表示を残す）。
+      #   ※リーグ全史（league_history_full.yml）の2026年の降格印は第2段（12/24〜26）で付ける。秋田U-18も対象になる見込み。
+      - ranks: [8, 9, 10]
         type: relegation
         label: "県リーグへ降格"
         confidence: standard
