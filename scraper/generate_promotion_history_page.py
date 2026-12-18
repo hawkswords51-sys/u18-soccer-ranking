@@ -261,9 +261,12 @@ def self_check(seasons):
             reg = R["region"]
             if R.get("none"):
                 continue
+            r_prog = prog and R.get("status") == "in_progress"
             dec = []
             for rd in R.get("rounds") or []:
                 for i, m in enumerate(rd.get("matches") or [], 1):
+                    if r_prog and not m.get("score"):
+                        continue
                     check_match(m, f"[{sid}] {reg} {rd['name']} {i}試合目", errors)
                     if rd.get("decides"):
                         dec.append(_winner_name(m))
@@ -498,6 +501,13 @@ def match_premier(m, fin=False):
 
 
 def match_prince(m, dec):
+    if not m.get("score"):
+        when = e(str(m.get("when") or "vs"))
+
+        def nm0(t, slot):
+            return f"<span>{team(t)}</span> <span class='prh-sub'>{e(slot)}</span>"
+        return (f"<div class='prh-mm{' prh-dec' if dec else ''}'><span class='prh-a'>{nm0(m['home'], m.get('home_slot', ''))}</span>"
+                f"<span class='prh-sc prh-when'>{when}</span><span>{nm0(m['away'], m.get('away_slot', ''))}</span></div>")
     hw = m["winner"] == "home"
     sc = e(m["score"]) + ("（延長）" if m.get("et") else "") + (f"<br>PK {e(m['pk'])}" if m.get("pk") else "")
 
@@ -871,13 +881,19 @@ def sec_progress(c, out, prov=None):
 
 
 def sec_prince_done(S, out):
-    """終わった地域のプリンス参入戦（進行中の season）"""
+    """終わった・進行中の地域のプリンス参入戦（進行中の season）"""
     w = out.append
     PP = [R for R in S.get("prince_playoffs") or [] if not R.get("none")]
     if PP:
-        w("<h3 class='prh-h3'>終わった地域のプリンス参入戦</h3><div class='prh-grid prh-g2'>")
+        any_ip = any(R.get("status") == "in_progress" for R in PP)
+        heading = "各地域のプリンス参入戦（結果・進行中）" if any_ip else "終わった地域のプリンス参入戦"
+        w(f"<h3 class='prh-h3'>{heading}</h3><div class='prh-grid prh-g2'>")
         for R in PP:
-            w(f"<div class='prh-card'><h4>{e(R['region'])}<span class='prh-sub prh-lg'>昇格：{'、'.join(team(t) for t in R.get('promoted') or [])}</span></h4>")
+            if R.get("status") == "in_progress":
+                sub = e(R.get("status_label") or "進行中")
+            else:
+                sub = f"昇格：{'、'.join(team(t) for t in R.get('promoted') or [])}"
+            w(f"<div class='prh-card'><h4>{e(R['region'])}<span class='prh-sub prh-lg'>{sub}</span></h4>")
             w(f"<p class='prh-rd'>{e(R.get('dates', ''))}</p>")
             for rd in R.get("rounds") or []:
                 w(f"<p class='prh-rd'>{e(rd['name'])}</p>")

@@ -35,7 +35,7 @@ seasons:
   - id: "2026-2027"
     label: "2026年 → 2027年"
     status: in_progress
-    as_of: "2026-12-17"
+    as_of: "2026-12-18"
     playoff:
       name: "高円宮杯 JFA U-18サッカープレミアリーグ 2026 プレーオフ"
       dates: "2026年12月11日（金）・13日（日）／広島"
@@ -97,11 +97,32 @@ seasons:
       - { league: "プリンス北信越2部", team: "新潟明訓2nd", from_pref: "新潟" }
       - { league: "プリンス北信越2部", team: "市立長野", from_pref: "長野" }
     upcoming:          # これから決まること
-      - { date: "12/17（木）〜21（月）", text: "東北の参入戦（21日に昇格2チーム決定）" }
+      - { date: "12/19（土）・21（月）", text: "東北の参入戦（12/17の1回戦4試合終了。19日に2回戦、21日に各ブロック決勝で昇格2チーム決定）" }
       - { date: "12/19（土）〜23（水）", text: "関東の参入戦（21日に代表①②。23日は代表③の場合あり）" }
       - { date: "12/19（土）・20（日）", text: "関西の参入戦（20日に昇格3チーム決定）／四国の参入戦（19日に昇格2チーム決定）／九州の参入戦（20日に昇格2チーム決定）" }
       - { date: "12/19（土）・20（日）", text: "中国の参入戦（20日に昇格2チーム決定）" }
     prince_playoffs:
+      - region: 東北
+        status: in_progress
+        status_label: "進行中（2回戦 12/19・決勝 12/21）"
+        dates: "2026年12月17日（木）・19日（土）・21日（月）／宮城県"
+        source_name: "東北サッカー協会（試合日程・結果）"
+        source: "https://tohoku-fa.jp/?p=12890"
+        promoted: []
+        note: "各ブロック決勝（3回戦）は12月21日（月）。2026年は東北からプレミアへの昇格がなかったため昇格は2チームです（第3参入決定戦は実施なし）。"
+        rounds:
+          - name: "1回戦（12/17）"
+            matches:
+              - { home: "東北生文大", home_slot: "宮城2位", score: "2-2", pk: "4-2", away: "盛岡大附属", away_slot: "岩手2位", winner: home }
+              - { home: "明桜", home_slot: "秋田1位", score: "3-0", away: "聖光学院", away_slot: "福島2位", winner: home }
+              - { home: "ヴァンラーレ八戸", home_slot: "青森2位", score: "1-0", away: "盛岡中央", away_slot: "岩手1位", winner: home }
+              - { home: "秋田商業", home_slot: "秋田2位", score: "1-0", away: "日大山形", away_slot: "山形2位", winner: home }
+          - name: "2回戦（12/19・予定）"
+            matches:
+              - { home: "八戸学院野辺地西", home_slot: "青森1位", when: "11:00", away: "東北生文大", away_slot: "宮城2位" }
+              - { home: "明桜", home_slot: "秋田1位", when: "11:00", away: "山形明正", away_slot: "山形1位" }
+              - { home: "ふたば未来学園", home_slot: "福島1位", when: "13:30", away: "ヴァンラーレ八戸", away_slot: "青森2位" }
+              - { home: "秋田商業", home_slot: "秋田2位", when: "13:30", away: "仙台育英", away_slot: "宮城1位" }
       - region: 北信越
         dates: "2026年11月22日・23日／能登島グラウンド"
         source_name: "プリンスリーグ北信越 公式"
