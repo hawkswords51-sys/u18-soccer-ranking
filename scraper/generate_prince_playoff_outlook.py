@@ -26,6 +26,8 @@
     以前は「要確認」の注記を付けて出場のままにしていた。残留の可能性があれば「ただし…残留すれば出場の可能性」を付ける。
     プレミア参入戦の出場は、同じページの16枠の表（手書きの確定＋暫定）と同じ判定。結果は yml の premier_playoff_results。
 """
+from __future__ import annotations
+
 import json
 import re
 import sys
@@ -395,6 +397,282 @@ def pref_row(o: dict, name: str) -> str:
 PREF_SUFFIX = {"tokyo": "都", "hokkaido": "", "osaka": "府", "kyoto": "府"}
 
 
+def _est_px(s: str, size: float = 11.0) -> float:
+    return sum(size * (1.02 if ord(ch) > 127 else 0.62) for ch in (s or ""))
+
+
+def _short_tag(game: str) -> str:
+    g = (game or "").strip()
+    if g.startswith("1回戦") and len(g) > 3 and not g.startswith("1回戦（"):
+        return g[3:]
+    if g.startswith("参入決定戦"):
+        return g[2:]
+    if "（" in g:
+        g = g.split("（", 1)[0]
+    return g
+
+
+def _block_title(game: str) -> str:
+    if "左決勝" in game:
+        return "左ブロック"
+    if "右決勝" in game:
+        return "右ブロック"
+    if "決定戦" in game:
+        return game
+    return f"決定戦 {game}"
+
+
+def _result_winner_side(r: dict | None) -> str | None:
+    if not r:
+        return None
+    h, a = int(r["home"]), int(r["away"])
+    if h == a:
+        pk = r.get("pk")
+        if not pk or len(pk) != 2 or int(pk[0]) == int(pk[1]):
+            return None
+        h, a = int(pk[0]), int(pk[1])
+    return "home" if h > a else "away"
+
+
+def _tree_depth(n: dict) -> int:
+    if n["kind"] == "team":
+        return 0
+    return 1 + max(_tree_depth(n["home"]), _tree_depth(n["away"]))
+
+
+def render_mini_bracket_svg(block: dict) -> str:
+    """1ブロックぶんのミニトーナメント図(SVG)を生成する（2回戦制・3回戦シード制の共通描画）。"""
+    root = block["root"]
+    depth = _tree_depth(root)
+    promo = block.get("promo_badge", "昇格")
+    width = 380
+    col_w = 56
+    stub_w = 14
+    right_pad = 6
+    pill_w = max(38, int(_est_px(promo, 9.2) + 12))
+    x0 = width - right_pad - pill_w - 4 - stub_w - depth * col_w
+    label_x = x0 - 6
+
+    row_h = 28
+    pair_gap = 8
+    y_cur = 32.0
+    leaves = []
+
+    def place(n: dict, is_root: bool = False):
+        nonlocal y_cur
+        if n["kind"] == "team":
+            n["y"] = y_cur
+            n["x"] = float(x0)
+            leaves.append(n)
+            y_cur += row_h
+            return
+        d = _tree_depth(n)
+        place(n["home"])
+        if is_root:
+            y_cur += 10 if depth == 2 else 12
+        elif d >= 2:
+            y_cur += 4
+        place(n["away"])
+        n["y"] = (n["home"]["y"] + n["away"]["y"]) / 2.0
+        n["x"] = float(x0 + d * col_w)
+
+    place(root, is_root=True)
+    height = int(y_cur - row_h + 16)
+
+    # 各チームの勝ち残り状態（champ / alive / lose / pending）を判定
+    for lf in leaves:
+        lf["state"] = "pending"
+
+    def active_leaf(n: dict):
+        if n["kind"] == "team":
+            return n
+        ws = n.get("winner_side")
+        if not ws:
+            return None
+        return active_leaf(n[ws])
+
+    def mark_states(n: dict, is_root: bool = False):
+        if n["kind"] == "team":
+            return
+        mark_states(n["home"])
+        mark_states(n["away"])
+        ws = n.get("winner_side")
+        if not ws:
+            return
+        ls = "away" if ws == "home" else "home"
+        w_leaf = active_leaf(n[ws])
+        l_leaf = active_leaf(n[ls])
+        if l_leaf is not None:
+            l_leaf["state"] = "lose"
+        if w_leaf is not None:
+            w_leaf["state"] = "champ" if is_root else "alive"
+
+    mark_states(root, is_root=True)
+
+    gray_lines, win_lines, texts = [], [], []
+
+    def add_line(buf, x1, y1, x2, y2, cls):
+        buf.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" class="{cls}"/>')
+
+    # 見出し行（ブロック名＋各回戦ラベル）
+    btitle = block.get("title", "")
+    if btitle:
+        texts.append(f'<text x="4" y="13" font-size="10.5" class="po-mb-head">{escape(btitle)}</text>')
+    rlabels = block.get("round_labels") or (["1回戦", "2回戦", "決勝"] if depth == 3 else ["1回戦", "決定戦"])
+    for idx, rl in enumerate(rlabels[:depth]):
+        rx = x0 + idx * col_w + col_w / 2.0
+        texts.append(f'<text x="{rx:.1f}" y="13" text-anchor="middle" font-size="9" class="po-mb-round">{escape(rl)}</text>')
+
+    def draw_node(n: dict, is_root: bool = False):
+        if n["kind"] == "team":
+            nm = n["name"]
+            max_w = label_x - 4
+            fsize = 11.2
+            est = _est_px(nm, fsize)
+            if est > max_w and est > 0:
+                fsize = max(9.2, fsize * (max_w / est))
+            st = n["state"]
+            tcls = f"po-mb-team po-mb-team--{st}" if st in ("champ", "alive", "lose") else "po-mb-team"
+            ny = n["y"] + 3.8
+            el = f'<text x="{label_x:.1f}" y="{ny:.1f}" text-anchor="end" font-size="{fsize:.1f}" class="{tcls}">{escape(nm)}</text>'
+            href = n.get("href")
+            if href:
+                el = f'<a href="{escape(href)}">{el}</a>'
+            texts.append(el)
+            return
+
+        draw_node(n["home"])
+        draw_node(n["away"])
+
+        x = n["x"]
+        y = n["y"]
+        yh, xh = n["home"]["y"], n["home"]["x"]
+        ya, xa = n["away"]["y"], n["away"]["x"]
+
+        # 灰色のベース線
+        add_line(gray_lines, xh, yh, x, yh, "po-mb-line")
+        add_line(gray_lines, xa, ya, x, ya, "po-mb-line")
+        add_line(gray_lines, x, yh, x, ya, "po-mb-line")
+        if is_root:
+            add_line(gray_lines, x, y, x + stub_w, y, "po-mb-line")
+
+        # 赤色の勝ち上がり線（ベース線の上に重ねて描画）
+        ws = n.get("winner_side")
+        for side_key, child in (("home", n["home"]), ("away", n["away"])):
+            cy, cx = child["y"], child["x"]
+            arm_win = (ws == side_key) if child["kind"] == "team" else bool(child.get("winner_side"))
+            if arm_win:
+                add_line(win_lines, cx, cy, x, cy, "po-mb-line--win")
+            if ws == side_key:
+                add_line(win_lines, x, cy, x, y, "po-mb-line--win")
+        if is_root and ws:
+            add_line(win_lines, x, y, x + stub_w, y, "po-mb-line--win")
+
+        # スコアまたは試合番号タグ
+        res = n.get("result")
+        sx = x - 5.0
+        if res:
+            sc = f'{int(res["home"])}-{int(res["away"])}'
+            pk = res.get("pk")
+            if pk:
+                pk_s = f'PK{int(pk[0])}-{int(pk[1])}'
+                texts.append(f'<text x="{sx:.1f}" y="{y - 1.5:.1f}" text-anchor="end" font-size="10" class="po-mb-score">{sc}</text>')
+                texts.append(f'<text x="{sx:.1f}" y="{y + 8.5:.1f}" text-anchor="end" font-size="8.2" class="po-mb-pk">{pk_s}</text>')
+            else:
+                texts.append(f'<text x="{sx:.1f}" y="{y + 3.5:.1f}" text-anchor="end" font-size="10.2" class="po-mb-score">{sc}</text>')
+        elif n.get("tag"):
+            texts.append(f'<text x="{sx:.1f}" y="{y + 3.0:.1f}" text-anchor="end" font-size="8.8" class="po-mb-tag">{escape(n["tag"])}</text>')
+
+        # 昇格バッジ（決勝の右端）
+        if is_root:
+            px = x + stub_w + 4.0
+            py = y - 9.0
+            won_root = bool(ws)
+            pcls = "po-mb-pill po-mb-pill--win" if won_root else "po-mb-pill"
+            tcls = "po-mb-pill-txt po-mb-pill-txt--win" if won_root else "po-mb-pill-txt"
+            texts.append(f'<rect x="{px:.1f}" y="{py:.1f}" width="{pill_w}" height="18" rx="4" class="{pcls}"/>')
+            texts.append(f'<text x="{px + pill_w / 2.0:.1f}" y="{y + 3.3:.1f}" text-anchor="middle" font-size="9.2" class="{tcls}">{escape(promo)}</text>')
+
+    draw_node(root, is_root=True)
+    aria = f'{btitle} トーナメント図' if btitle else "トーナメント図"
+    body = "".join(gray_lines) + "".join(win_lines) + "".join(texts)
+    return (f'<svg viewBox="0 0 {width} {height}" xmlns="http://www.w3.org/2000/svg" role="img" '
+            f'aria-label="{escape(aria)}" class="po-mb-svg">{body}</svg>')
+
+
+def render_mini_bracket_card(blocks: list[dict], title: str = "トーナメント図") -> str:
+    if not blocks:
+        return ""
+    items = "".join(f'<div class="po-mb-block">{render_mini_bracket_svg(b)}</div>' for b in blocks)
+    return (f'<div class="po-mb-card">'
+            f'<div class="po-mb-title"><i class="fas fa-sitemap"></i> {escape(title)}</div>'
+            f'<div class="po-mb-blocks">{items}</div>'
+            f'</div>')
+
+
+def _build_region_mini_bracket(br: dict, outs: dict, region: dict) -> str:
+    """地域の bracket 定義からミニトーナメント図カードを生成する（2回戦以上の山が無ければ空文字）。"""
+    by_id = {}
+    referenced = set()
+    for g in br["games"]:
+        gid = g.get("id", g["game"])
+        by_id[gid] = g
+        for s_ in g.get("from") or []:
+            referenced.add(s_)
+        for side_k in ("home", "away"):
+            ref = g.get(side_k)
+            if isinstance(ref, dict) and "from" in ref:
+                referenced.add(ref["from"])
+
+    def has_child_match(g: dict) -> bool:
+        if g.get("from"):
+            return True
+        return any(isinstance(g.get(k), dict) and "from" in g.get(k) for k in ("home", "away"))
+
+    def make_leaf(ref) -> dict:
+        pref, k = ref
+        o = outs[pref]
+        p = o["picked"][k - 1] if len(o["picked"]) >= k else None
+        nm = DISPLAY.get(p["team"], p["team"]) if p else f'{region["prefs"][pref]}{k}位'
+        return {"kind": "team", "name": nm}
+
+    def make_node(gid: str) -> dict:
+        g = by_id[gid]
+        src = g.get("from")
+        if src and len(src) == 2:
+            h_node, a_node = make_node(src[0]), make_node(src[1])
+        else:
+            href, aref = g["home"], g["away"]
+            h_node = make_node(href["from"]) if (isinstance(href, dict) and "from" in href) else make_leaf(href)
+            a_node = make_node(aref["from"]) if (isinstance(aref, dict) and "from" in aref) else make_leaf(aref)
+        res = g.get("result")
+        return {
+            "kind": "match",
+            "tag": _short_tag(g["game"]),
+            "home": h_node,
+            "away": a_node,
+            "result": res,
+            "winner_side": _result_winner_side(res),
+        }
+
+    promo_badge = "2部昇格" if region.get("dest_label", "").endswith("2部") else "昇格"
+    blocks = []
+    for g in br["games"]:
+        gid = g.get("id", g["game"])
+        if gid in referenced or not has_child_match(g):
+            continue
+        root = make_node(gid)
+        d = _tree_depth(root)
+        rlabels = ["1回戦", "2回戦", "決勝"] if d == 3 else ["1回戦", "決定戦"]
+        blocks.append({
+            "title": _block_title(g["game"]),
+            "round_labels": rlabels,
+            "root": root,
+            "promo_badge": promo_badge,
+        })
+    return render_mini_bracket_card(blocks)
+
+
 def region_html(w: World, region: dict, outs: dict) -> str:
     head = f'<h3 class="ppo-h3">{escape(region["name"])}（{escape(region["dest_label"])}' \
            f'{"・自動昇格圏" if region.get("auto_promotion") else ""}）</h3>'
@@ -523,13 +801,22 @@ def region_html(w: World, region: dict, outs: dict) -> str:
             ref_desc = "「◯県代表」"
         else:
             ref_desc = "「◯県◯位」"
+        table_html = (
+            '<div class="ppo-scroll"><table class="ih-history-table ppo-table ppo-bracket"><thead><tr><th>試合</th><th>日時・会場</th>'
+            '<th>' + col_head + '</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>"
+        )
+        mini_html = _build_region_mini_bracket(br, outs, region)
+        body_html = (
+            f'<div class="po-layout"><div class="po-layout__aside">{mini_html}</div>'
+            f'<div class="po-layout__main">{table_html}</div></div>'
+            if mini_html else table_html
+        )
         return (head + f'<p class="ih-note">組み合わせ（試合番号・日時・会場・{ref_desc}）は '
                 f'<a href="{escape(br["source_url"])}" target="_blank" rel="noopener">{escape(br["source_label"])}</a> の発表（'
                 f'{escape(br["venue_note"])}）。'
                 + conf_msg
                 + (escape(br["note"]) if br.get("note") else "") + '</p>'
-                '<div class="ppo-scroll"><table class="ih-history-table ppo-table ppo-bracket"><thead><tr><th>試合</th><th>日時・会場</th>'
-                '<th>' + col_head + '</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>"
+                + body_html
                 + (f'<p class="ih-note">{blocked[4:]}</p>' if blocked else ""))
     rows = "".join(pref_row(outs[p], nm) for p, nm in region["prefs"].items())
     return (head + note + '<div class="ppo-scroll"><table class="ih-history-table ppo-table"><thead><tr><th>県</th>'
