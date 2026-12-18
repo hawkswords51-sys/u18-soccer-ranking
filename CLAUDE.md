@@ -1,5 +1,9 @@
 # u18-soccer-ranking 運営メモ（Claude Code用）
 
+> **Claude Code 以外のAIツール（Antigravity・Muse など）へ：** このファイルの「任せている範囲」は
+> Claude Code だけのもの。あなたの作業範囲とルールは **AGENTS.md** に書いてあるので、そちらに従うこと
+> （main への commit・push はしない、など）。
+
 ## このリポジトリ
 - 全国U-18サッカーのリーグ・大会情報サイト https://u18-soccer.com
 - 運営者 Kei（救急科専門医・非エンジニア）。専門用語は避け、素人にわかる言葉で説明すること。

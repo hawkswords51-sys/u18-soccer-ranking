@@ -1,8 +1,12 @@
-# u18-soccer-ranking 作業ルール（Antigravity CLI / agy 用）
+# u18-soccer-ranking 作業ルール（Claude Code 以外のAIツール用）
 
-このファイルは agy がこのフォルダで作業するときのルール。必ず守ること。
-背景の詳しい説明は CLAUDE.md にあるが、CLAUDE.md の「任せている範囲」は Claude Code 向けで、
-agy には当てはまらない。agy の範囲はこのファイルのとおり。
+このファイルは、Claude Code 以外のAIツールがこのリポジトリで作業するときのルール。必ず守ること。
+対象：**Antigravity**（Gemini のアプリ・agy CLI）、**Muse**、そのほか AGENTS.md を読むツールすべて。
+以下「AIツール」と書く。
+
+背景の詳しい説明は CLAUDE.md にあるが、CLAUDE.md の「任せている範囲」（git 操作すべてを任せる、など）は
+**Claude Code だけ**に当てはまる。AIツールの範囲はこのファイルのとおり。CLAUDE.md と食い違ったら、
+このファイルを優先する。
 
 ## このリポジトリ
 - 全国U-18サッカーのリーグ・大会情報サイト https://u18-soccer.com
@@ -10,25 +14,36 @@ agy には当てはまらない。agy の範囲はこのファイルのとおり
 - 運営ルールの正本：~/Documents/Claude/Projects/u18-soccer.com運営/運営マスター手順書.md
   判断に迷ったら読む。
 
-## agy の担当範囲
+## AIツールの担当範囲
 | 工程 | 担当 |
 |---|---|
-| 調べる・読む・計画を立てる | agy |
-| ファイルの書き換え（スクリプト・CSS・JS・データ・チームページ） | agy |
-| /tmp にコピーしての検証 | agy |
-| **git の書き込み操作すべて**（add・commit・push・rebase・stash・reset・checkout・restore・merge・pull） | **Claude Code（agy はやらない）** |
-| ファイル削除 | Kei の承認が要る（agy は勝手にやらない） |
+| 調べる・読む・計画を立てる | AIツール |
+| ファイルの書き換え（スクリプト・CSS・JS・データ・チームページ） | AIツール |
+| /tmp にコピーしての検証 | AIツール |
+| **main への commit・push、git の書き込み操作**（add・commit・push・rebase・stash・reset・checkout・restore・merge・pull） | **Claude Code（AIツールはやらない）** ※下の「GitHub上で直接作業するツール」は例外あり |
+| ファイル削除 | Kei の承認が要る（AIツールは勝手にやらない） |
 
-作業が終わったら、**変えたファイルの一覧と、それぞれ何を変えたか**を Kei に報告して止まる。
-commit と push は Kei が Claude Code に頼む。git status・git diff・git log など「見るだけ」の
-git コマンドは使ってよい。
+作業が終わったら、**変えたファイルの一覧と、それぞれ何を変えたか、出典のURL**を Kei に報告して止まる。
+main への commit と push は Kei が Claude Code に頼む。Claude Code が出典を照合してから公開する。
+git status・git diff・git log など「見るだけ」の git コマンドは使ってよい。
+
+### GitHub上で直接作業するツール（Muse など）
+Kei のパソコンのフォルダではなく、GitHub のリポジトリを直接書き換えるツールは、変更を残すために
+commit が要る。その場合だけ、次の形に限って commit・push してよい。
+- **main ブランチには絶対に commit・push しない。** main に入ると GitHub Actions が動き、
+  2〜3分で本番サイト（u18-soccer.com）に出てしまう。
+- 作業ごとに **別のブランチ**（名前は `ツール名/内容-YYYYMMDD`、例 `muse/tohoku-playoff-20261219`）を作り、
+  そこにだけ commit・push する。プルリクエストを作るのはよいが、**マージはしない**。
+- 意図したファイルだけを commit する。生成スクリプトが作り直した HTML・sitemap.xml は入れない。
+- 終わったら、ブランチ名と変えたファイルの一覧を Kei に報告して止まる。main への取り込みは
+  Kei が Claude Code に頼む。
 
 ## 絶対に守ること
 1. **生成スクリプトをリポジトリ内で実行しない。** scraper/generate_*.py などをこのフォルダで
    走らせると sitemap.xml が壊れる。「--help」を付けても本体が動くので、引数付きでも同じ。
    検証は必ず `cp -R` でリポジトリを /tmp にコピーし、コピーの中で実行する。
-2. **git add -A / git add . を使わない。** そもそも add・commit は agy の担当外。
-3. **git push --force は絶対に使わない。** push も agy の担当外。
+2. **git add -A / git add . を使わない。** そもそも add・commit は AIツールの担当外（GitHub上で直接作業するツールも、ファイルを1つずつ選ぶ）。
+3. **git push --force は絶対に使わない。** main への push も AIツールの担当外。
 4. **ファイルを削除しない。** 削除が必要なら理由を添えて Kei に聞く。
 5. **自分が変えていないファイルの変更を元に戻さない。** 作業フォルダには、別の作業の
    書きかけが残っていることがある（git status に出る）。git checkout / restore / stash で
@@ -40,7 +55,7 @@ git コマンドは使ってよい。
 
 ## 公開の仕組み（知識として）
 - main に push すると GitHub Actions がページを再生成してデプロイする。反映まで2〜3分。
-- push は Claude Code がやるので、agy が push してはいけない。
+- main への push は Claude Code がやるので、AIツールが main に push してはいけない。
 
 ## チームページ（data/team-profiles/**）を書くときのチェック
 - frontmatter の YAML が壊れていないか。`name:` は data/teams.json の表記と完全一致か。
