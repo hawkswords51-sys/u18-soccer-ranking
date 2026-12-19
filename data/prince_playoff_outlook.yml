@@ -204,8 +204,8 @@ tokai_bracket:
 tohoku_bracket:
   source_url: "https://tohoku-fa.jp/pub/wp-content/uploads/2026/04/%E2%91%A1_%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B9%E3%83%AA%E3%83%BC%E3%82%B0-2026%E6%9D%B1%E5%8C%97-%E3%83%97%E3%83%AC%E3%83%BC%E3%82%AA%E3%83%95-%E9%96%8B%E5%82%AC%E8%A6%81%E9%A0%85%E6%9C%80%E7%B5%82%E7%89%88-%EF%BC%88%E6%96%B0%E3%83%AB%E3%83%BC%E3%83%AB%E9%81%A9%E7%94%A8%EF%BC%89.pdf"
   source_label: "東北サッカー協会（開催要項・組合せ）"
-  result_source_url: "https://koko-soccer.com/score/4639"
-  result_source_label: "高校サッカードットコム「プリンスリーグ東北 プレーオフ（参入戦）」"
+  result_source_url: "https://tohoku-fa.jp/score/2026/prince2026_playoff/"
+  result_source_label: "東北サッカー協会「プリンスリーグ2026東北 プレーオフ」試合日程・結果"
   result_source_date: "2026年12月19日閲覧"
   promote_label: "昇格決定"     # 東北は1部制
   venue_note: "12月17日（木）〜21日（月）・宮城県（予備日 12月22日（火））"
@@ -217,8 +217,8 @@ tohoku_bracket:
     - {id: "r1_4", game: "1回戦（右）", when: "12/17(木) 13:30", venue: "松島フットボールセンター P2", home: [akita, 2], away: [yamagata, 2], result: {home: 1, away: 0}}
     - {id: "r2_1", game: "2回戦（左）", when: "12/19(土) 11:00", venue: "みやぎ生協めぐみ野フットボール場C", home: [aomori, 1], away: {from: "r1_1", label: "1回戦（東北生文大 vs 盛岡大附属）の勝者"}, result: {home: 3, away: 0}}
     - {id: "r2_2", game: "2回戦（左）", when: "12/19(土) 11:00", venue: "SAKANアスリートパーク鳥の海", home: {from: "r1_2", label: "1回戦（ノースアジア大明桜 vs 聖光学院）の勝者"}, away: [yamagata, 1], result: {home: 0, away: 0, pk: [5, 6]}}
-    - {id: "r2_3", game: "2回戦（右）", when: "12/19(土) 13:30", venue: "みやぎ生協めぐみ野フットボール場C", home: [fukushima, 1], away: {from: "r1_3", label: "1回戦（ヴァンラーレ八戸 vs 盛岡中央）の勝者"}}
-    - {id: "r2_4", game: "2回戦（右）", when: "12/19(土) 13:30", venue: "SAKANアスリートパーク鳥の海", home: {from: "r1_4", label: "1回戦（秋田商業 vs 日大山形）の勝者"}, away: [miyagi, 1]}
+    - {id: "r2_3", game: "2回戦（右）", when: "12/19(土) 13:30", venue: "みやぎ生協めぐみ野フットボール場C", home: [fukushima, 1], away: {from: "r1_3", label: "1回戦（ヴァンラーレ八戸 vs 盛岡中央）の勝者"}, result: {home: 1, away: 1, pk: [3, 4]}}
+    - {id: "r2_4", game: "2回戦（右）", when: "12/19(土) 13:30", venue: "SAKANアスリートパーク鳥の海", home: {from: "r1_4", label: "1回戦（秋田商業 vs 日大山形）の勝者"}, away: [miyagi, 1], result: {home: 2, away: 4}}
     - {id: "r3_1", game: "3回戦（左決勝）", when: "12/21(月) 11:00", venue: "松島フットボールセンター P1", text: "左ブロック決勝：2回戦（めぐみ野 11:00）の勝者 vs 2回戦（鳥の海 11:00）の勝者（勝者が昇格）", from: ["r2_1", "r2_2"], promote: true}
     - {id: "r3_2", game: "3回戦（右決勝）", when: "12/21(月) 11:00", venue: "松島フットボールセンター P2", text: "右ブロック決勝：2回戦（めぐみ野 13:30）の勝者 vs 2回戦（鳥の海 13:30）の勝者（勝者が昇格）", from: ["r2_3", "r2_4"], promote: true}
     - {id: "p3", game: "第3参入決定戦", when: "12/22(火) 11:00", venue: "松島フットボールセンター P1", text: "要項では、東北から2チームがプレミアへ昇格した場合に行う試合。2026年は昇格チームがなく、条件に当たらない"}
