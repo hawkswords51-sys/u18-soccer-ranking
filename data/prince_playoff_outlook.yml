@@ -158,7 +158,7 @@ kansai_bracket:
   result_source_url: "https://koko-soccer.com/score/4647"
   result_source_label: "高校サッカードットコム「プリンスリーグ関西 プレーオフ（参入戦）」"
   result_source2_url: "https://www.juniorsoccer-news.com/posts/post-1958630"
-  result_source2_label: "ジュニアサッカーNEWS「プリンスリーグ関西プレーオフ（参入戦）」（P1・P5）"
+  result_source2_label: "ジュニアサッカーNEWS「プリンスリーグ関西プレーオフ（参入戦）」（P1・P5・P6）"
   result_source_date: "2026年12月19日閲覧"
   venue_note: "12月19日（土）・20日（日）・ビックレイクB／輝きの杜SANTOFIELD A（水口スポーツの森多目的グラウンドA）"
   note: "45分ハーフで、同点はPK方式（延長なし）。会場・キックオフ時間は変更の可能性があります（公式PDFの注記）。"
@@ -168,7 +168,7 @@ kansai_bracket:
     - {game: "P3", when: "12/19(土) 12:00", venue: "輝きの杜A", home: [kyoto, 1], away: [hyogo, 2], result: {home: 4, away: 0}}
     - {game: "P4", when: "12/19(土) 12:00", venue: "ビックレイクB", home: [shiga, 2], away: [wakayama, 1], result: {home: 1, away: 0}}
     - {game: "P5", when: "12/19(土) 14:30", venue: "輝きの杜A", home: [hyogo, 1], away: [osaka, 2], result: {home: 2, away: 3}}
-    - {game: "P6", when: "12/19(土) 14:30", venue: "ビックレイクB", home: [wakayama, 2], away: [nara, 1]}
+    - {game: "P6", when: "12/19(土) 14:30", venue: "ビックレイクB", home: [wakayama, 2], away: [nara, 1], result: {home: 0, away: 0, pk: [4, 2]}}
     - {game: "P7", when: "12/20(日) 9:30", venue: "ビックレイクB", text: "P1の勝者 vs P2の勝者（勝者が2部に昇格）", from: ["P1", "P2"], promote: true}
     - {game: "P8", when: "12/20(日) 12:00", venue: "ビックレイクB", text: "P3の勝者 vs P4の勝者（勝者が2部に昇格）", from: ["P3", "P4"], promote: true}
     - {game: "P9", when: "12/20(日) 14:30", venue: "ビックレイクB", text: "P5の勝者 vs P6の勝者（勝者が2部に昇格）", from: ["P5", "P6"], promote: true}
@@ -258,13 +258,15 @@ kyushu_bracket:
   source_label: "プリンスリーグ九州 公式（組み合わせは高校サッカードットコム等で確認）"
   result_source_url: "https://www.juniorsoccer-news.com/posts/post-1985551"
   result_source_label: "ジュニアサッカーNEWS「プリンスリーグ九州参入戦」"
+  result_source2_url: "https://www.giravanz.jp/academy-info/29365/"
+  result_source2_label: "ギラヴァンツ北九州 公式「プリンスリーグ2026九州 参入戦1回戦」（1回戦③）"
   result_source_date: "2026年12月19日閲覧"
   venue_note: "12月19日（土）・20日（日）・宮崎県都城市"
   note: "参入決定戦を勝ち抜いた2チームが来季のプリンス九州2部へ昇格します（実施要項9条）。"
   games:
     - {id: "k1_1", game: "1回戦①", when: "12/19(土) 11:00", venue: "", home: [nagasaki, 1], away: [okinawa, 1], result: {home: 4, away: 0}}
     - {id: "k1_2", game: "1回戦②", when: "12/19(土) 11:00", venue: "", home: [kumamoto, 1], away: [oita, 1], result: {home: 2, away: 1}}
-    - {id: "k1_3", game: "1回戦③", when: "12/19(土) 13:30", venue: "", home: [miyazaki, 1], away: [fukuoka, 1]}
+    - {id: "k1_3", game: "1回戦③", when: "12/19(土) 13:30", venue: "", home: [miyazaki, 1], away: [fukuoka, 1], result: {home: 2, away: 3}}
     - {id: "k1_4", game: "1回戦④", when: "12/19(土) 13:30", venue: "", home: [saga, 1], away: [kagoshima, 1]}
     - {id: "k2_1", game: "参入決定戦①", when: "12/20(日) 11:00", venue: "", text: "1回戦①（創成館 vs 沖縄SV U-18）の勝者 vs 1回戦②（熊本商業 vs 大分鶴崎）の勝者（勝者が2部に昇格）", from: ["k1_1", "k1_2"], promote: true}
     - {id: "k2_2", game: "参入決定戦②", when: "12/20(日) 13:30", venue: "", text: "1回戦③（宮崎日大 vs ギラヴァンツ北九州U-18）の勝者 vs 1回戦④（佐賀東2nd vs 鹿児島ユナイテッドFC U-18）の勝者（勝者が2部に昇格）", from: ["k1_3", "k1_4"], promote: true}
