@@ -254,11 +254,14 @@ kyushu_bracket:
   ref_style: "代表"
   source_url: "https://www.pl-kyushu.com/abstract"
   source_label: "プリンスリーグ九州 公式（組み合わせは高校サッカードットコム等で確認）"
+  result_source_url: "https://www.juniorsoccer-news.com/posts/post-1985551"
+  result_source_label: "ジュニアサッカーNEWS「プリンスリーグ九州参入戦」"
+  result_source_date: "2026年12月19日閲覧"
   venue_note: "12月19日（土）・20日（日）・宮崎県都城市"
   note: "参入決定戦を勝ち抜いた2チームが来季のプリンス九州2部へ昇格します（実施要項9条）。"
   games:
-    - {id: "k1_1", game: "1回戦①", when: "12/19(土) 11:00", venue: "", home: [nagasaki, 1], away: [okinawa, 1]}
-    - {id: "k1_2", game: "1回戦②", when: "12/19(土) 11:00", venue: "", home: [kumamoto, 1], away: [oita, 1]}
+    - {id: "k1_1", game: "1回戦①", when: "12/19(土) 11:00", venue: "", home: [nagasaki, 1], away: [okinawa, 1], result: {home: 4, away: 0}}
+    - {id: "k1_2", game: "1回戦②", when: "12/19(土) 11:00", venue: "", home: [kumamoto, 1], away: [oita, 1], result: {home: 2, away: 1}}
     - {id: "k1_3", game: "1回戦③", when: "12/19(土) 13:30", venue: "", home: [miyazaki, 1], away: [fukuoka, 1]}
     - {id: "k1_4", game: "1回戦④", when: "12/19(土) 13:30", venue: "", home: [saga, 1], away: [kagoshima, 1]}
     - {id: "k2_1", game: "参入決定戦①", when: "12/20(日) 11:00", venue: "", text: "1回戦①（創成館 vs 沖縄SV U-18）の勝者 vs 1回戦②（熊本商業 vs 大分鶴崎）の勝者（勝者が2部に昇格）", from: ["k1_1", "k1_2"], promote: true}
