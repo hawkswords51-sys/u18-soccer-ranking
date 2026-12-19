@@ -3,7 +3,7 @@
   "season": "2026",
   "source": "https://www.jfa.jp/match/takamado_jfa_u18_prince2026/kyushu/#league2",
   "sourceName": "JFA公式",
-  "lastUpdated": "2026-12-19",
+  "lastUpdated": "2026-12-20",
   "teams": [
     {
       "name": "佐賀東",
@@ -97,6 +97,18 @@
     },
     {
       "rank": 5,
+      "team": "サガン鳥栖U-18 2nd",
+      "pts": 25,
+      "played": 18,
+      "won": 7,
+      "drawn": 4,
+      "lost": 7,
+      "gf": 36,
+      "ga": 27,
+      "gd": 9
+    },
+    {
+      "rank": 6,
       "team": "鵬翔",
       "pts": 25,
       "played": 18,
@@ -108,28 +120,16 @@
       "gd": -4
     },
     {
-      "rank": 6,
-      "team": "サガン鳥栖U-18 2nd",
-      "pts": 22,
-      "played": 17,
-      "won": 6,
-      "drawn": 4,
-      "lost": 7,
-      "gf": 30,
-      "ga": 27,
-      "gd": 3
-    },
-    {
       "rank": 7,
       "team": "大津3rd",
       "pts": 22,
-      "played": 17,
+      "played": 18,
       "won": 7,
       "drawn": 1,
-      "lost": 9,
+      "lost": 10,
       "gf": 34,
-      "ga": 41,
-      "gd": -7
+      "ga": 47,
+      "gd": -13
     },
     {
       "rank": 8,
@@ -1152,10 +1152,10 @@
       "md": 18,
       "date": "2026-12-19",
       "home": "サガン鳥栖U-18 2nd",
-      "hs": null,
-      "as": null,
+      "hs": 6,
+      "as": 0,
       "away": "大津3rd",
-      "status": "scheduled",
+      "status": "played",
       "venue": "ネストヴィレッジ",
       "kickoff": "11:00"
     }
