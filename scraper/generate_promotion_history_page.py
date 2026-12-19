@@ -891,6 +891,8 @@ def _prince_source_html(R):
         rs = f"結果：<a href='{e(R['result_source'])}' rel='noopener' target='_blank'>{e(R.get('result_source_name', R['result_source']))}</a>"
         if R.get("result_source2"):
             rs += f"・<a href='{e(R['result_source2'])}' rel='noopener' target='_blank'>{e(R.get('result_source2_name', R['result_source2']))}</a>"
+        if R.get("result_source3"):
+            rs += f"・<a href='{e(R['result_source3'])}' rel='noopener' target='_blank'>{e(R.get('result_source3_name', R['result_source3']))}</a>"
         if R.get("result_source_date"):
             rs += f"（{e(R['result_source_date'])}）"
         parts.append(rs)

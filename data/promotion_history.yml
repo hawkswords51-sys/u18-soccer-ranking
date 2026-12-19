@@ -105,7 +105,7 @@ seasons:
       - { date: "12/19（土）〜23（水）", text: "関東の参入戦（12/19の1回戦が終わり、21日の参入決定戦は市立船橋B vs 健大高崎、山梨学院B vs 武南。勝った2チームが代表①②。23日は代表③の場合あり）" }
       - { date: "12/19（土）・20（日）", text: "関西の参入戦（12/19の1回戦が終わり、20日の決定戦は大阪学院 vs 奈良育英、東山B vs 水口、近大附属 vs 初芝橋本。勝った3チームが昇格）" }
       - { date: "12/19（土）・20（日）", text: "中国の参入戦（12/19の1回戦が終わり、20日の決定戦はサンフレッチェ広島セカンド vs 米子北セカンド、如水館 vs 創志学園。勝った2チームが昇格）" }
-      - { date: "12/19（土）・20（日）", text: "九州の参入戦（12/19の1回戦は創成館・熊本商業・ギラヴァンツ北九州U-18が勝利。佐賀東2nd vs 鹿児島ユナイテッドFC U-18は結果の確認待ち。20日の決定戦で昇格2チーム決定）" }
+      - { date: "12/19（土）・20（日）", text: "九州の参入戦（12/19の1回戦が終わり、20日の決定戦は創成館 vs 熊本商業、ギラヴァンツ北九州U-18 vs 鹿児島ユナイテッドFC U-18。勝った2チームが昇格）" }
     prince_playoffs:
       - region: 東北
         status: in_progress
@@ -263,7 +263,7 @@ seasons:
               - { home: "徳島北", home_slot: "徳島", score: "1-2", away: "高知中央", away_slot: "高知", winner: away }
       - region: 九州
         status: in_progress
-        status_label: "進行中（1回戦3試合終了・決定戦 12/20）"
+        status_label: "進行中（1回戦終了・決定戦 12/20）"
         dates: "2026年12月19日（土）・20日（日）／宮崎県都城市"
         source_name: "プリンスリーグ九州 公式（組み合わせは高校サッカードットコム等で確認）"
         source: "https://www.pl-kyushu.com/abstract"
@@ -271,20 +271,23 @@ seasons:
         result_source: "https://www.juniorsoccer-news.com/posts/post-1985551"
         result_source2_name: "ギラヴァンツ北九州 公式「プリンスリーグ2026九州 参入戦1回戦」（1回戦③）"
         result_source2: "https://www.giravanz.jp/academy-info/29365/"
+        result_source3_name: "鹿児島ユナイテッドFC 公式「【U-18】プリンスリーグ九州 参入戦について」（1回戦④）"
+        result_source3: "https://kufc.co.jp/2026/12/19/u18-204/"
         result_source_date: "2026年12月19日閲覧"
         promoted: []
-        note: "12月20日の参入決定戦の勝者2チームが2027年プリンス九州2部へ昇格。決定戦②は1回戦（13:30）の勝者同士。"
+        note: "12月20日の参入決定戦の勝者2チームが2027年プリンス九州2部へ昇格。"
         rounds:
           - name: "1回戦（12/19）"
             matches:
               - { home: "創成館", home_slot: "長崎", score: "4-0", away: "沖縄SV U-18", away_slot: "沖縄", winner: home }
               - { home: "熊本商業", home_slot: "熊本", score: "2-1", away: "大分鶴崎", away_slot: "大分", winner: home }
               - { home: "宮崎日大", home_slot: "宮崎", score: "2-3", away: "ギラヴァンツ北九州U-18", away_slot: "福岡", winner: away }
-              - { home: "佐賀東2nd", home_slot: "佐賀", when: "13:30", away: "鹿児島ユナイテッドFC U-18", away_slot: "鹿児島" }
+              - { home: "佐賀東2nd", home_slot: "佐賀", score: "0-5", away: "鹿児島ユナイテッドFC U-18", away_slot: "鹿児島", winner: away }
           - name: "参入決定戦（12/20・予定）"
             decides: true
             matches:
               - { home: "創成館", home_slot: "長崎", when: "11:00", away: "熊本商業", away_slot: "熊本" }
+              - { home: "ギラヴァンツ北九州U-18", home_slot: "福岡", when: "13:30", away: "鹿児島ユナイテッドFC U-18", away_slot: "鹿児島" }
     leagues: []
   - id: "2025-2026"
     label: "2025年 → 2026年"
