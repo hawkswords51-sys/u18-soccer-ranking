@@ -104,7 +104,7 @@ seasons:
       - { date: "12/19（土）・21（月）", text: "東北の参入戦（12/19の2回戦が終わり、21日の各ブロック決勝は左＝八戸学院野辺地西 vs 山形明正、右＝ヴァンラーレ八戸 vs 仙台育英。勝った2チームが昇格）" }
       - { date: "12/19（土）〜23（水）", text: "関東の参入戦（12/19の1回戦が終わり、21日の参入決定戦は市立船橋B vs 健大高崎、山梨学院B vs 武南。勝った2チームが代表①②。23日は代表③の場合あり）" }
       - { date: "12/19（土）・20（日）", text: "関西の参入戦（12/19の1回戦が終わり、20日の決定戦は大阪学院 vs 奈良育英、東山B vs 水口、近大附属 vs 初芝橋本。勝った3チームが昇格）" }
-      - { date: "12/19（土）・20（日）", text: "中国の参入戦（12/19の1回戦はサンフレッチェ広島セカンド・米子北セカンド・如水館が勝利。20日の決定戦①はサンフレッチェ広島セカンド vs 米子北セカンド、②で残り1枠を決定）" }
+      - { date: "12/19（土）・20（日）", text: "中国の参入戦（12/19の1回戦が終わり、20日の決定戦はサンフレッチェ広島セカンド vs 米子北セカンド、如水館 vs 創志学園。勝った2チームが昇格）" }
       - { date: "12/19（土）・20（日）", text: "九州の参入戦（12/19の1回戦は創成館・熊本商業・ギラヴァンツ北九州U-18が勝利。佐賀東2nd vs 鹿児島ユナイテッドFC U-18は結果の確認待ち。20日の決定戦で昇格2チーム決定）" }
     prince_playoffs:
       - region: 東北
@@ -223,26 +223,29 @@ seasons:
               - { home: "近大附属", home_slot: "大阪2", when: "14:30", away: "初芝橋本", away_slot: "和歌山2" }
       - region: 中国
         status: in_progress
-        status_label: "進行中（1回戦3試合終了・決定戦 12/20）"
+        status_label: "進行中（1回戦終了・決定戦 12/20）"
         dates: "2026年12月19日（土）・20日（日）／岡山県（予備日 12月22日）"
         source_name: "ジュニアサッカーNEWS（組み合わせ表画像・サンフレッチェ広島ユース公式等で確認）"
         source: "https://www.juniorsoccer-news.com/posts/post-1916469-2-77"
         result_source_name: "高校サッカードットコム「プリンスリーグ中国 プレーオフ（参入戦）」"
         result_source: "https://koko-soccer.com/score/4644"
+        result_source2_name: "創志学園高校サッカー部 公式Instagram（1回戦④）"
+        result_source2: "https://www.instagram.com/p/DhHzHu5IFPR/"
         result_source_date: "2026年12月19日閲覧"
         promoted: []
-        note: "12月20日の参入決定戦の勝者2チームが2027年プリンス中国へ昇格。決定戦②は如水館 vs 宇部鴻城・創志学園の勝者。"
+        note: "12月20日の参入決定戦の勝者2チームが2027年プリンス中国へ昇格。"
         rounds:
           - name: "1回戦（12/19）"
             matches:
               - { home: "サンフレッチェ広島セカンド", home_slot: "広島1", score: "5-0", away: "倉敷", away_slot: "岡山2", winner: home }
               - { home: "米子北セカンド", home_slot: "鳥取1", score: "3-1", away: "西京", away_slot: "山口1", winner: home }
               - { home: "如水館", home_slot: "広島2", score: "3-1", away: "益田東", away_slot: "島根1", winner: home }
-              - { home: "宇部鴻城", home_slot: "山口2", when: "13:30", away: "創志学園", away_slot: "岡山1" }
+              - { home: "宇部鴻城", home_slot: "山口2", score: "0-0", pk: "3-4", away: "創志学園", away_slot: "岡山1", winner: away }
           - name: "参入決定戦（12/20・予定）"
             decides: true
             matches:
               - { home: "サンフレッチェ広島セカンド", home_slot: "広島1", when: "11:00", away: "米子北セカンド", away_slot: "鳥取1" }
+              - { home: "如水館", home_slot: "広島2", when: "13:30", away: "創志学園", away_slot: "岡山1" }
       - region: 四国
         dates: "2026年12月19日（土）／愛媛県総合運動公園球技場"
         source_name: "プリンスリーグ四国 公式"
