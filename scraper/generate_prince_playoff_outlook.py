@@ -823,7 +823,10 @@ def region_html(w: World, region: dict, outs: dict) -> str:
                 + conf_msg
                 + (escape(br["note"]) if br.get("note") else "")
                 + (f'出典：結果は<a href="{escape(br["result_source_url"])}" target="_blank" rel="noopener">'
-                   f'{escape(br["result_source_label"])}</a>（{escape(br["result_source_date"])}）。'
+                   f'{escape(br["result_source_label"])}</a>'
+                   + (f'・<a href="{escape(br["result_source2_url"])}" target="_blank" rel="noopener">'
+                      f'{escape(br["result_source2_label"])}</a>' if br.get("result_source2_url") else "")
+                   + f'（{escape(br["result_source_date"])}）。'
                    if br.get("result_source_url") else "")
                 + '</p>'
                 + body_html
