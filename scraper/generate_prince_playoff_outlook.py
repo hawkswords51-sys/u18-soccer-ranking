@@ -785,7 +785,13 @@ def region_html(w: World, region: dict, outs: dict) -> str:
         blocked = "".join(blocked_html(outs[p]).replace("<br>", f'<br><span class="ppo-sub">{escape(region["prefs"][p])}</span> ', 1)
                           for p in region["prefs"] if outs[p].get("blocked"))
         if all_conf:
-            conf_msg = "出場チームと結果は公式の発表によります。" if has_result else "出場チームと組み合わせは確定しています。"
+            if not has_result:
+                conf_msg = "出場チームと組み合わせは確定しています。"
+            elif br.get("result_source_url"):
+                # 結果の出典が別にある（公式未掲載で報道サイトから取った等）ときは「結果は公式」と書かない
+                conf_msg = "出場チームは公式の発表によります。"
+            else:
+                conf_msg = "出場チームと結果は公式の発表によります。"
             col_head = "組み合わせ・結果" if has_result else "組み合わせ"
         elif any_conf:
             conf_msg = "確定したチームは公式の発表、未定の枠は県1部の今の順位から入れています。"
