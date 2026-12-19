@@ -229,11 +229,14 @@ shikoku_bracket:
   ref_style: "代表"
   source_url: "https://pl-shikoku.com/?page_id=11"
   source_label: "プリンスリーグ四国 公式"
+  result_source_url: "https://koko-soccer.com/score/4643"
+  result_source_label: "高校サッカードットコム「プリンスリーグ四国 プレーオフ（参入戦）」"
+  result_source_date: "2026年12月19日閲覧"
   promote_label: "昇格決定"     # 四国は1部制
   venue_note: "12月19日（土）・愛媛県総合運動公園球技場（予備日 12月20日（日）・伊予市しおさい公園）"
   note: "90分で、同点なら延長20分、なお決まらなければPK方式。1回戦に勝った2チームがプリンス四国へ自動昇格（要項19項）。"
   games:
-    - {game: "参入戦①", when: "12/19(土) 10:30", venue: "愛媛県総合運動公園球技場", home: [ehime, 1], away: [kagawa, 1], promote: true}
+    - {game: "参入戦①", when: "12/19(土) 10:30", venue: "愛媛県総合運動公園球技場", home: [ehime, 1], away: [kagawa, 1], promote: true, result: {home: 0, away: 0, pk: [5, 3]}}
     - {game: "参入戦②", when: "12/19(土) 13:30", venue: "愛媛県総合運動公園球技場", home: [tokushima, 1], away: [kochi, 1], promote: true}
     - {game: "予備日", when: "12/20(日)", venue: "伊予市しおさい公園", text: "四国代表（愛媛FC U-18）がプレミアプレーオフで昇格した場合に行う予定だった試合。愛媛FC U-18 は12/11に敗れて昇格しなかったため、昇格チームを決める試合の条件に当たらない"}
 
