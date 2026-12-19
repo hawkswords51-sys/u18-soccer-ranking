@@ -815,7 +815,11 @@ def region_html(w: World, region: dict, outs: dict) -> str:
                 f'<a href="{escape(br["source_url"])}" target="_blank" rel="noopener">{escape(br["source_label"])}</a> の発表（'
                 f'{escape(br["venue_note"])}）。'
                 + conf_msg
-                + (escape(br["note"]) if br.get("note") else "") + '</p>'
+                + (escape(br["note"]) if br.get("note") else "")
+                + (f'出典：結果は<a href="{escape(br["result_source_url"])}" target="_blank" rel="noopener">'
+                   f'{escape(br["result_source_label"])}</a>（{escape(br["result_source_date"])}）。'
+                   if br.get("result_source_url") else "")
+                + '</p>'
                 + body_html
                 + (f'<p class="ih-note">{blocked[4:]}</p>' if blocked else ""))
     rows = "".join(pref_row(outs[p], nm) for p, nm in region["prefs"].items())
