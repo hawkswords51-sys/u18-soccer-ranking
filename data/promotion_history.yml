@@ -103,8 +103,9 @@ seasons:
     upcoming:          # これから決まること
       - { date: "12/19（土）・21（月）", text: "東北の参入戦（12/19の2回戦が終わり、21日の各ブロック決勝は左＝八戸学院野辺地西 vs 山形明正、右＝ヴァンラーレ八戸 vs 仙台育英。勝った2チームが昇格）" }
       - { date: "12/19（土）〜23（水）", text: "関東の参入戦（12/19の1回戦が終わり、21日の参入決定戦は市立船橋B vs 健大高崎、山梨学院B vs 武南。勝った2チームが代表①②。23日は代表③の場合あり）" }
-      - { date: "12/19（土）・20（日）", text: "関西の参入戦（20日に昇格3チーム決定）／九州の参入戦（20日に昇格2チーム決定）" }
-      - { date: "12/19（土）・20（日）", text: "中国の参入戦（20日に昇格2チーム決定）" }
+      - { date: "12/19（土）・20（日）", text: "関西の参入戦（12/19の1回戦は奈良育英・東山B・水口が勝利し、20日の決定戦P8は東山B vs 水口。残り1回戦と20日の決定戦で昇格3チーム決定）" }
+      - { date: "12/19（土）・20（日）", text: "中国の参入戦（12/19の1回戦はサンフレッチェ広島セカンド・米子北セカンド・如水館が勝利。20日の決定戦①はサンフレッチェ広島セカンド vs 米子北セカンド、②で残り1枠を決定）" }
+      - { date: "12/19（土）・20（日）", text: "九州の参入戦（12/19の1回戦11:00は創成館・熊本商業が勝利し20日の決定戦①へ。1回戦13:30の2試合と20日の決定戦で昇格2チーム決定）" }
     prince_playoffs:
       - region: 東北
         status: in_progress
@@ -192,6 +193,52 @@ seasons:
             matches:
               - { home: "FC岐阜", home_slot: "岐阜1位", score: "1-2", away: "豊川", away_slot: "愛知2位", winner: away }
               - { home: "飛龍", home_slot: "静岡1位", score: "0-1", et: true, away: "美濃加茂", away_slot: "岐阜2位", winner: away }
+      - region: 関西
+        status: in_progress
+        status_label: "進行中（1回戦3試合終了・決定戦 12/20）"
+        dates: "2026年12月19日（土）・20日（日）／ビックレイクB・輝きの杜SANTOFIELD A"
+        source_name: "関西サッカー協会"
+        source: "http://kansai-fa.gr.jp/c2.html"
+        result_source_name: "高校サッカードットコム「プリンスリーグ関西 プレーオフ（参入戦）」"
+        result_source: "https://koko-soccer.com/score/4647"
+        result_source_date: "2026年12月19日閲覧"
+        promoted: []
+        note: "45分ハーフ・同点はPK方式（延長なし）。12月20日の参入決定戦（P7〜P9）の勝者3チームが2027年プリンス関西2部へ昇格。P7はP1勝者 vs 奈良育英、P9はP5勝者 vs P6勝者。"
+        rounds:
+          - name: "1回戦（12/19）"
+            matches:
+              - { home: "大阪学院", home_slot: "大阪1", when: "9:30", away: "立命館宇治A", away_slot: "京都2" }
+              - { home: "奈良育英", home_slot: "奈良2", score: "1-0", away: "草津東", away_slot: "滋賀1", winner: home }
+              - { home: "東山B", home_slot: "京都1", score: "4-0", away: "芦屋学園A", away_slot: "兵庫2", winner: home }
+              - { home: "水口", home_slot: "滋賀2", score: "1-0", away: "近大和歌山", away_slot: "和歌山1", winner: home }
+              - { home: "報徳学園A", home_slot: "兵庫1", when: "14:30", away: "近大附属", away_slot: "大阪2" }
+              - { home: "初芝橋本", home_slot: "和歌山2", when: "14:30", away: "奈良クラブユース", away_slot: "奈良1" }
+          - name: "参入決定戦（12/20・予定）"
+            decides: true
+            matches:
+              - { home: "東山B", home_slot: "京都1", when: "12:00", away: "水口", away_slot: "滋賀2" }
+      - region: 中国
+        status: in_progress
+        status_label: "進行中（1回戦3試合終了・決定戦 12/20）"
+        dates: "2026年12月19日（土）・20日（日）／岡山県（予備日 12月22日）"
+        source_name: "ジュニアサッカーNEWS（組み合わせ表画像・サンフレッチェ広島ユース公式等で確認）"
+        source: "https://www.juniorsoccer-news.com/posts/post-1916469-2-77"
+        result_source_name: "高校サッカードットコム「プリンスリーグ中国 プレーオフ（参入戦）」"
+        result_source: "https://koko-soccer.com/score/4644"
+        result_source_date: "2026年12月19日閲覧"
+        promoted: []
+        note: "12月20日の参入決定戦の勝者2チームが2027年プリンス中国へ昇格。決定戦②は如水館 vs 宇部鴻城・創志学園の勝者。"
+        rounds:
+          - name: "1回戦（12/19）"
+            matches:
+              - { home: "サンフレッチェ広島セカンド", home_slot: "広島1", score: "5-0", away: "倉敷", away_slot: "岡山2", winner: home }
+              - { home: "米子北セカンド", home_slot: "鳥取1", score: "3-1", away: "西京", away_slot: "山口1", winner: home }
+              - { home: "如水館", home_slot: "広島2", score: "3-1", away: "益田東", away_slot: "島根1", winner: home }
+              - { home: "宇部鴻城", home_slot: "山口2", when: "13:30", away: "創志学園", away_slot: "岡山1" }
+          - name: "参入決定戦（12/20・予定）"
+            decides: true
+            matches:
+              - { home: "サンフレッチェ広島セカンド", home_slot: "広島1", when: "11:00", away: "米子北セカンド", away_slot: "鳥取1" }
       - region: 四国
         dates: "2026年12月19日（土）／愛媛県総合運動公園球技場"
         source_name: "プリンスリーグ四国 公式"
@@ -207,6 +254,28 @@ seasons:
             matches:
               - { home: "帝京第五", home_slot: "愛媛", score: "0-0", pk: "5-3", away: "寒川", away_slot: "香川", winner: home }
               - { home: "徳島北", home_slot: "徳島", score: "1-2", away: "高知中央", away_slot: "高知", winner: away }
+      - region: 九州
+        status: in_progress
+        status_label: "進行中（1回戦2試合終了・決定戦 12/20）"
+        dates: "2026年12月19日（土）・20日（日）／宮崎県都城市"
+        source_name: "プリンスリーグ九州 公式（組み合わせは高校サッカードットコム等で確認）"
+        source: "https://www.pl-kyushu.com/abstract"
+        result_source_name: "ジュニアサッカーNEWS「プリンスリーグ九州参入戦」"
+        result_source: "https://www.juniorsoccer-news.com/posts/post-1985551"
+        result_source_date: "2026年12月19日閲覧"
+        promoted: []
+        note: "12月20日の参入決定戦の勝者2チームが2027年プリンス九州2部へ昇格。決定戦②は1回戦（13:30）の勝者同士。"
+        rounds:
+          - name: "1回戦（12/19）"
+            matches:
+              - { home: "創成館", home_slot: "長崎", score: "4-0", away: "沖縄SV U-18", away_slot: "沖縄", winner: home }
+              - { home: "熊本商業", home_slot: "熊本", score: "2-1", away: "大分鶴崎", away_slot: "大分", winner: home }
+              - { home: "宮崎日大", home_slot: "宮崎", when: "13:30", away: "ギラヴァンツ北九州U-18", away_slot: "福岡" }
+              - { home: "佐賀東2nd", home_slot: "佐賀", when: "13:30", away: "鹿児島ユナイテッドFC U-18", away_slot: "鹿児島" }
+          - name: "参入決定戦（12/20・予定）"
+            decides: true
+            matches:
+              - { home: "創成館", home_slot: "長崎", when: "11:00", away: "熊本商業", away_slot: "熊本" }
     leagues: []
   - id: "2025-2026"
     label: "2025年 → 2026年"
