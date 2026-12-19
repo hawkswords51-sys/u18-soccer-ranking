@@ -826,6 +826,8 @@ def region_html(w: World, region: dict, outs: dict) -> str:
                    f'{escape(br["result_source_label"])}</a>'
                    + (f'・<a href="{escape(br["result_source2_url"])}" target="_blank" rel="noopener">'
                       f'{escape(br["result_source2_label"])}</a>' if br.get("result_source2_url") else "")
+                   + (f'・<a href="{escape(br["result_source3_url"])}" target="_blank" rel="noopener">'
+                      f'{escape(br["result_source3_label"])}</a>' if br.get("result_source3_url") else "")
                    + f'（{escape(br["result_source_date"])}）。'
                    if br.get("result_source_url") else "")
                 + '</p>'

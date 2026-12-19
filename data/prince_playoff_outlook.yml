@@ -260,6 +260,8 @@ kyushu_bracket:
   result_source_label: "ジュニアサッカーNEWS「プリンスリーグ九州参入戦」"
   result_source2_url: "https://www.giravanz.jp/academy-info/29365/"
   result_source2_label: "ギラヴァンツ北九州 公式「プリンスリーグ2026九州 参入戦1回戦」（1回戦③）"
+  result_source3_url: "https://kufc.co.jp/2026/12/19/u18-204/"
+  result_source3_label: "鹿児島ユナイテッドFC 公式「【U-18】プリンスリーグ九州 参入戦について」（1回戦④）"
   result_source_date: "2026年12月19日閲覧"
   venue_note: "12月19日（土）・20日（日）・宮崎県都城市"
   note: "参入決定戦を勝ち抜いた2チームが来季のプリンス九州2部へ昇格します（実施要項9条）。"
@@ -267,7 +269,7 @@ kyushu_bracket:
     - {id: "k1_1", game: "1回戦①", when: "12/19(土) 11:00", venue: "", home: [nagasaki, 1], away: [okinawa, 1], result: {home: 4, away: 0}}
     - {id: "k1_2", game: "1回戦②", when: "12/19(土) 11:00", venue: "", home: [kumamoto, 1], away: [oita, 1], result: {home: 2, away: 1}}
     - {id: "k1_3", game: "1回戦③", when: "12/19(土) 13:30", venue: "", home: [miyazaki, 1], away: [fukuoka, 1], result: {home: 2, away: 3}}
-    - {id: "k1_4", game: "1回戦④", when: "12/19(土) 13:30", venue: "", home: [saga, 1], away: [kagoshima, 1]}
+    - {id: "k1_4", game: "1回戦④", when: "12/19(土) 13:30", venue: "", home: [saga, 1], away: [kagoshima, 1], result: {home: 0, away: 5}}
     - {id: "k2_1", game: "参入決定戦①", when: "12/20(日) 11:00", venue: "", text: "1回戦①（創成館 vs 沖縄SV U-18）の勝者 vs 1回戦②（熊本商業 vs 大分鶴崎）の勝者（勝者が2部に昇格）", from: ["k1_1", "k1_2"], promote: true}
     - {id: "k2_2", game: "参入決定戦②", when: "12/20(日) 13:30", venue: "", text: "1回戦③（宮崎日大 vs ギラヴァンツ北九州U-18）の勝者 vs 1回戦④（佐賀東2nd vs 鹿児島ユナイテッドFC U-18）の勝者（勝者が2部に昇格）", from: ["k1_3", "k1_4"], promote: true}
 
