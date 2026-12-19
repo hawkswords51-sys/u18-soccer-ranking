@@ -282,6 +282,8 @@ chugoku_bracket:
   source_label: "ジュニアサッカーNEWS（組み合わせ表画像・サンフレッチェ広島ユース公式等で確認）"
   result_source_url: "https://koko-soccer.com/score/4644"
   result_source_label: "高校サッカードットコム「プリンスリーグ中国 プレーオフ（参入戦）」"
+  result_source2_url: "https://www.instagram.com/p/DhHzHu5IFPR/"
+  result_source2_label: "創志学園高校サッカー部 公式Instagram（1回戦④）"
   result_source_date: "2026年12月19日閲覧"
   promote_label: "昇格決定"     # 中国は1部制
   venue_note: "12月19日（土）・20日（日）・岡山県／予備日 12月22日（火）"
@@ -290,7 +292,7 @@ chugoku_bracket:
     - {id: "c1_1", game: "1回戦①", when: "12/19(土) 11:00", venue: "学芸館", home: [hiroshima, 1], away: [okayama, 2], result: {home: 5, away: 0}}
     - {id: "c1_2", game: "1回戦②", when: "12/19(土) 11:00", venue: "就実", home: [tottori, 1], away: [yamaguchi, 1], result: {home: 3, away: 1}}
     - {id: "c1_3", game: "1回戦③", when: "12/19(土) 13:30", venue: "学芸館", home: [hiroshima, 2], away: [shimane, 1], result: {home: 3, away: 1}}
-    - {id: "c1_4", game: "1回戦④", when: "12/19(土) 13:30", venue: "就実", home: [yamaguchi, 2], away: [okayama, 1]}
+    - {id: "c1_4", game: "1回戦④", when: "12/19(土) 13:30", venue: "就実", home: [yamaguchi, 2], away: [okayama, 1], result: {home: 0, away: 0, pk: [3, 4]}}
     - {id: "c2_1", game: "参入決定戦①", when: "12/20(日) 11:00", venue: "作陽学園G", text: "1回戦①（サンフレッチェ広島セカンド vs 倉敷）の勝者 vs 1回戦②（米子北セカンド vs 西京）の勝者（勝者が昇格）", from: ["c1_1", "c1_2"], promote: true}
     - {id: "c2_2", game: "参入決定戦②", when: "12/20(日) 13:30", venue: "作陽学園G", text: "1回戦③（如水館 vs 益田東）の勝者 vs 1回戦④（宇部鴻城 vs 創志学園）の勝者（勝者が昇格）", from: ["c1_3", "c1_4"], promote: true}
 
