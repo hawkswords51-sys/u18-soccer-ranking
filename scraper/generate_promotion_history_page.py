@@ -880,6 +880,23 @@ def sec_progress(c, out, prov=None):
     sec_prince_done(S, out)
 
 
+def _prince_source_html(R):
+    parts = []
+    if R.get("source"):
+        s = f"<a href='{e(R['source'])}' rel='noopener' target='_blank'>{e(R.get('source_name', R['source']))}</a>"
+        if R.get("source_date"):
+            s += f"（{e(R['source_date'])}）"
+        parts.append(s)
+    if R.get("result_source"):
+        rs = f"結果：<a href='{e(R['result_source'])}' rel='noopener' target='_blank'>{e(R.get('result_source_name', R['result_source']))}</a>"
+        if R.get("result_source_date"):
+            rs += f"（{e(R['result_source_date'])}）"
+        parts.append(rs)
+    if not parts:
+        return ""
+    return f"<p class='prh-note'>出典：{'／'.join(parts)}</p>"
+
+
 def sec_prince_done(S, out):
     """終わった・進行中の地域のプリンス参入戦（進行中の season）"""
     w = out.append
@@ -901,8 +918,9 @@ def sec_prince_done(S, out):
                     w(match_prince(mt, rd.get("decides")))
             if R.get("note"):
                 w(f"<p class='prh-note'>{e(R['note'])}</p>")
-            if R.get("source"):
-                w(f"<p class='prh-note'>出典：<a href='{e(R['source'])}' rel='noopener' target='_blank'>{e(R.get('source_name', R['source']))}</a></p>")
+            src_html = _prince_source_html(R)
+            if src_html:
+                w(src_html)
             w("</div>")
         w("</div>")
 
@@ -983,8 +1001,9 @@ def sec_regions(c, out):
                         w(match_prince(m, rd.get("decides")))
                 if R.get("note"):
                     w(f"<p class='prh-note'>{e(R['note'])}</p>")
-                if R.get("source"):
-                    w(f"<p class='prh-note'>出典：<a href='{e(R['source'])}' rel='noopener' target='_blank'>{e(R.get('source_name', R['source']))}</a></p>")
+                src_html = _prince_source_html(R)
+                if src_html:
+                    w(src_html)
             w("</div>")
         w("</div>")
     w("</div>")

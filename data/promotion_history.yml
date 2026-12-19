@@ -35,7 +35,7 @@ seasons:
   - id: "2026-2027"
     label: "2026年 → 2027年"
     status: in_progress
-    as_of: "2026-12-18"
+    as_of: "2026-12-19"
     playoff:
       name: "高円宮杯 JFA U-18サッカープレミアリーグ 2026 プレーオフ"
       dates: "2026年12月11日（金）・13日（日）／広島"
@@ -74,6 +74,7 @@ seasons:
             - { home: "静岡学園", home_slot: "東海1", score: "2-1", et: true, away: "鹿児島城西", away_slot: "九州2", winner: home }
           final: { home: "聖和学園", home_slot: "東北2", score: "0-5", away: "静岡学園", away_slot: "東海1", winner: away }
     decided:           # もう決まったこと（確かめられたものだけ）
+      - { text: "帝京第五：四国の参入戦（参入戦①・0-0 PK5-3で寒川に勝利）を勝ち、プリンス四国へ昇格（12月19日）", kind: new }
       - { text: "横浜FCユース・ベガルタ仙台ユース：プレミアEASTの下位2チームが確定し、横浜FCユースはプリンス関東1部、ベガルタ仙台ユースはプリンス東北へ降格（12月13日）", kind: down }
       - { text: "プレミア参入戦 2回戦（12月13日）：市立船橋（A・2-0）、V・ファーレン長崎U-18（B・1-1 PK5-4）、セレッソ大阪U-18（C・1-0）、静岡学園（D・5-0）の4チームがプレミアリーグ昇格を決定", kind: up }
       - { text: "2回戦敗退でプリンス残留が確定（4チーム）：北海道コンサドーレ札幌U-18（北海道）、山梨学院高等学校（関東1部）、尚志・聖和学園（東北＝2チームとも残留）", kind: stay }
@@ -96,18 +97,23 @@ seasons:
       - { league: "プリンス中国", team: "ファジアーノ岡山U-18", from: "プレミアWEST" }
       - { league: "プリンス北信越2部", team: "新潟明訓2nd", from_pref: "新潟" }
       - { league: "プリンス北信越2部", team: "市立長野", from_pref: "長野" }
+      - { league: "プリンス四国", team: "帝京第五", from_pref: "愛媛" }
     upcoming:          # これから決まること
-      - { date: "12/19（土）・21（月）", text: "東北の参入戦（12/17の1回戦4試合終了。19日に2回戦、21日に各ブロック決勝で昇格2チーム決定）" }
-      - { date: "12/19（土）〜23（水）", text: "関東の参入戦（21日に代表①②。23日は代表③の場合あり）" }
-      - { date: "12/19（土）・20（日）", text: "関西の参入戦（20日に昇格3チーム決定）／四国の参入戦（19日に昇格2チーム決定）／九州の参入戦（20日に昇格2チーム決定）" }
+      - { date: "12/19（土）・21（月）", text: "東北の参入戦（12/19の2回戦は左ブロック終了し八戸学院野辺地西・山形明正が21日の左決勝へ。右ブロック2回戦は19日13:30、各ブロック決勝は21日）" }
+      - { date: "12/19（土）〜23（水）", text: "関東の参入戦（12/19の1回戦は市立船橋B・健大高崎が勝利し21日の決定戦へ。残り1回戦2試合は19日13:30、21日に代表①②。23日は代表③の場合あり）" }
+      - { date: "12/19（土）", text: "四国の参入戦（19日10:30の参入戦①で帝京第五が昇格決定。残り1枠は19日13:30の徳島北 vs 高知中央で決定）" }
+      - { date: "12/19（土）・20（日）", text: "関西の参入戦（20日に昇格3チーム決定）／九州の参入戦（20日に昇格2チーム決定）" }
       - { date: "12/19（土）・20（日）", text: "中国の参入戦（20日に昇格2チーム決定）" }
     prince_playoffs:
       - region: 東北
         status: in_progress
-        status_label: "進行中（2回戦 12/19・決勝 12/21）"
+        status_label: "進行中（2回戦左ブロック終了・決勝 12/21）"
         dates: "2026年12月17日（木）・19日（土）・21日（月）／宮城県"
         source_name: "東北サッカー協会（試合日程・結果）"
         source: "https://tohoku-fa.jp/?p=12890"
+        result_source_name: "高校サッカードットコム「プリンスリーグ東北 プレーオフ（参入戦）」"
+        result_source: "https://koko-soccer.com/score/4639"
+        result_source_date: "2026年12月19日閲覧"
         promoted: []
         note: "各ブロック決勝（3回戦）は12月21日（月）。2026年は東北からプレミアへの昇格がなかったため昇格は2チームです（第3参入決定戦は実施なし）。"
         rounds:
@@ -117,12 +123,38 @@ seasons:
               - { home: "明桜", home_slot: "秋田1位", score: "3-0", away: "聖光学院", away_slot: "福島2位", winner: home }
               - { home: "ヴァンラーレ八戸", home_slot: "青森2位", score: "1-0", away: "盛岡中央", away_slot: "岩手1位", winner: home }
               - { home: "秋田商業", home_slot: "秋田2位", score: "1-0", away: "日大山形", away_slot: "山形2位", winner: home }
-          - name: "2回戦（12/19・予定）"
+          - name: "2回戦（12/19）"
             matches:
-              - { home: "八戸学院野辺地西", home_slot: "青森1位", when: "11:00", away: "東北生文大", away_slot: "宮城2位" }
-              - { home: "明桜", home_slot: "秋田1位", when: "11:00", away: "山形明正", away_slot: "山形1位" }
+              - { home: "八戸学院野辺地西", home_slot: "青森1位", score: "3-0", away: "東北生文大", away_slot: "宮城2位", winner: home }
+              - { home: "明桜", home_slot: "秋田1位", score: "0-0", pk: "5-6", away: "山形明正", away_slot: "山形1位", winner: away }
               - { home: "ふたば未来学園", home_slot: "福島1位", when: "13:30", away: "ヴァンラーレ八戸", away_slot: "青森2位" }
               - { home: "秋田商業", home_slot: "秋田2位", when: "13:30", away: "仙台育英", away_slot: "宮城1位" }
+          - name: "3回戦・左ブロック決勝（12/21・予定）"
+            decides: true
+            matches:
+              - { home: "八戸学院野辺地西", home_slot: "青森1位", when: "11:00", away: "山形明正", away_slot: "山形1位" }
+      - region: 関東
+        status: in_progress
+        status_label: "進行中（1回戦2試合終了・決定戦 12/21）"
+        dates: "2026年12月19日（土）・21日（月）・23日（水）／鹿嶋市卜伝の郷運動公園"
+        source_name: "関東サッカー協会"
+        source: "https://kanto-fa.jp/info/?p=9125"
+        result_source_name: "高校サッカードットコム「プリンスリーグ関東2部 プレーオフ（参入戦）」"
+        result_source: "https://koko-soccer.com/score/4641"
+        result_source_date: "2026年12月19日閲覧"
+        promoted: []
+        note: "参入決定戦（12月21日）の勝者2チーム（代表①②）が2027年プリンス関東2部へ昇格。12月23日の代表③はプレミアプレーオフの結果しだいで実施。"
+        rounds:
+          - name: "1回戦（12/19）"
+            matches:
+              - { home: "市立船橋B", home_slot: "千葉", score: "2-1", away: "湘南ベルマーレU-18", away_slot: "神奈川", winner: home }
+              - { home: "佐野日大", home_slot: "栃木", score: "1-2", away: "健大高崎", away_slot: "群馬", winner: away }
+              - { home: "第一学院", home_slot: "茨城", when: "13:30", away: "山梨学院B", away_slot: "山梨" }
+              - { home: "武南", home_slot: "埼玉", when: "13:30", away: "三菱養和SCユース", away_slot: "東京" }
+          - name: "参入決定戦（12/21・予定）"
+            decides: true
+            matches:
+              - { home: "市立船橋B", home_slot: "千葉", when: "10:30", away: "健大高崎", away_slot: "群馬" }
       - region: 北信越
         dates: "2026年11月22日・23日／能登島グラウンド"
         source_name: "プリンスリーグ北信越 公式"
@@ -157,6 +189,23 @@ seasons:
             matches:
               - { home: "FC岐阜", home_slot: "岐阜1位", score: "1-2", away: "豊川", away_slot: "愛知2位", winner: away }
               - { home: "飛龍", home_slot: "静岡1位", score: "0-1", et: true, away: "美濃加茂", away_slot: "岐阜2位", winner: away }
+      - region: 四国
+        status: in_progress
+        status_label: "進行中（帝京第五が昇格決定・残り1試合）"
+        dates: "2026年12月19日（土）／愛媛県総合運動公園球技場"
+        source_name: "プリンスリーグ四国 公式"
+        source: "https://pl-shikoku.com/?page_id=11"
+        result_source_name: "高校サッカードットコム「プリンスリーグ四国 プレーオフ（参入戦）」"
+        result_source: "https://koko-soccer.com/score/4643"
+        result_source_date: "2026年12月19日閲覧"
+        promoted: ["帝京第五"]
+        note: "1回戦に勝った2チームが2027年プリンス四国へ自動昇格。予備日（12月20日）は四国代表（愛媛FC U-18）がプレミアへ昇格しなかったため実施なし。"
+        rounds:
+          - name: "参入戦（12/19）"
+            decides: true
+            matches:
+              - { home: "帝京第五", home_slot: "愛媛", score: "0-0", pk: "5-3", away: "寒川", away_slot: "香川", winner: home }
+              - { home: "徳島北", home_slot: "徳島", when: "13:30", away: "高知中央", away_slot: "高知" }
     leagues: []
   - id: "2025-2026"
     label: "2025年 → 2026年"
