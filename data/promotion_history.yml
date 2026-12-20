@@ -76,6 +76,7 @@ seasons:
     decided:           # もう決まったこと（確かめられたものだけ）
       - { text: "奈良育英：関西の参入戦（決定戦P7・1-1 PK4-2で大阪学院に勝利）を勝ち、プリンス関西2部へ昇格（12月20日）", kind: new }
       - { text: "東山B：関西の参入戦（決定戦P8・4-0で水口に勝利）を勝ち、プリンス関西2部へ昇格（12月20日）", kind: new }
+      - { text: "近大附属：関西の参入戦（決定戦P9・2-1で初芝橋本に勝利）を勝ち、プリンス関西2部へ昇格（12月20日）。関西の昇格3チームが確定", kind: new }
       - { text: "米子北セカンド：中国の参入戦（決定戦①・3-2でサンフレッチェ広島セカンドに勝利）を勝ち、プリンス中国へ昇格（12月20日）", kind: new }
       - { text: "如水館：中国の参入戦（決定戦②・3-2で創志学園に勝利）を勝ち、プリンス中国へ昇格（12月20日）。中国の昇格2チームが確定", kind: new }
       - { text: "熊本商業：九州の参入戦（決定戦①・1-0で創成館に勝利）を勝ち、プリンス九州2部へ昇格（12月20日）", kind: new }
@@ -108,6 +109,7 @@ seasons:
       - { league: "プリンス四国", team: "高知中央", from_pref: "高知" }
       - { league: "プリンス関西2部", team: "奈良育英", from_pref: "奈良" }
       - { league: "プリンス関西2部", team: "東山B", from_pref: "京都" }
+      - { league: "プリンス関西2部", team: "近大附属", from_pref: "大阪" }
       - { league: "プリンス中国", team: "米子北セカンド", from_pref: "鳥取" }
       - { league: "プリンス中国", team: "如水館", from_pref: "広島" }
       - { league: "プリンス九州2部", team: "熊本商業", from_pref: "熊本" }
@@ -115,7 +117,6 @@ seasons:
     upcoming:          # これから決まること
       - { date: "12/19（土）・21（月）", text: "東北の参入戦（12/19の2回戦が終わり、21日の各ブロック決勝は左＝八戸学院野辺地西 vs 山形明正、右＝ヴァンラーレ八戸 vs 仙台育英。勝った2チームが昇格）" }
       - { date: "12/19（土）〜23（水）", text: "関東の参入戦（12/19の1回戦が終わり、21日の参入決定戦は市立船橋B vs 健大高崎、山梨学院B vs 武南。勝った2チームが代表①②。23日は代表③の場合あり）" }
-      - { date: "12/19（土）・20（日）", text: "関西の参入戦（20日の決定戦P7で奈良育英、P8で東山Bが2部昇格決定。残り1枠は20日14:30の近大附属 vs 初芝橋本で決定）" }
     prince_playoffs:
       - region: 東北
         status: in_progress
@@ -204,8 +205,6 @@ seasons:
               - { home: "FC岐阜", home_slot: "岐阜1位", score: "1-2", away: "豊川", away_slot: "愛知2位", winner: away }
               - { home: "飛龍", home_slot: "静岡1位", score: "0-1", et: true, away: "美濃加茂", away_slot: "岐阜2位", winner: away }
       - region: 関西
-        status: in_progress
-        status_label: "進行中（奈良育英・東山Bが昇格決定・残り1試合）"
         dates: "2026年12月19日（土）・20日（日）／ビックレイクB・輝きの杜SANTOFIELD A"
         source_name: "関西サッカー協会"
         source: "http://kansai-fa.gr.jp/c2.html"
@@ -216,7 +215,7 @@ seasons:
         result_source3_name: "X「奈良県サッカー協会 information」（P7）"
         result_source3: "https://x.com/informa21064334/status/2134479767495934130"
         result_source_date: "2026年12月20日閲覧"
-        promoted: ["奈良育英", "東山B"]
+        promoted: ["奈良育英", "東山B", "近大附属"]
         note: "45分ハーフ・同点はPK方式（延長なし）。12月20日の参入決定戦（P7〜P9）の勝者3チームが2027年プリンス関西2部へ昇格。"
         rounds:
           - name: "1回戦（12/19）"
@@ -232,7 +231,7 @@ seasons:
             matches:
               - { home: "大阪学院", home_slot: "大阪1", score: "1-1", pk: "2-4", away: "奈良育英", away_slot: "奈良2", winner: away }
               - { home: "東山B", home_slot: "京都1", score: "4-0", away: "水口", away_slot: "滋賀2", winner: home }
-              - { home: "近大附属", home_slot: "大阪2", when: "14:30", away: "初芝橋本", away_slot: "和歌山2" }
+              - { home: "近大附属", home_slot: "大阪2", score: "2-1", away: "初芝橋本", away_slot: "和歌山2", winner: home }
       - region: 中国
         dates: "2026年12月19日（土）・20日（日）／岡山県（予備日 12月22日）"
         source_name: "ジュニアサッカーNEWS（組み合わせ表画像・サンフレッチェ広島ユース公式等で確認）"
