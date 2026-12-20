@@ -3,7 +3,7 @@
   "season": "2026",
   "source": "https://efa.jp/meeting/second/?y=2026",
   "sourceName": "愛媛県サッカー協会 公式",
-  "lastUpdated": "2026-12-08",
+  "lastUpdated": "2026-12-20",
   "teams": [
     {
       "name": "愛媛FCU-18S",
@@ -49,27 +49,27 @@
   "official_standings": [
     {
       "rank": 1,
-      "team": "愛媛FCU-18S",
-      "points": 43,
-      "played": 17,
-      "won": 14,
+      "team": "帝京第五",
+      "points": 46,
+      "played": 18,
+      "won": 15,
       "drawn": 1,
       "lost": 2,
-      "gf": 67,
-      "ga": 10,
-      "gd": 57
+      "gf": 60,
+      "ga": 7,
+      "gd": 53
     },
     {
       "rank": 2,
-      "team": "帝京第五",
+      "team": "愛媛FCU-18S",
       "points": 43,
-      "played": 17,
+      "played": 18,
       "won": 14,
       "drawn": 1,
-      "lost": 2,
-      "gf": 58,
-      "ga": 7,
-      "gd": 51
+      "lost": 3,
+      "gf": 67,
+      "ga": 12,
+      "gd": 55
     },
     {
       "rank": 3,
@@ -85,27 +85,27 @@
     },
     {
       "rank": 4,
-      "team": "今治東S",
-      "points": 25,
-      "played": 17,
-      "won": 8,
-      "drawn": 1,
-      "lost": 8,
-      "gf": 26,
-      "ga": 26,
-      "gd": 0
+      "team": "FC今治U-18S",
+      "points": 27,
+      "played": 18,
+      "won": 9,
+      "drawn": 0,
+      "lost": 9,
+      "gf": 37,
+      "ga": 36,
+      "gd": 1
     },
     {
       "rank": 5,
-      "team": "FC今治U-18S",
-      "points": 24,
-      "played": 17,
+      "team": "今治東S",
+      "points": 25,
+      "played": 18,
       "won": 8,
-      "drawn": 0,
+      "drawn": 1,
       "lost": 9,
-      "gf": 34,
-      "ga": 36,
-      "gd": -2
+      "gf": 26,
+      "ga": 29,
+      "gd": -3
     },
     {
       "rank": 6,
@@ -121,6 +121,18 @@
     },
     {
       "rank": 7,
+      "team": "松山商業",
+      "points": 20,
+      "played": 18,
+      "won": 6,
+      "drawn": 2,
+      "lost": 10,
+      "gf": 23,
+      "ga": 39,
+      "gd": -16
+    },
+    {
+      "rank": 8,
       "team": "松山北",
       "points": 17,
       "played": 17,
@@ -132,28 +144,16 @@
       "gd": -13
     },
     {
-      "rank": 8,
-      "team": "松山商業",
-      "points": 17,
-      "played": 17,
-      "won": 5,
-      "drawn": 2,
-      "lost": 10,
-      "gf": 22,
-      "ga": 39,
-      "gd": -17
-    },
-    {
       "rank": 9,
       "team": "今治西",
       "points": 12,
-      "played": 17,
+      "played": 18,
       "won": 3,
       "drawn": 3,
-      "lost": 11,
+      "lost": 12,
       "gf": 13,
-      "ga": 58,
-      "gd": -45
+      "ga": 59,
+      "gd": -46
     },
     {
       "rank": 10,
@@ -253,11 +253,11 @@
     {
       "md": 0,
       "date": "2026-12-05",
-      "home": "帝京第五",
-      "hs": null,
-      "as": null,
-      "away": "愛媛FCU-18S",
-      "status": "scheduled"
+      "home": "愛媛FCU-18S",
+      "hs": 0,
+      "as": 2,
+      "away": "帝京第五",
+      "status": "played"
     },
     {
       "md": 0,
@@ -621,7 +621,7 @@
     },
     {
       "md": 0,
-      "date": "2026-12-06",
+      "date": "",
       "home": "松山北",
       "hs": null,
       "as": null,
@@ -774,12 +774,12 @@
     },
     {
       "md": 0,
-      "date": "2026-12-06",
-      "home": "今治西",
-      "hs": null,
-      "as": null,
-      "away": "松山商業",
-      "status": "scheduled"
+      "date": "2026-12-08",
+      "home": "松山商業",
+      "hs": 1,
+      "as": 0,
+      "away": "今治西",
+      "status": "played"
     },
     {
       "md": 0,
@@ -847,11 +847,11 @@
     {
       "md": 0,
       "date": "2026-12-05",
-      "home": "FC今治U-18S",
-      "hs": null,
-      "as": null,
-      "away": "今治東S",
-      "status": "scheduled"
+      "home": "今治東S",
+      "hs": 0,
+      "as": 3,
+      "away": "FC今治U-18S",
+      "status": "played"
     },
     {
       "md": 0,
@@ -918,7 +918,7 @@
     },
     {
       "md": 0,
-      "date": "2026-12-06",
+      "date": "",
       "home": "大洲",
       "hs": null,
       "as": null,
@@ -984,24 +984,24 @@
     {
       "team": "愛媛FCU-18S",
       "pts": 43,
-      "played": 17,
+      "played": 18,
       "won": 14,
       "drawn": 1,
-      "lost": 2,
+      "lost": 3,
       "gf": 67,
-      "ga": 10,
-      "rank": 1
+      "ga": 12,
+      "rank": 2
     },
     {
       "team": "帝京第五",
-      "pts": 43,
-      "played": 17,
-      "won": 14,
+      "pts": 46,
+      "played": 18,
+      "won": 15,
       "drawn": 1,
       "lost": 2,
-      "gf": 58,
+      "gf": 60,
       "ga": 7,
-      "rank": 2
+      "rank": 1
     },
     {
       "team": "済美",
@@ -1017,24 +1017,24 @@
     {
       "team": "今治東S",
       "pts": 25,
-      "played": 17,
+      "played": 18,
       "won": 8,
       "drawn": 1,
-      "lost": 8,
+      "lost": 9,
       "gf": 26,
-      "ga": 26,
-      "rank": 4
+      "ga": 29,
+      "rank": 5
     },
     {
       "team": "松山商業",
-      "pts": 17,
-      "played": 17,
-      "won": 5,
+      "pts": 20,
+      "played": 18,
+      "won": 6,
       "drawn": 2,
       "lost": 10,
-      "gf": 22,
+      "gf": 23,
       "ga": 39,
-      "rank": 8
+      "rank": 7
     },
     {
       "team": "松山北",
@@ -1045,7 +1045,7 @@
       "lost": 8,
       "gf": 21,
       "ga": 34,
-      "rank": 7
+      "rank": 8
     },
     {
       "team": "松山工業",
@@ -1061,24 +1061,24 @@
     {
       "team": "今治西",
       "pts": 12,
-      "played": 17,
+      "played": 18,
       "won": 3,
       "drawn": 3,
-      "lost": 11,
+      "lost": 12,
       "gf": 13,
-      "ga": 58,
+      "ga": 59,
       "rank": 9
     },
     {
       "team": "FC今治U-18S",
-      "pts": 24,
-      "played": 17,
-      "won": 8,
+      "pts": 27,
+      "played": 18,
+      "won": 9,
       "drawn": 0,
       "lost": 9,
-      "gf": 34,
+      "gf": 37,
       "ga": 36,
-      "rank": 5
+      "rank": 4
     },
     {
       "team": "大洲",
