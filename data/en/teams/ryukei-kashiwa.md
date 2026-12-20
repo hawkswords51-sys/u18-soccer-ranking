@@ -27,8 +27,9 @@ The club's identity was built on hard work, ferocity in duels and an enormous vo
 | All Japan High School Soccer Tournament | 2007 | Beat Fujieda Higashi 4-0 in the final — the school's first national title |
 | All Japan Youth (U-18) Championship | 2007 | Beat Sanfrecce Hiroshima Youth in the final, completing a double |
 | Inter-High School Championships | 2008 | Final abandoned in a thunderstorm; title shared with Ichiritsu Funabashi |
-| Prince Takamado Trophy U-18 Premier League EAST | 2013 | The first school team to win the division |
+| Prince Takamado Trophy U-18 Premier League EAST | 2013, 2026 | In 2013, the first school team to win the division |
 | U-18 Championship (Premier League Final) | 2013 | Beat Vissel Kobe U-18 on penalties to be national champions |
+| U-18 Premier League Final | 2026 | Runners-up; lost 1-0 to Vissel Kobe U-18 |
 
 The school also reached the final of the winter All Japan High School Soccer Tournament in 2017 and 2018.
 
@@ -40,6 +41,7 @@ The school also reached the final of the winter All Japan High School Soccer Tou
 - **2005** — RKU Kashiwa beat Ichiritsu Funabashi in a competitive match for the first time, and reach the winter national tournament.
 - **2007** — National champions in both the winter tournament and the All Japan Youth Championship.
 - **2013** — Premier League EAST champions, then national champions in the final against Vissel Kobe U-18.
+- **2026** — Premier League EAST champions for the first time in 13 years, with 50 points from 22 matches, one ahead of Kashima Antlers Youth. Lost the national final 1-0 to Vissel Kobe U-18.
 - **Now** — ENOMOTO Masahiro describes his role as "a good guide" rather than a commander, and the club has moved from top-down instruction towards player-led decision making.
 
 ## model

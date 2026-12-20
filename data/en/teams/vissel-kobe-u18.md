@@ -7,12 +7,12 @@ prefecture_en: Hyogo
 founded: 1995
 head_coach_en: YAMAMICHI Kohei
 title: "Vissel Kobe U-18"
-description: "Vissel Kobe U-18 in English: three times WEST champions and three times beaten in the national final, the club's individual development plans, its unusually international squad, and the players to watch in 2026."
+description: "Vissel Kobe U-18 in English: the 2026 national champions and four times WEST champions, the club's individual development plans, its unusually international squad, and the players to watch in 2026."
 ---
 
 ## intro
 
-Vissel Kobe U-18 is the under-18 team of Vissel Kobe, the club that won Japan's first division in 2023 and again in 2024. The academy sits underneath that, in Kobe, and has a record with a particular shape: it has won the WEST division of the Premier League three times, reached the national final three times, and lost all three. The club's name is a made-up word from *victory* and *vessel* — a ship carrying the hopes of a port city — and the club in its present form dates from 1995, the year of the earthquake that destroyed much of Kobe.
+Vissel Kobe U-18 is the under-18 team of Vissel Kobe, the club that won Japan's first division in 2023 and again in 2024. The academy sits underneath that, in Kobe, and has won the WEST division of the Premier League four times. It lost the national final on each of its first three visits, then won it at the fourth attempt in December 2026. The club's name is a made-up word from *victory* and *vessel* — a ship carrying the hopes of a port city — and the club in its present form dates from 1995, the year of the earthquake that destroyed much of Kobe.
 
 ## style
 
@@ -24,13 +24,14 @@ Under YAMAMICHI Kohei, who came up from the under-15 team and therefore knows mo
 
 | Competition | Year | Notes |
 |---|---|---|
-| Premier League WEST | 2013, 2017, 2025 | Three division titles |
+| Premier League WEST | 2013, 2017, 2025, 2026 | Four division titles |
+| U-18 Premier League Final | 2026 | Beat RKU Kashiwa 1-0 — the club's first win in the national final |
 | U-18 Premier League Final | 2013, 2017, 2025 | Runners-up each time — to RKU Kashiwa, FC Tokyo and Kashima Antlers Youth |
 | J Youth Cup | 2013 | Won, in the same season as the first WEST title |
 | Japan Club Youth (U-18) Championship | 2011 | Runners-up |
 | J Youth Cup | 2005 | Runners-up |
 
-Three national finals and three defeats is an unusual record. The 2025 one was the narrowest: 1-1 after extra time against Kashima Antlers Youth, lost 3-2 on penalties.
+Before 2026 the record was three national finals and three defeats. The 2025 one was the narrowest: 1-1 against Kashima Antlers Youth, lost 3-2 on penalties. A year later, on 20 December 2026 at Saitama Stadium 2002, substitute YAMADA Ryoya scored in the 73rd minute to beat RKU Kashiwa 1-0 — the same opponent as in the first final, in 2013.
 
 ## history
 
@@ -40,7 +41,7 @@ Three national finals and three defeats is an unusual record. The 2025 one was t
 - **2013** — WEST champions and J Youth Cup winners; beaten by RKU Kashiwa on penalties in the national final.
 - **2017** — WEST champions again; two goals ahead in the national final against FC Tokyo, and beaten 3-2.
 - **2025** — A third WEST title, and a third national final, lost on penalties to Kashima Antlers Youth.
-- **2026** — YAMAMICHI Kohei takes over as head coach.
+- **2026** — YAMAMICHI Kohei takes over as head coach. Kobe win WEST for the second year running, with 46 points from 22 matches, and beat RKU Kashiwa 1-0 in the national final.
 
 ## model
 
@@ -66,7 +67,7 @@ Players worth knowing in the 2026 season:
 - **UENO Sota** (midfielder, third year, no. 6) — the captain, playing off the striker.
 - **SATOMI Tafuku** (midfielder, second year, no. 7) — in Japan's squad at the 2026 AFC U-17 Asian Cup, where he scored twice, and registered with the first team.
 - **HANAMOTO Yohan** (midfielder, first year, no. 38) — a Japan under-16 international, registered with the first team as a first-year.
-- **ASADA Ren** (midfielder, first year, no. 32) and **YAMADA Ryoya** (first year, no. 42) — both Japan under-15 internationals. YAMADA scored a hat-trick on his Premier League WEST debut.
+- **ASADA Ren** (midfielder, first year, no. 32) and **YAMADA Ryoya** (first year, no. 42) — both Japan under-15 internationals. YAMADA scored a hat-trick on his Premier League WEST debut, and came off the bench to score the winning goal in the 2026 national final.
 - **HU Yunhao** (goalkeeper, third year, no. 1) — recruited from a development club in Shanghai.
 - **LEIGH Jamison Yamato** (defender, second year, no. 29) — arrived from Sydney FC.
 
