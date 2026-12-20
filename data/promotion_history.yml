@@ -77,6 +77,7 @@ seasons:
       - { text: "奈良育英：関西の参入戦（決定戦P7・1-1 PK4-2で大阪学院に勝利）を勝ち、プリンス関西2部へ昇格（12月20日）", kind: new }
       - { text: "東山B：関西の参入戦（決定戦P8・4-0で水口に勝利）を勝ち、プリンス関西2部へ昇格（12月20日）", kind: new }
       - { text: "米子北セカンド：中国の参入戦（決定戦①・3-2でサンフレッチェ広島セカンドに勝利）を勝ち、プリンス中国へ昇格（12月20日）", kind: new }
+      - { text: "如水館：中国の参入戦（決定戦②・3-2で創志学園に勝利）を勝ち、プリンス中国へ昇格（12月20日）。中国の昇格2チームが確定", kind: new }
       - { text: "熊本商業：九州の参入戦（決定戦①・1-0で創成館に勝利）を勝ち、プリンス九州2部へ昇格（12月20日）", kind: new }
       - { text: "ギラヴァンツ北九州U-18：九州の参入戦（決定戦②・2-0で鹿児島ユナイテッドFC U-18に勝利）を勝ち、プリンス九州2部へ昇格（12月20日）。九州の昇格2チームが確定", kind: new }
       - { text: "帝京第五：四国の参入戦（参入戦①・0-0 PK5-3で寒川に勝利）を勝ち、プリンス四国へ昇格（12月19日）", kind: new }
@@ -108,13 +109,13 @@ seasons:
       - { league: "プリンス関西2部", team: "奈良育英", from_pref: "奈良" }
       - { league: "プリンス関西2部", team: "東山B", from_pref: "京都" }
       - { league: "プリンス中国", team: "米子北セカンド", from_pref: "鳥取" }
+      - { league: "プリンス中国", team: "如水館", from_pref: "広島" }
       - { league: "プリンス九州2部", team: "熊本商業", from_pref: "熊本" }
       - { league: "プリンス九州2部", team: "ギラヴァンツ北九州U-18", from_pref: "福岡" }
     upcoming:          # これから決まること
       - { date: "12/19（土）・21（月）", text: "東北の参入戦（12/19の2回戦が終わり、21日の各ブロック決勝は左＝八戸学院野辺地西 vs 山形明正、右＝ヴァンラーレ八戸 vs 仙台育英。勝った2チームが昇格）" }
       - { date: "12/19（土）〜23（水）", text: "関東の参入戦（12/19の1回戦が終わり、21日の参入決定戦は市立船橋B vs 健大高崎、山梨学院B vs 武南。勝った2チームが代表①②。23日は代表③の場合あり）" }
       - { date: "12/19（土）・20（日）", text: "関西の参入戦（20日の決定戦P7で奈良育英、P8で東山Bが2部昇格決定。残り1枠は20日14:30の近大附属 vs 初芝橋本で決定）" }
-      - { date: "12/19（土）・20（日）", text: "中国の参入戦（20日11:00の決定戦①で米子北セカンドが昇格決定。残り1枠は20日13:30の如水館 vs 創志学園で決定）" }
     prince_playoffs:
       - region: 東北
         status: in_progress
@@ -233,8 +234,6 @@ seasons:
               - { home: "東山B", home_slot: "京都1", score: "4-0", away: "水口", away_slot: "滋賀2", winner: home }
               - { home: "近大附属", home_slot: "大阪2", when: "14:30", away: "初芝橋本", away_slot: "和歌山2" }
       - region: 中国
-        status: in_progress
-        status_label: "進行中（米子北セカンドが昇格決定・残り1試合）"
         dates: "2026年12月19日（土）・20日（日）／岡山県（予備日 12月22日）"
         source_name: "ジュニアサッカーNEWS（組み合わせ表画像・サンフレッチェ広島ユース公式等で確認）"
         source: "https://www.juniorsoccer-news.com/posts/post-1916469-2-77"
@@ -242,8 +241,10 @@ seasons:
         result_source: "https://koko-soccer.com/score/4644"
         result_source2_name: "創志学園高校サッカー部 公式Instagram（1回戦④）"
         result_source2: "https://www.instagram.com/p/DhHzHu5IFPR/"
+        result_source3_name: "Player!「如水館 vs 創志学園」試合速報（決定戦②）"
+        result_source3: "https://web.playerapp.tokyo/live/203913"
         result_source_date: "2026年12月20日閲覧"
-        promoted: ["米子北セカンド"]
+        promoted: ["米子北セカンド", "如水館"]
         note: "12月20日の参入決定戦の勝者2チームが2027年プリンス中国へ昇格。"
         rounds:
           - name: "1回戦（12/19）"
@@ -256,7 +257,7 @@ seasons:
             decides: true
             matches:
               - { home: "サンフレッチェ広島セカンド", home_slot: "広島1", score: "2-3", away: "米子北セカンド", away_slot: "鳥取1", winner: away }
-              - { home: "如水館", home_slot: "広島2", when: "13:30", away: "創志学園", away_slot: "岡山1" }
+              - { home: "如水館", home_slot: "広島2", score: "3-2", away: "創志学園", away_slot: "岡山1", winner: home }
       - region: 四国
         dates: "2026年12月19日（土）／愛媛県総合運動公園球技場"
         source_name: "プリンスリーグ四国 公式"
