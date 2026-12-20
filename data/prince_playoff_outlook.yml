@@ -169,7 +169,7 @@ kansai_bracket:
     - {game: "P6", when: "12/19(土) 14:30", venue: "ビックレイクB", home: [wakayama, 2], away: [nara, 1], result: {home: 0, away: 0, pk: [4, 2]}}
     - {game: "P7", when: "12/20(日) 9:30", venue: "ビックレイクB", text: "P1の勝者 vs P2の勝者（勝者が2部に昇格）", from: ["P1", "P2"], promote: true, result: {home: 1, away: 1, pk: [2, 4]}}
     - {game: "P8", when: "12/20(日) 12:00", venue: "ビックレイクB", text: "P3の勝者 vs P4の勝者（勝者が2部に昇格）", from: ["P3", "P4"], promote: true, result: {home: 4, away: 0}}
-    - {game: "P9", when: "12/20(日) 14:30", venue: "ビックレイクB", text: "P5の勝者 vs P6の勝者（勝者が2部に昇格）", from: ["P5", "P6"], promote: true}
+    - {game: "P9", when: "12/20(日) 14:30", venue: "ビックレイクB", text: "P5の勝者 vs P6の勝者（勝者が2部に昇格）", from: ["P5", "P6"], promote: true, result: {home: 2, away: 1}}
 
 # 東海の公式組み合わせ（2026-11-24 Kei 提供の PDF 2本「東海プレーオフ 要項」「PL2026プレーオフトーナメント表」を Cowork／Claude Code が確認）
 #   出典: 東海サッカー協会「大会日程」ページ https://tokai-fa.jp/schedule/1741657614-276036/ の「プリンスリーグ2026東海プレーオフ」の行（要項・組合せの PDF へのリンク）
