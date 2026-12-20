@@ -288,7 +288,7 @@ chugoku_bracket:
     - {id: "c1_3", game: "1回戦③", when: "12/19(土) 13:30", venue: "学芸館", home: [hiroshima, 2], away: [shimane, 1], result: {home: 3, away: 1}}
     - {id: "c1_4", game: "1回戦④", when: "12/19(土) 13:30", venue: "就実", home: [yamaguchi, 2], away: [okayama, 1], result: {home: 0, away: 0, pk: [3, 4]}}
     - {id: "c2_1", game: "参入決定戦①", when: "12/20(日) 11:00", venue: "作陽学園G", text: "1回戦①（サンフレッチェ広島セカンド vs 倉敷）の勝者 vs 1回戦②（米子北セカンド vs 西京）の勝者（勝者が昇格）", from: ["c1_1", "c1_2"], promote: true, result: {home: 2, away: 3}}
-    - {id: "c2_2", game: "参入決定戦②", when: "12/20(日) 13:30", venue: "作陽学園G", text: "1回戦③（如水館 vs 益田東）の勝者 vs 1回戦④（宇部鴻城 vs 創志学園）の勝者（勝者が昇格）", from: ["c1_3", "c1_4"], promote: true}
+    - {id: "c2_2", game: "参入決定戦②", when: "12/20(日) 13:30", venue: "作陽学園G", text: "1回戦③（如水館 vs 益田東）の勝者 vs 1回戦④（宇部鴻城 vs 創志学園）の勝者（勝者が昇格）", from: ["c1_3", "c1_4"], promote: true, result: {home: 3, away: 2}}
 
 # 下のチームの対応表（県1部の表記 → 上のチーム。プレミア／プリンスの表記と完全一致）
 second_teams:
