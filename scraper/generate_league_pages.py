@@ -2053,7 +2053,7 @@ def generate_premier_final_page():
         <details style="margin:10px 0;"><summary style="cursor:pointer;font-weight:600;">Q. 選手権やインターハイとは何が違うのですか？</summary>
         <p style="margin:10px 0 4px;line-height:1.8;">選手権・インターハイは高体連（高校の部活）だけが出場するトーナメントですが、プレミアリーグにはJクラブのユースチームも参加します。ファイナルは、その混成リーグを勝ち抜いた東西王者による「リーグ戦の日本一決定戦」です。</p></details>
         <details style="margin:10px 0;"><summary style="cursor:pointer;font-weight:600;">Q. 直近のファイナルの結果は？</summary>
-        <p style="margin:10px 0 4px;line-height:1.8;">上の歴代結果一覧をご覧ください。2026年大会はEAST王者・流通経済大柏 × WEST王者・ヴィッセル神戸U-18（12月20日・埼玉スタジアム２００２）に決定しました。詳細は<a href="/tournaments/premier-final-2026/">プレミアファイナル2026特設ページ</a>をご覧ください。</p></details>
+        <p style="margin:10px 0 4px;line-height:1.8;">2026年大会（12月20日・埼玉スタジアム２００２）は、WEST王者・ヴィッセル神戸U-18がEAST王者・流通経済大柏に1-0で勝ち、初優勝しました。詳細は<a href="/tournaments/premier-final-2026/">プレミアファイナル2026特設ページ</a>をご覧ください。</p></details>
       </section>
       <section class="lp-section">
         <h2><i class="fas fa-trophy"></i> 関連リーグ</h2>
