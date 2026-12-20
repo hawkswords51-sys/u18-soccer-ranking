@@ -31,7 +31,8 @@
 |---|---|
 | 試合結果・順位などの更新 | Muse（`muse/内容-日付` の別ブランチに保存して報告） |
 | データ集め・ページのコード修正 | Antigravity（書き換えと /tmp での検証まで） |
-| 公開前の出典照合 → main への取り込み → push → 反映確認 | **Claude Code** |
+| 試合結果の公開（高円宮杯U-15・プリンス参入戦・選手権本大会だけ。出典照合 → push → 反映確認） | **Antigravity**（2026-12-20から。`tools/publish_results.py` と `tools/試合結果の公開手順.md`） |
+| 上以外の公開（出典照合 → main への取り込み → push → 反映確認）、Antigravity が [中止] で止まったとき | **Claude Code** |
 | 運営方針・仕組みの立案 | Claude |
 | X・note・docx/xlsx、調査・記事執筆・実装指示書 | Cowork（変更なし） |
 

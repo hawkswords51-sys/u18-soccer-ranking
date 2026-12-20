@@ -20,12 +20,21 @@
 | 調べる・読む・計画を立てる | AIツール |
 | ファイルの書き換え（スクリプト・CSS・JS・データ・チームページ） | AIツール |
 | /tmp にコピーしての検証 | AIツール |
-| **main への commit・push、git の書き込み操作**（add・commit・push・rebase・stash・reset・checkout・restore・merge・pull） | **Claude Code（AIツールはやらない）** ※下の「GitHub上で直接作業するツール」は例外あり |
+| **main への commit・push、git の書き込み操作**（add・commit・push・rebase・stash・reset・checkout・restore・merge・pull） | **Claude Code（AIツールはやらない）** ※例外は下の2つ（「試合結果の公開」「GitHub上で直接作業するツール」）だけ |
+| **試合結果の公開**（決まった3つの大会だけ） | **Antigravity**（専用の道具を使い、Kei が承認の窓を押したときだけ） |
 | ファイル削除 | Kei の承認が要る（AIツールは勝手にやらない） |
 
 作業が終わったら、**変えたファイルの一覧と、それぞれ何を変えたか、出典のURL**を Kei に報告して止まる。
 main への commit と push は Kei が Claude Code に頼む。Claude Code が出典を照合してから公開する。
 git status・git diff・git log など「見るだけ」の git コマンドは使ってよい。
+
+### 試合結果の公開（Antigravity だけ・2026-12-20 から）
+高円宮杯U-15選手権・プリンスリーグ参入戦・選手権本大会の試合結果は、Antigravity が公開まで行ってよい。
+- 最初に **`tools/試合結果の公開手順.md`** を読み、そのとおりに進める。
+- 公開は `python3 tools/publish_results.py publish …` だけで行う。git の書き込み操作を自分で打たない。
+- 承認の窓の「公開する」は Kei 本人だけが押す。代わりに押さない。
+- [中止] と出たら止まって Kei に報告する。道具を書き換えて通さない。
+- この3つ以外の公開は、今までどおり Claude Code が行う。
 
 ### GitHub上で直接作業するツール（Muse など）
 Kei のパソコンのフォルダではなく、GitHub のリポジトリを直接書き換えるツールは、変更を残すために
@@ -36,7 +45,7 @@ commit が要る。その場合だけ、次の形に限って commit・push し�
   そこにだけ commit・push する。プルリクエストを作るのはよいが、**マージはしない**。
 - 意図したファイルだけを commit する。生成スクリプトが作り直した HTML・sitemap.xml は入れない。
 - 終わったら、ブランチ名と変えたファイルの一覧、**値ごとの出典URL**を Kei に報告して止まる。
-  main への取り込みは Kei が Claude Code に頼む。
+  main への取り込みは Kei が Antigravity（試合結果）か Claude Code（それ以外）に頼む。
 
 ### 出典の書き方（すべてのAIツール）
 - 試合結果・順位・日程などの値を書いたら、**ページの中にも出典を載せる**。その表やまとまりのすぐ下の
@@ -46,14 +55,15 @@ commit が要る。その場合だけ、次の形に限って commit・push し�
   「結果：<a …>…</a>（閲覧日）。」のように書き足す。前からある出典は消さない。
 - Kei から届いたスクリーンショットや貼り付けの文字を見て書いた場合も、**その公式ページを自分で開いて**
   値が載っていることを確かめ、そのURLを出典にする。開けない・載っていないときは書かずに Kei に報告する。
-- 報告にも同じURLを書く（Claude Code はそのURLを開いて照らし合わせてから公開する）。
+- 報告にも同じURLを書く（公開する側はそのURLを開いて照らし合わせてから公開する）。
 
 ## 絶対に守ること
 1. **生成スクリプトをリポジトリ内で実行しない。** scraper/generate_*.py などをこのフォルダで
    走らせると sitemap.xml が壊れる。「--help」を付けても本体が動くので、引数付きでも同じ。
    検証は必ず `cp -R` でリポジトリを /tmp にコピーし、コピーの中で実行する。
 2. **git add -A / git add . を使わない。** そもそも add・commit は AIツールの担当外（GitHub上で直接作業するツールも、ファイルを1つずつ選ぶ）。
-3. **git push --force は絶対に使わない。** main への push も AIツールの担当外。
+3. **git push --force は絶対に使わない。** main への push も AIツールの担当外
+   （例外は `tools/publish_results.py` を使った試合結果の公開だけ）。
 4. **ファイルを削除しない。** 削除が必要なら理由を添えて Kei に聞く。
 5. **自分が変えていないファイルの変更を元に戻さない。** 作業フォルダには、別の作業の
    書きかけが残っていることがある（git status に出る）。git checkout / restore / stash で
@@ -65,7 +75,8 @@ commit が要る。その場合だけ、次の形に限って commit・push し�
 
 ## 公開の仕組み（知識として）
 - main に push すると GitHub Actions がページを再生成してデプロイする。反映まで2〜3分。
-- main への push は Claude Code がやるので、AIツールが main に push してはいけない。
+- main への push は Claude Code がやるので、AIツールが main に push してはいけない
+  （例外は `tools/publish_results.py` を使った試合結果の公開だけ）。
 
 ## チームページ（data/team-profiles/**）を書くときのチェック
 - frontmatter の YAML が壊れていないか。`name:` は data/teams.json の表記と完全一致か。
