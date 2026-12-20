@@ -159,7 +159,9 @@ kansai_bracket:
   result_source_label: "高校サッカードットコム「プリンスリーグ関西 プレーオフ（参入戦）」"
   result_source2_url: "https://www.juniorsoccer-news.com/posts/post-1958630"
   result_source2_label: "ジュニアサッカーNEWS「プリンスリーグ関西プレーオフ（参入戦）」（P1・P5・P6）"
-  result_source_date: "2026年12月19日閲覧"
+  result_source3_url: "https://x.com/informa21064334/status/2134479767495934130"
+  result_source3_label: "X「奈良県サッカー協会 information」（P7）"
+  result_source_date: "2026年12月20日閲覧"
   venue_note: "12月19日（土）・20日（日）・ビックレイクB／輝きの杜SANTOFIELD A（水口スポーツの森多目的グラウンドA）"
   note: "45分ハーフで、同点はPK方式（延長なし）。会場・キックオフ時間は変更の可能性があります（公式PDFの注記）。"
   games:
@@ -169,7 +171,7 @@ kansai_bracket:
     - {game: "P4", when: "12/19(土) 12:00", venue: "ビックレイクB", home: [shiga, 2], away: [wakayama, 1], result: {home: 1, away: 0}}
     - {game: "P5", when: "12/19(土) 14:30", venue: "輝きの杜A", home: [hyogo, 1], away: [osaka, 2], result: {home: 2, away: 3}}
     - {game: "P6", when: "12/19(土) 14:30", venue: "ビックレイクB", home: [wakayama, 2], away: [nara, 1], result: {home: 0, away: 0, pk: [4, 2]}}
-    - {game: "P7", when: "12/20(日) 9:30", venue: "ビックレイクB", text: "P1の勝者 vs P2の勝者（勝者が2部に昇格）", from: ["P1", "P2"], promote: true}
+    - {game: "P7", when: "12/20(日) 9:30", venue: "ビックレイクB", text: "P1の勝者 vs P2の勝者（勝者が2部に昇格）", from: ["P1", "P2"], promote: true, result: {home: 1, away: 1, pk: [2, 4]}}
     - {game: "P8", when: "12/20(日) 12:00", venue: "ビックレイクB", text: "P3の勝者 vs P4の勝者（勝者が2部に昇格）", from: ["P3", "P4"], promote: true}
     - {game: "P9", when: "12/20(日) 14:30", venue: "ビックレイクB", text: "P5の勝者 vs P6の勝者（勝者が2部に昇格）", from: ["P5", "P6"], promote: true}
 
