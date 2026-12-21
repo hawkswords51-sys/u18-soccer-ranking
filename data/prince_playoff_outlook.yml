@@ -213,7 +213,7 @@ tohoku_bracket:
   source_label: "東北サッカー協会（開催要項・組合せ）"
   result_source_url: "https://tohoku-fa.jp/score/2026/prince2026_playoff/"
   result_source_label: "東北サッカー協会「プリンスリーグ2026東北 プレーオフ」試合日程・結果"
-  result_source_date: "2026年12月19日閲覧"
+  result_source_date: "2026年12月21日閲覧"
   promote_label: "昇格決定"     # 東北は1部制
   venue_note: "12月17日（木）〜21日（月）・宮城県（予備日 12月22日（火））"
   note: "90分で、同点ならすぐPK方式（延長なし）。各ブロック1位の2チームが昇格。2026年は東北からのプレミア昇格がなかったため、要項により昇格は2チームです（12月22日の第3参入決定戦は行われない見込み）。"
@@ -226,8 +226,8 @@ tohoku_bracket:
     - {id: "r2_2", game: "2回戦（左）", when: "12/19(土) 11:00", venue: "SAKANアスリートパーク鳥の海", home: {from: "r1_2", label: "1回戦（ノースアジア大明桜 vs 聖光学院）の勝者"}, away: [yamagata, 1], result: {home: 0, away: 0, pk: [5, 6]}}
     - {id: "r2_3", game: "2回戦（右）", when: "12/19(土) 13:30", venue: "みやぎ生協めぐみ野フットボール場C", home: [fukushima, 1], away: {from: "r1_3", label: "1回戦（ヴァンラーレ八戸 vs 盛岡中央）の勝者"}, result: {home: 1, away: 1, pk: [3, 4]}}
     - {id: "r2_4", game: "2回戦（右）", when: "12/19(土) 13:30", venue: "SAKANアスリートパーク鳥の海", home: {from: "r1_4", label: "1回戦（秋田商業 vs 日大山形）の勝者"}, away: [miyagi, 1], result: {home: 2, away: 4}}
-    - {id: "r3_1", game: "3回戦（左決勝）", when: "12/21(月) 11:00", venue: "松島フットボールセンター P1", text: "左ブロック決勝：2回戦（めぐみ野 11:00）の勝者 vs 2回戦（鳥の海 11:00）の勝者（勝者が昇格）", from: ["r2_1", "r2_2"], promote: true}
-    - {id: "r3_2", game: "3回戦（右決勝）", when: "12/21(月) 11:00", venue: "松島フットボールセンター P2", text: "右ブロック決勝：2回戦（めぐみ野 13:30）の勝者 vs 2回戦（鳥の海 13:30）の勝者（勝者が昇格）", from: ["r2_3", "r2_4"], promote: true}
+    - {id: "r3_1", game: "3回戦（左決勝）", when: "12/21(月) 11:00", venue: "松島フットボールセンター P1", text: "左ブロック決勝：2回戦（めぐみ野 11:00）の勝者 vs 2回戦（鳥の海 11:00）の勝者（勝者が昇格）", from: ["r2_1", "r2_2"], promote: true, result: {home: 2, away: 3}}
+    - {id: "r3_2", game: "3回戦（右決勝）", when: "12/21(月) 11:00", venue: "松島フットボールセンター P2", text: "右ブロック決勝：2回戦（めぐみ野 13:30）の勝者 vs 2回戦（鳥の海 13:30）の勝者（勝者が昇格）", from: ["r2_3", "r2_4"], promote: true, result: {home: 1, away: 4}}
     - {id: "p3", game: "第3参入決定戦", when: "12/22(火) 11:00", venue: "松島フットボールセンター P1", text: "要項では、東北から2チームがプレミアへ昇格した場合に行う試合。2026年は昇格チームがなく、条件に当たらない"}
 
 # 四国の公式組み合わせ（2026-11-27 Kei 確認・Cowork／Claude Code が要項と試合ページで確認）
