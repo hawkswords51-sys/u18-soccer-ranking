@@ -144,7 +144,7 @@ kanto_bracket:
     - {game: "No.3", when: "12/19(土) 13:30", venue: "A面", home: [ibaraki, 1], away: [yamanashi, 1], result: {home: 0, away: 0, pk: [2, 4]}}
     - {game: "No.4", when: "12/19(土) 13:30", venue: "B面", home: [saitama, 1], away: [tokyo, 1], result: {home: 2, away: 1}}
     - {game: "No.5", when: "12/21(月) 10:30", venue: "A面", text: "No.1の勝者 vs No.2の勝者（勝者が代表①＝来季2部 8位・9位の枠）", from: ["No.1", "No.2"], promote: true, result: {home: 1, away: 0}}
-    - {game: "No.6", when: "12/21(月) 13:30", venue: "A面", text: "No.3の勝者 vs No.4の勝者（勝者が代表②＝来季2部 9位・10位の枠）", from: ["No.3", "No.4"], promote: true}
+    - {game: "No.6", when: "12/21(月) 13:30", venue: "A面", text: "No.3の勝者 vs No.4の勝者（勝者が代表②＝来季2部 9位・10位の枠）", from: ["No.3", "No.4"], promote: true, result: {home: 1, away: 1, pk: [5, 4]}}
     - {game: "No.7", when: "12/23(水) 13:30", venue: "A面", text: "代表③：プレミアプレーオフの結果しだいで実施（来季2部 10位の枠）"}
 
 # 関西の公式組み合わせ（2026-11-23 Kei が実物を確認。関西サッカー協会 2種委員会ページの PDF 26_c2_princeleague_po_matching.pdf）

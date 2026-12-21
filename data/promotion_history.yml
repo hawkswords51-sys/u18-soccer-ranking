@@ -77,6 +77,7 @@ seasons:
       - { text: "山形明正：東北の参入戦（左ブロック決勝・3-2で八戸学院野辺地西に勝利）を勝ち、プリンス東北へ昇格（12月21日）", kind: new }
       - { text: "仙台育英：東北の参入戦（右ブロック決勝・4-1でヴァンラーレ八戸に勝利）を勝ち、プリンス東北へ昇格（12月21日）。東北の昇格2チームが確定", kind: new }
       - { text: "市立船橋B：関東の参入戦（決定戦No.5・1-0で健大高崎に勝利）を勝ち、プリンス関東2部へ昇格（12月21日）", kind: new }
+      - { text: "山梨学院B：関東の参入戦（決定戦No.6・1-1 PK5-4で武南に勝利）を勝ち、プリンス関東2部へ昇格（12月21日）", kind: new }
       - { text: "奈良育英：関西の参入戦（決定戦P7・1-1 PK4-2で大阪学院に勝利）を勝ち、プリンス関西2部へ昇格（12月20日）", kind: new }
       - { text: "東山B：関西の参入戦（決定戦P8・4-0で水口に勝利）を勝ち、プリンス関西2部へ昇格（12月20日）", kind: new }
       - { text: "近大附属：関西の参入戦（決定戦P9・2-1で初芝橋本に勝利）を勝ち、プリンス関西2部へ昇格（12月20日）。関西の昇格3チームが確定", kind: new }
@@ -118,10 +119,11 @@ seasons:
       - { league: "プリンス九州2部", team: "熊本商業", from_pref: "熊本" }
       - { league: "プリンス九州2部", team: "ギラヴァンツ北九州U-18", from_pref: "福岡" }
       - { league: "プリンス関東2部", team: "市立船橋B", from_pref: "千葉" }
+      - { league: "プリンス関東2部", team: "山梨学院B", from_pref: "山梨" }
       - { league: "プリンス東北", team: "山形明正", from_pref: "山形" }
       - { league: "プリンス東北", team: "仙台育英", from_pref: "宮城" }
     upcoming:          # これから決まること
-      - { date: "12/19（土）〜23（水）", text: "関東の参入戦（21日10:30の決定戦No.5で市立船橋Bが2部昇格決定。残りは21日13:30の山梨学院B vs 武南。23日は代表③の場合あり）" }
+      - { date: "12/19（土）〜23（水）", text: "関東の参入戦（21日の決定戦で市立船橋B・山梨学院Bが2部昇格決定。23日は代表③の場合あり）" }
     prince_playoffs:
       - region: 東北
         dates: "2026年12月17日（木）・19日（土）・21日（月）／宮城県"
@@ -152,14 +154,14 @@ seasons:
               - { home: "ヴァンラーレ八戸", home_slot: "青森2位", score: "1-4", away: "仙台育英", away_slot: "宮城1位", winner: away }
       - region: 関東
         status: in_progress
-        status_label: "進行中（市立船橋Bが昇格決定・残り13:30の1試合／23日は代表③の場合あり）"
+        status_label: "進行中（市立船橋B・山梨学院Bが昇格決定／23日は代表③の場合あり）"
         dates: "2026年12月19日（土）・21日（月）・23日（水）／鹿嶋市卜伝の郷運動公園"
         source_name: "関東サッカー協会"
         source: "https://kanto-fa.jp/info/?p=9125"
         result_source_name: "高校サッカードットコム「プリンスリーグ関東2部 プレーオフ（参入戦）」"
         result_source: "https://koko-soccer.com/score/4641"
         result_source_date: "2026年12月21日閲覧"
-        promoted: ["市立船橋B"]
+        promoted: ["市立船橋B", "山梨学院B"]
         note: "参入決定戦（12月21日）の勝者2チーム（代表①②）が2027年プリンス関東2部へ昇格。12月23日の代表③はプレミアプレーオフの結果しだいで実施。"
         rounds:
           - name: "1回戦（12/19）"
@@ -172,7 +174,7 @@ seasons:
             decides: true
             matches:
               - { home: "市立船橋B", home_slot: "千葉", score: "1-0", away: "健大高崎", away_slot: "群馬", winner: home }
-              - { home: "山梨学院B", home_slot: "山梨", when: "13:30", away: "武南", away_slot: "埼玉" }
+              - { home: "山梨学院B", home_slot: "山梨", score: "1-1", pk: "5-4", away: "武南", away_slot: "埼玉", winner: home }
       - region: 北信越
         dates: "2026年11月22日・23日／能登島グラウンド"
         source_name: "プリンスリーグ北信越 公式"
