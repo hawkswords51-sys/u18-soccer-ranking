@@ -599,7 +599,13 @@ def main():
             print(f"[注記] 強化ラウンド グループ{g}は反則ポイント・抽選で決まる並びがあります（groupRank の \"{g}\"）")
 
     src = PAGE.read_text(encoding="utf-8")
-    new = replace_block(src, render(matches, by_no, data))
+    body = render(matches, by_no, data)
+    rs = data.get("result_source")
+    if rs:
+        body += (f'\n        <p class="univ-src">出典：決勝戦[62]の結果は'
+                 f'<a href="{esc(rs["url"])}" target="_blank" rel="noopener">{esc(rs["label"])}</a>'
+                 f'（{esc(rs["date"])}）。</p>')
+    new = replace_block(src, body)
     if new != src:
         PAGE.write_text(new, encoding="utf-8")
     played = sum(1 for m in matches if scored(m))

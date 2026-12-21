@@ -1,6 +1,11 @@
 {
  "_説明": "第75回インカレ（2026年度）の全62試合。試合番号はJUFA日程表（2026-11-30更新）のM No.。結果は hs（左のチームの得点）・as_（右のチームの得点）に数字を書く。延長・PKは note に「PK4-3」「延長」のように書く。使い方の詳細は scraper/generate_incolle_page.py の冒頭。",
  "source": "https://www.jufa.jp/_data/pdf/p_1796021997.pdf",
+ "result_source": {
+  "url": "https://jfa.jp/match/alljapan_university_2026/round3/final/match_page/m62.html",
+  "label": "JFA公式「第75回 全日本大学サッカー選手権大会」決勝戦[62] 明治大学 vs 関西学院大学",
+  "date": "2026年12月19日閲覧"
+ },
  "reps": {
   "札幌大学": "北海道",
   "仙台大学": "東北第1",
@@ -895,8 +900,8 @@
    "homeFrom": "W60",
    "away": null,
    "awayFrom": "W61",
-   "hs": null,
-   "as_": null,
+   "hs": 3,
+   "as_": 0,
    "note": ""
   }
  ]
