@@ -4,18 +4,18 @@ jp_name: 浦和レッズユース
 slug: urawa-reds-youth
 short_en: Urawa Red Diamonds Youth
 prefecture_en: Saitama
-head_coach_en: ABE Yuki
+head_coach_en: ABE Yuki (2025–2026)
 title: "Urawa Red Diamonds Youth"
-description: "Urawa Red Diamonds Youth in English: the 2008 national champions and 2015 J Youth Cup winners, coached by former Japan midfielder ABE Yuki, with graduates such as SUZUKI Zion, HARAGUCHI Genki, HASHIOKA Daiki and ITO Atsuki, and the 2026 Prince League Kanto season."
+description: "Urawa Red Diamonds Youth in English: the 2008 national champions and 2015 J Youth Cup winners, coached in 2025 and 2026 by former Japan midfielder ABE Yuki, with graduates such as SUZUKI Zion, HARAGUCHI Genki, HASHIOKA Daiki and ITO Atsuki, and the 2026 Prince League Kanto season."
 ---
 
 ## intro
 
-Urawa Red Diamonds Youth is the under-18 team of Urawa Reds, the Saitama club with some of the biggest crowds in Japanese football. It won the national under-18 title, the Prince Takamado Cup, in 2008. It won the J Youth Cup and the first J.League International Youth Cup in 2015, and the Japan Club Youth Championship back in 1997. Its graduates include Japan's goalkeeper SUZUKI Zion, who joined Aston Villa in August 2026, and the internationals HARAGUCHI Genki, HASHIOKA Daiki and ITO Atsuki. ABE Yuki, a former Urawa captain and Japan midfielder, has coached the team since 2025. In 2026 it is back in the regional Prince League Kanto Division 1 after one season in the national Premier League. It led the table until mid-September and was fourth after 14 of its 18 matches.
+Urawa Red Diamonds Youth is the under-18 team of Urawa Reds, the Saitama club with some of the biggest crowds in Japanese football. It won the national under-18 title, the Prince Takamado Cup, in 2008. It won the J Youth Cup and the first J.League International Youth Cup in 2015, and the Japan Club Youth Championship back in 1997. Its graduates include Japan's goalkeeper SUZUKI Zion, who joined Aston Villa in August 2026, and the internationals HARAGUCHI Genki, HASHIOKA Daiki and ITO Atsuki. ABE Yuki, a former Urawa captain and Japan midfielder, coached the team in 2025 and 2026. In 2026 it is back in the regional Prince League Kanto Division 1 after one season in the national Premier League. It led the table until mid-September and was fourth after 14 of its 18 matches.
 
 ## style
 
-In its 2025 JFA team listing, the club gives the team's style as "everyone attacks, everyone defends" (全員攻撃・全員守備). ABE Yuki captained Urawa as a player and played for Japan. He joined the academy staff as a youth-team coach in 2022 and was made head coach of the under-18s for 2025. The club kept him in charge for 2026 even after relegation. For 2026 the club also added a former first-team striker as a coach. He works with both the under-18s and the club's new under-21 side. So the people who teach the academy's football are the people who played it for the first team.
+In its 2025 JFA team listing, the club gives the team's style as "everyone attacks, everyone defends" (全員攻撃・全員守備). ABE Yuki captained Urawa as a player and played for Japan. He joined the academy staff as a youth-team coach in 2022 and was made head coach of the under-18s for 2025. The club kept him in charge for 2026 even after relegation. On 17 December 2026 the club announced that he would leave at the end of the 2026 season; no successor had been announced as of 22 December 2026. For 2026 the club also added a former first-team striker as a coach. He works with both the under-18s and the club's new under-21 side. So the people who teach the academy's football are the people who played it for the first team.
 
 ## honours
 
