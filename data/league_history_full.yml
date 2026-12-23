@@ -125,6 +125,7 @@ hokushinetsu:
       seasons:
         - kai: 24
           year: 2026
+          # [2026-12-23 第2段] 印の根拠：北信越サッカー協会 プリンスリーグ2026北信越 大会要項（0508版）21.降格（1部下位2→2部・2部下位2→県リーグ。星稜はプレミア昇格ならず・北信越のプレミア降格なしで例外に当たらない）。2部の昇格（up）は要項に文言がなく保留
           rows:
             - div: 1部
               teams:
@@ -136,8 +137,8 @@ hokushinetsu:
                 - { name: 上越高, link: joetsu }
                 - { name: 日本文理高, link: nihon-bunri }
                 - { name: 帝京長岡高2nd }
-                - { name: 鵬学園高, link: ohtori-gakuen }
-                - { name: カターレ富山U-18, link: kataller-toyama-u18 }
+                - { name: 鵬学園高, link: ohtori-gakuen, mark: down }
+                - { name: カターレ富山U-18, link: kataller-toyama-u18, mark: down }
             - div: 2部
               teams:
                 - { name: 新潟明訓高, link: niigata-meikun }
@@ -146,8 +147,8 @@ hokushinetsu:
                 - { name: 丸岡高, link: maruoka }
                 - { name: 北越高, link: hokuetsu }
                 - { name: 開志学園JSC, link: kaishi-gakuen-jsc }
-                - { name: 日本文理高2nd }
-                - { name: AC長野パルセイロU-18, link: ac-nagano-parceiro-u18 }
+                - { name: 日本文理高2nd, mark: pref_down }
+                - { name: AC長野パルセイロU-18, link: ac-nagano-parceiro-u18, mark: pref_down }
         - kai: 23
           year: 2025
           rows:
@@ -1328,6 +1329,7 @@ tohoku:
       seasons:
         - kai: 24
           year: 2026
+          # [2026-12-23 第2段] 印の根拠：東北サッカー協会 プリンスリーグ2026東北プレーオフ 開催要項 5ページ②「プレミアリーグへ昇格無しの場合、PL8位～10位がFAリーグへ降格」（仙台ユースがプレミアから降格・2ndはプリンスにいない／尚志・聖和学園は昇格ならず）
           rows:
             - teams:
                 - { name: 尚志, link: shoshi, mark: playoff }
@@ -1337,9 +1339,9 @@ tohoku:
                 - { name: 東北学院, link: tohoku-gakuin }
                 - { name: 帝京安積, link: teikyo-asaka }
                 - { name: 専大北上, link: senshu-kitakami }
-                - { name: 秋田U-18, link: blaublitz-akita-u18 }
-                - { name: 学法石川, link: gakuho-ishikawa }
-                - { name: 盛岡商業, link: morioka-shogyo }
+                - { name: 秋田U-18, link: blaublitz-akita-u18, mark: pref_down }
+                - { name: 学法石川, link: gakuho-ishikawa, mark: pref_down }
+                - { name: 盛岡商業, link: morioka-shogyo, mark: pref_down }
         - kai: 23
           year: 2025
           rows:
@@ -2311,6 +2313,7 @@ hokkaido:
       seasons:
         - kai: 24
           year: 2026
+          # [2026-12-23 第2段] 印の根拠：北海道サッカー協会 プリンスリーグ2026北海道 開催要項19(3)（下位2チームはFAリーグへ自動降格）・2026北海道FAリーグ 開催要項19(3)（優勝・準優勝にプリンス参加資格、下位2チームはブロックリーグへ自動降格）
           rows:
             - div: プリンス
               teams:
@@ -2320,18 +2323,18 @@ hokkaido:
                 - { name: 札幌光星, link: sapporo-kosei }
                 - { name: 北照, link: hokusho }
                 - { name: 大谷室蘭, link: hokkaido-otani-muroran }
-                - { name: 北海, link: hokkai }
-                - { name: 帯広北, link: obihiro-kita }
+                - { name: 北海, link: hokkai, mark: down }
+                - { name: 帯広北, link: obihiro-kita, mark: down }
             - div: FAリーグ
               teams:
-                - { name: 札幌創成 }
-                - { name: 東海大札幌 }
+                - { name: 札幌創成, mark: up }
+                - { name: 東海大札幌, mark: up }
                 - { name: 旭川実2nd }
                 - { name: とわの森三愛 }
                 - { name: VITA FC }
                 - { name: 札幌大谷高2nd }
-                - { name: 札幌第一 }
-                - { name: 大谷室蘭2nd }
+                - { name: 札幌第一, mark: pref_down }
+                - { name: 大谷室蘭2nd, mark: pref_down }
         - kai: 23
           year: 2025
           note: >-
@@ -3067,9 +3070,10 @@ premier_west:
       seasons:
         - kai: 16
           year: 2026
+          # [2026-12-23 第2段] 印の根拠：JFA プレミアリーグ2026ファイナル 試合情報 m1（12/20 流通経済大学付属柏 0-1 ヴィッセル神戸U-18）
           rows:
             - teams:
-                - { name: 神戸U-18, link: vissel-kobe-u18 }
+                - { name: 神戸U-18, link: vissel-kobe-u18, mark: final }
                 - { name: 鳥栖U-18, link: sagan-tosu-u18 }
                 - { name: 福岡U-18, link: avispa-fukuoka-u18 }
                 - { name: 広島ユース, link: sanfrecce-hiroshima-youth }
@@ -3433,6 +3437,7 @@ kyushu:
       seasons:
         - kai: 24
           year: 2026
+          # [2026-12-23 第2段] 印の根拠：プリンスリーグ九州 公式 大会要項 8②（2部1・2位が1部へ）・9③（プレミアの九州勢が1増・降格なし→1部・2部とも1チーム降格）
           rows:
             - div: 1部
               teams:
@@ -3445,11 +3450,11 @@ kyushu:
                 - { name: 東福岡, link: higashi-fukuoka }
                 - { name: 大津2nd }
                 - { name: FC琉球, link: fc-ryukyu-u18 }
-                - { name: 東海大学付属熊本星翔, link: tokai-kumamoto-seisho }
+                - { name: 東海大学付属熊本星翔, link: tokai-kumamoto-seisho, mark: down }
             - div: 2部
               teams:
-                - { name: 佐賀東, link: saga-higashi }
-                - { name: 大分トリニータU-18, link: oita-trinita-u18 }
+                - { name: 佐賀東, link: saga-higashi, mark: up }
+                - { name: 大分トリニータU-18, link: oita-trinita-u18, mark: up }
                 - { name: 九州国際大学付属, link: kyukoku-fu }
                 - { name: 日章学園2nd }
                 - { name: 鵬翔, link: hosho }
@@ -3457,7 +3462,7 @@ kyushu:
                 - { name: 大津3rd }
                 - { name: 長崎総合科学大学附属, link: nagasaki-sokadai }
                 - { name: 鹿児島, link: kagoshima }
-                - { name: 東海大学付属福岡, link: tokai-fukuoka }
+                - { name: 東海大学付属福岡, link: tokai-fukuoka, mark: pref_down }
         - kai: 23
           year: 2025
           note: プレミアリーグから東福岡が降格したため、1部の降格枠が3チームに広がった。
@@ -4174,6 +4179,7 @@ shikoku:
       seasons:
         - kai: 24
           year: 2026
+          # [2026-12-23 第2段] 印の根拠：プリンスリーグ四国 公式 大会要項 15(5)２】（優勝チームがプリンス残留の場合も降格は9位・10位）
           rows:
             - teams:
                 - { name: 愛媛FC U-18, link: ehime-fc-u18, mark: playoff }
@@ -4184,8 +4190,8 @@ shikoku:
                 - { name: 大手前高松高校, link: otemae-takamatsu }
                 - { name: FC今治U-18, link: fc-imabari-u18 }
                 - { name: 徳島商業高校, link: tokushima-shogyo }
-                - { name: 新田高校, link: nitta }
-                - { name: カマタマーレ讃岐U-18, link: kamatamare-sanuki-u18 }
+                - { name: 新田高校, link: nitta, mark: pref_down }
+                - { name: カマタマーレ讃岐U-18, link: kamatamare-sanuki-u18, mark: pref_down }
         - kai: 23
           year: 2025
           rows:
