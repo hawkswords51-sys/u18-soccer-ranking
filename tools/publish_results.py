@@ -5,7 +5,7 @@
   python3 tools/publish_results.py check   <種類> --source URL --expect "文字"
   python3 tools/publish_results.py publish <種類> --source URL --expect "文字" --message "日本語の説明"
 
-種類: takamado-u15 ／ prince-playoff ／ senshuken
+種類: takamado-u15 ／ prince-playoff ／ senshuken ／ club-youth
 --source は値の出典（複数可）。--expect は公開ページに新しく出るはずの文字（複数可）。
 
 check   … 公開はしない。リポジトリの外に作ったコピーで生成し、変わった点を出す。
@@ -66,6 +66,13 @@ KINDS = {
         "scripts": ["generate_senshuken_page.py"],
         "pages": ["tournaments/senshuken-2026/index.html"],
         "commit_pages": [],
+    },
+    "club-youth": {
+        "label": "クラブユース選手権U-18 2026",
+        "data": ["data/club-youth/club-youth-u18-2026.md"],
+        "scripts": ["build_club_youth_bracket.py"],
+        "pages": ["tournaments/club-youth-2026/index.html"],
+        "commit_pages": ["tournaments/club-youth-2026/index.html"],
     },
 }
 REGIONS = {"tohoku": "東北", "kanto": "関東", "hokushinetsu": "北信越", "tokai": "東海",

@@ -21,7 +21,7 @@
 | ファイルの書き換え（スクリプト・CSS・JS・データ・チームページ） | AIツール |
 | /tmp にコピーしての検証 | AIツール |
 | **main への commit・push、git の書き込み操作**（add・commit・push・rebase・stash・reset・checkout・restore・merge・pull） | **Claude Code（AIツールはやらない）** ※例外は下の2つ（「試合結果の公開」「GitHub上で直接作業するツール」）だけ |
-| **試合結果の公開**（決まった3つの大会だけ） | **Antigravity**（専用の道具を使い、Kei が承認の窓を押したときだけ） |
+| **試合結果の公開**（決まった大会だけ） | **Antigravity**（専用の道具を使い、Kei が承認の窓を押したときだけ） |
 | ファイル削除 | Kei の承認が要る（AIツールは勝手にやらない） |
 
 作業が終わったら、**変えたファイルの一覧と、それぞれ何を変えたか、出典のURL**を Kei に報告して止まる。
@@ -29,12 +29,12 @@ main への commit と push は Kei が Claude Code に頼む。Claude Code が�
 git status・git diff・git log など「見るだけ」の git コマンドは使ってよい。
 
 ### 試合結果の公開（Antigravity だけ・2026-12-20 から）
-高円宮杯U-15選手権・プリンスリーグ参入戦・選手権本大会の試合結果は、Antigravity が公開まで行ってよい。
+高円宮杯U-15選手権・プリンスリーグ参入戦・選手権本大会・クラブユース選手権U-18の試合結果は、Antigravity が公開まで行ってよい。
 - 最初に **`tools/試合結果の公開手順.md`** を読み、そのとおりに進める。
 - 公開は `python3 tools/publish_results.py publish …` だけで行う。git の書き込み操作を自分で打たない。
 - 承認の窓の「公開する」は Kei 本人だけが押す。代わりに押さない。
 - [中止] と出たら止まって Kei に報告する。道具を書き換えて通さない。
-- この3つ以外の公開は、今までどおり Claude Code が行う。
+- この4つ以外の公開は、今までどおり Claude Code が行う。
 
 ### GitHub上で直接作業するツール（Muse など）
 Kei のパソコンのフォルダではなく、GitHub のリポジトリを直接書き換えるツールは、変更を残すために
