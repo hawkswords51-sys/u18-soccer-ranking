@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-24T12:04:11+09:00",
+  "updatedAt": "2026-12-24T12:04:17+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -410,7 +410,7 @@
       "sourceName": "広島県サッカー協会 公式（SportsOnline）",
       "last_change": "2026-11-30",
       "result_since": "2026-12-16",
-      "result_streak": 17,
+      "result_streak": 18,
       "status": "warn",
       "last_updated": "2026-12-16"
     },
@@ -602,21 +602,21 @@
       "result_note": "取得失敗 (https://kumamoto-fa.net/league/competition/gamelist/?id=1006 の取得に失敗 (HTTPSConnectionPool(host='kumamoto-fa.net', port=443): Max retries exceeded with url: /league/competition/gamelist/?id=1006 (Caused by ConnectTimeoutError(<HTTPSConnection(host='kumamoto-fa.net', port=443) at 0x7ff2b1ccce90>, 'Connection to kumamoto-fa.net timed out. (connect timeout=25)'))))",
       "result_date": "2026-11-13",
       "season": "2026",
-      "complete": false,
+      "complete": true,
       "single_round": false,
       "dup_pairs": 45,
       "played_without_date": 0,
-      "played": 89,
+      "played": 90,
       "total": 90,
       "teams": 10,
       "latest_match": "2026-12-13",
       "source": "goalnote (saved HTML・manual)",
-      "sourceName": "熊本県サッカー協会 公式",
-      "last_change": "2026-12-14",
+      "sourceName": "熊本県サッカー協会 公式／東海大星翔男子サッカー 公式Instagram（最終節の1試合）",
+      "last_change": "2026-12-24",
       "result_since": "",
       "result_streak": 0,
-      "status": "warn",
-      "last_updated": "2026-12-14"
+      "status": "ok",
+      "last_updated": "2026-12-24"
     },
     "kyoto": {
       "season": "2026",
@@ -755,7 +755,7 @@
       "sourceName": "奈良県サッカー協会 公式",
       "last_change": "2026-11-30",
       "result_since": "2026-12-15",
-      "result_streak": 19,
+      "result_streak": 20,
       "status": "warn",
       "last_updated": "2026-12-14",
       "result": "fetch_error",
@@ -1010,7 +1010,7 @@
       "sourceName": "島根県サッカー協会 公式（SportsOnline）",
       "last_change": "2026-12-07",
       "result_since": "2026-12-16",
-      "result_streak": 17,
+      "result_streak": 18,
       "status": "warn",
       "last_updated": "2026-12-16"
     },
@@ -1151,7 +1151,7 @@
       "sourceName": "和歌山県サッカー協会 公式",
       "last_change": "2026-12-15",
       "result_since": "2026-12-22",
-      "result_streak": 4,
+      "result_streak": 5,
       "status": "warn",
       "last_updated": "2026-12-22",
       "result": "fetch_error",
@@ -1196,7 +1196,7 @@
       "sourceName": "山口県サッカー協会 公式（SportsOnline）",
       "last_change": "2026-10-11",
       "result_since": "2026-12-16",
-      "result_streak": 17,
+      "result_streak": 18,
       "status": "warn",
       "last_updated": "2026-12-16"
     },
