@@ -11,6 +11,7 @@
 使い方：python3 scraper/build_club_youth_bracket.py [--check]
   --check … ページを書き換えず、組み合わせとデータの検算だけ行う
 """
+from html import escape
 import re
 import sys
 from pathlib import Path
@@ -36,9 +37,96 @@ KICKOFF = {
     29: "13:00", 30: "13:00",
     31: "13:00",
 }
+SHORT_NAME = {
+    "鹿島アントラーズユース": "鹿島",
+    "アルビレックス新潟U-18": "新潟",
+    "愛媛FC U-18": "愛媛",
+    "ロアッソ熊本U-18": "熊本",
+    "ブラウブリッツ秋田U-18": "秋田",
+    "サンフレッチェ広島F.C.ユース": "広島",
+    "FC岐阜U-18": "岐阜",
+    "ヴィッセル神戸U-18": "神戸",
+    "横浜FCユース": "横浜FC",
+    "セレッソ大阪U-18": "C大阪",
+    "北海道コンサドーレ札幌U-18": "札幌",
+    "川崎フロンターレU-18": "川崎F",
+    "鹿児島ユナイテッドFC U-18": "鹿児島",
+    "ジェフユナイテッド市原・千葉U-18": "千葉",
+    "柏レイソルU-18": "柏",
+    "名古屋グランパスU-18": "名古屋",
+    "FC東京U-18": "FC東京",
+    "大分トリニータU-18": "大分",
+    "横浜F・マリノスユース": "横浜FM",
+    "ジュビロ磐田U-18": "磐田",
+    "水戸ホーリーホックユース": "水戸",
+    "サガン鳥栖U-18": "鳥栖",
+    "ガイナーレ鳥取U-18": "鳥取",
+    "東京ヴェルディユース": "東京V",
+    "京都サンガF.C. U-18": "京都",
+    "アビスパ福岡U-18": "福岡",
+    "ガンバ大阪ユース": "G大阪",
+    "モンテディオ山形ユース": "山形",
+    "カターレ富山U-18": "富山",
+    "湘南ベルマーレU-18": "湘南",
+    "町田ゼルビアユース": "町田",
+    "ベガルタ仙台ユース": "仙台",
+}
+SCORERS_CSS = (
+    '<style class="cy-scorers-css">'
+    '#draw .ih-history-table tr:not(.cy-scorers-row) td{background:transparent}'
+    '#draw .ih-history-table tr.cy-scorers-row td{background:var(--table-zebra,var(--bg-light,#f8fafc));'
+    'font-size:0.82rem;line-height:1.55;color:var(--text-light,#4b5563);padding:4px 12px 6px;'
+    'border-top:1px dashed var(--border-color,#e5e7eb)}'
+    '.cy-sc-label{font-weight:600;margin-right:4px}'
+    '.cy-sc-team{display:inline-block;font-size:0.78rem;font-weight:600;padding:0 5px;border-radius:3px;'
+    'background:rgba(37,99,235,0.1);color:var(--primary-color,#1e40af);margin-right:3px}'
+    '[data-theme="dark"] .cy-sc-team{background:rgba(124,176,255,0.16);color:#93c5fd}'
+    '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cy-sc-team{'
+    'background:rgba(124,176,255,0.16);color:#93c5fd}}'
+    '</style>'
+)
 ROW = re.compile(r'(<tr><td>(\d+)</td><td>[^<]*</td><td>[^<]*</td>)(<td>.*?</td>)'
                  r'(?:<td class="cy-score">.*?</td>)?(<td>.*?</td>)(<td>第\d+試合へ</td></tr>)')
 norm = jy._norm_team
+
+
+def parse_scorer_line(text):
+    """'林勘太、石渡智也 ／ —' を (左の得点者文字列, 右の得点者文字列) に分ける。"""
+    parts = re.split(r"\s*[／/]\s*", text, maxsplit=1)
+    if len(parts) != 2:
+        return None
+    return tuple("" if p.strip() in ("", "-", "－", "—", "なし") else p.strip() for p in parts)
+
+
+def count_goals(side):
+    """'椎葉匠海×3、成田響輝' のような得点者文字列の合計得点数を数える。"""
+    if not side:
+        return 0
+    total = 0
+    for item in re.split(r"[、,]", side):
+        item = item.strip()
+        if not item:
+            continue
+        mm = re.search(r"[×x](\d+)$", item)
+        total += int(mm.group(1)) if mm else 1
+    return total
+
+
+def short_name(team):
+    return SHORT_NAME.get(team, re.sub(r"(?:\s*U-18|ユース)$", "", team))
+
+
+def render_scorer_row(m, colspan):
+    sc = m.get("scorers")
+    if not sc or not (sc[0] or sc[1]):
+        return ""
+    parts = []
+    if sc[0]:
+        parts.append(f'<span class="cy-sc-team">{escape(short_name(m["a"]))}</span>{escape(sc[0])}')
+    if sc[1]:
+        parts.append(f'<span class="cy-sc-team">{escape(short_name(m["b"]))}</span>{escape(sc[1])}')
+    return (f'<tr class="cy-scorers-row"><td colspan="{colspan}">'
+            f'<span class="cy-sc-label">得点：</span>{" ／ ".join(parts)}</td></tr>')
 
 
 def read_sections(path):
@@ -80,9 +168,18 @@ def load(page):
     # 結果を1行ずつ、その回戦の本当の対戦カードと突き合わせながら勝ち上がりを作る
     matches, cards = [], pairs
     for ri, rnd in enumerate(ROUNDS):
-        results = {}
+        results, scorers, last_key = {}, {}, None
         for ln in sections.get(rnd, []):
             if not ln.strip():
+                continue
+            sm = re.match(r"^\s*得点(?:者)?[：:]\s*(.*)$", ln)
+            if sm:
+                if last_key is None:
+                    errs.append(f"{rnd}：試合の行より前に得点者の行があります：{ln.strip()}")
+                elif last_key in scorers:
+                    errs.append(f"{rnd}：同じ試合に得点者の行が2回あります：{ln.strip()}")
+                else:
+                    scorers[last_key] = sm.group(1).strip()
                 continue
             one = jy.collect_results({rnd: [ln]})
             if not one:
@@ -92,13 +189,17 @@ def load(page):
             if key in results:
                 errs.append(f"{rnd}：同じ試合が2回書かれています：{ln.strip()}")
             results[key] = res
+            last_key = key
         winners = []
         for no, (a, b) in zip(NUMBERS[ri], cards):
-            res = results.pop(frozenset((norm(a), norm(b))), None) if a and b else None
-            m = {"round": ri, "no": no, "a": a, "b": b, "score": None, "winner": None}
+            key = frozenset((norm(a), norm(b))) if a and b else None
+            res = results.pop(key, None) if key else None
+            raw_sc = scorers.pop(key, None) if key else None
+            m = {"round": ri, "no": no, "a": a, "b": b, "score": None, "winner": None, "scorers": None}
             if res:
                 ra, ga, gb, pk, _rb = res
-                if norm(ra) != norm(a):
+                swapped = norm(ra) != norm(a)
+                if swapped:
                     ga, gb, pk = gb, ga, pk and (pk[1], pk[0])
                 if (ga == gb) != bool(pk) or (pk and pk[0] == pk[1]):
                     errs.append(f"{rnd}：{a} {ga}-{gb} {b} のPK戦の書き方が合っていません（同点のときだけ、勝敗のつくPKを書く）")
@@ -107,6 +208,19 @@ def load(page):
                     m["winner"] = a if (pk or (ga, gb))[0] > (pk or (ga, gb))[1] else b
                     m["win_score"] = m["score"] if m["winner"] == a else (
                         f"{gb}-{ga}" + (f"（PK {pk[1]}-{pk[0]}）" if pk else ""))
+                if raw_sc is not None:
+                    parsed = parse_scorer_line(raw_sc)
+                    if parsed is None:
+                        errs.append(f"{rnd}：{a} vs {b} の得点者の書き方が合っていません（左右を「／」で区切る）")
+                    else:
+                        sa, sb = (parsed[1], parsed[0]) if swapped else parsed
+                        if count_goals(sa) != ga or count_goals(sb) != gb:
+                            errs.append(
+                                f"{rnd}：{a} {ga}-{gb} {b} の得点者数"
+                                f"（{count_goals(sa)}-{count_goals(sb)}）がスコアと合いません"
+                            )
+                        else:
+                            m["scorers"] = (sa, sb)
             matches.append(m)
             winners.append(m["winner"])
         for ra, _ga, _gb, _pk, rb in results.values():
@@ -150,14 +264,22 @@ def render_lede(matches):
 
 
 def render_results(old, sections, matches, cells):
-    """1回戦の表はスコア欄だけ入れ替え、2回戦以降は対戦が決まった試合から表にする。"""
+    """1回戦の表はスコア欄と得点者行を入れ替え、2回戦以降は対戦が決まった試合から表にする。"""
     by_no = {m["no"]: m for m in matches}
     table = old[old.index('<div class="cy-scroll">'):old.index("</div>") + len("</div>")]
+    table = re.sub(r'\n?\s*<tr class="cy-scorers-row">.*?</tr>', "", table, flags=re.S)
     table = table.replace("<th>チーム</th><th>チーム</th>", "<th>チーム</th><th>スコア</th><th>チーム</th>")
-    table = ROW.sub(lambda r: (r.group(1) + r.group(3) +
-                               f'<td class="cy-score">{by_no[int(r.group(2))]["score"] or "－"}</td>' +
-                               r.group(4) + r.group(5)), table)
-    out = [table]
+
+    def r1_row(r):
+        m = by_no[int(r.group(2))]
+        row = (r.group(1) + r.group(3) +
+               f'<td class="cy-score">{m["score"] or "－"}</td>' +
+               r.group(4) + r.group(5))
+        sc = render_scorer_row(m, 7)
+        return row + (f"\n            {sc}" if sc else "")
+
+    table = ROW.sub(r1_row, table)
+    out = [SCORERS_CSS, table] if any(m.get("scorers") for m in matches) else [table]
     for ri in range(1, len(ROUNDS)):
         games = sorted((m for m in matches if m["round"] == ri and m["a"] and m["b"]), key=lambda m: m["no"])
         if not games:
@@ -169,6 +291,9 @@ def render_results(old, sections, matches, cells):
         for m in games:
             out.append(f'            <tr><td>{m["no"]}</td><td>{KICKOFF.get(m["no"], "")}</td>{cells[norm(m["a"])]}'
                        f'<td class="cy-score">{m["score"] or "－"}</td>{cells[norm(m["b"])]}</tr>')
+            sc = render_scorer_row(m, 5)
+            if sc:
+                out.append(f"            {sc}")
         out.append("          </tbody>\n        </table>\n        </div>")
     if any(m["score"] for m in matches):
         out.append('<p class="ih-note" style="margin-top:8px;">日程・結果の出典：JFA公式「'
