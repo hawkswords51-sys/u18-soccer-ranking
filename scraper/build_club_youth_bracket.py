@@ -28,6 +28,14 @@ DATES = ["12/23", "12/24", "12/26", "12/27", "12/29"]
 # トーナメント表の上からの順に並べた試合番号（準決勝が第25・27試合、第26・28試合の勝者どうしのため）
 NUMBERS = [[1, 2, 3, 4, 9, 10, 11, 12, 5, 6, 7, 8, 13, 14, 15, 16],
            [17, 18, 21, 22, 19, 20, 23, 24], [25, 27, 26, 28], [29, 30], [31]]
+# 2回戦以降のキックオフ時刻（当サイトの試合番号＝連盟マッチスケジュール順。JFA公式と照合済み）
+KICKOFF = {
+    17: "11:00", 18: "11:00", 19: "11:00", 20: "11:00",
+    21: "14:00", 22: "14:00", 23: "14:00", 24: "14:00",
+    25: "11:00", 26: "11:00", 27: "14:00", 28: "14:00",
+    29: "13:00", 30: "13:00",
+    31: "13:00",
+}
 ROW = re.compile(r'(<tr><td>(\d+)</td><td>[^<]*</td><td>[^<]*</td>)(<td>.*?</td>)'
                  r'(?:<td class="cy-score">.*?</td>)?(<td>.*?</td>)(<td>第\d+試合へ</td></tr>)')
 norm = jy._norm_team
@@ -156,14 +164,14 @@ def render_results(old, sections, matches, cells):
             continue
         out.append(f'<h3 style="margin:18px 0 8px;">{ROUNDS[ri]}（{DATES[ri]}）</h3>')
         out.append('<div class="cy-scroll">\n        <table class="ih-history-table">\n'
-                   '          <thead><tr><th>試合</th><th>チーム</th><th>スコア</th><th>チーム</th></tr></thead>\n'
+                   '          <thead><tr><th>試合</th><th>キックオフ</th><th>チーム</th><th>スコア</th><th>チーム</th></tr></thead>\n'
                    '          <tbody>')
         for m in games:
-            out.append(f'            <tr><td>{m["no"]}</td>{cells[norm(m["a"])]}'
+            out.append(f'            <tr><td>{m["no"]}</td><td>{KICKOFF.get(m["no"], "")}</td>{cells[norm(m["a"])]}'
                        f'<td class="cy-score">{m["score"] or "－"}</td>{cells[norm(m["b"])]}</tr>')
         out.append("          </tbody>\n        </table>\n        </div>")
     if any(m["score"] for m in matches):
-        out.append('<p class="ih-note" style="margin-top:8px;">結果の出典：JFA公式「'
+        out.append('<p class="ih-note" style="margin-top:8px;">日程・結果の出典：JFA公式「'
                    f'<a href="{RESULT_URL}" target="_blank" rel="noopener">第50回 日本クラブユースサッカー選手権（U-18）大会 '
                    f'日程・結果</a>」（{viewed(sections)}閲覧）。</p>')
     return "        " + "\n        ".join(out)
