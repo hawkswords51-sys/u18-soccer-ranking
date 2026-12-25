@@ -2,15 +2,17 @@
 """クラブユース選手権U-18 2026ページの結果・トーナメント表を作り直す（2026-12-23 新設）。
 
 データ：data/club-youth/club-youth-u18-2026.md（組み合わせと各回戦の結果）
-書き換え先：tournaments/club-youth-2026/index.html の次の3か所だけ。sitemap など他のファイルには触らない。
+書き換え先：tournaments/club-youth-2026/index.html の次の4か所だけ。sitemap など他のファイルには触らない。
     <!-- CY_LEDE:START/END -->     冒頭の「どこまで進んだか」の文
-    <!-- CY_RESULTS:START/END -->  1回戦の表のスコア欄と、2回戦以降の表・結果の出典
+    <!-- CY_RESULTS:START/END -->  1回戦の表のスコア欄・得点者行と、2回戦以降の表・結果の出典
     <!-- CY_BRACKET:START/END -->  トーナメント表（SVG。Jユースカップ・県ページと同じ描画関数）
+    <!-- CY_SCORERS:START/END -->  得点ランキング（得点者行から2得点以上を自動集計）
 1回戦の表の試合番号・時刻・会場・リンクはページに書いてあるものをそのまま使い、スコア欄だけを入れ替える。
 
 使い方：python3 scraper/build_club_youth_bracket.py [--check]
   --check … ページを書き換えず、組み合わせとデータの検算だけ行う
 """
+from collections import Counter
 from html import escape
 import re
 import sys
@@ -85,6 +87,32 @@ SCORERS_CSS = (
     'background:rgba(124,176,255,0.16);color:#93c5fd}}'
     '</style>'
 )
+SCORER_RANKING_CSS = (
+    '<style class="cy-ranking-css">'
+    '#scorer-ranking .cy-rk-meta{font-size:0.9rem;color:var(--text-light,#6b7280);margin:0 0 4px}'
+    '#scorer-ranking .cy-rk-note{font-size:0.85rem;color:var(--text-light,#6b7280);margin:0 0 12px;line-height:1.6}'
+    '#scorer-ranking .cy-rk-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:600px}'
+    '#scorer-ranking .cy-rk-table{width:100%;border-collapse:collapse;font-size:0.95rem}'
+    '#scorer-ranking .cy-rk-table th,#scorer-ranking .cy-rk-table td{border:1px solid var(--border-color,#e5e7eb);padding:8px 12px;text-align:left}'
+    '#scorer-ranking .cy-rk-table thead th{background:var(--primary-color,#1e40af);color:#fff;font-weight:600}'
+    '#scorer-ranking .cy-rk-table tbody tr:nth-child(even) td{background:var(--table-zebra,var(--bg-light,#f8fafc))}'
+    '#scorer-ranking .cy-rk-pos{width:52px;text-align:center;font-weight:700}'
+    '#scorer-ranking .cy-rk-goals{width:68px;text-align:center;font-weight:700}'
+    '#scorer-ranking .cy-rk-name{font-weight:600}'
+    '#scorer-ranking .cy-rk-team{font-size:0.9rem}'
+    '#scorer-ranking .cy-rk-gold{background:#fef3c7 !important;color:#92400e}'
+    '#scorer-ranking .cy-rk-silver{background:#e2e8f0 !important;color:#334155}'
+    '#scorer-ranking .cy-rk-bronze{background:#ffedd5 !important;color:#9a3412}'
+    '[data-theme="dark"] #scorer-ranking .cy-rk-gold{background:rgba(251,191,36,0.22) !important;color:#fde68a}'
+    '[data-theme="dark"] #scorer-ranking .cy-rk-silver{background:rgba(148,163,184,0.22) !important;color:#e2e8f0}'
+    '[data-theme="dark"] #scorer-ranking .cy-rk-bronze{background:rgba(251,146,60,0.22) !important;color:#fdba74}'
+    '@media (prefers-color-scheme:dark){'
+    ':root:not([data-theme="light"]) #scorer-ranking .cy-rk-gold{background:rgba(251,191,36,0.22) !important;color:#fde68a}'
+    ':root:not([data-theme="light"]) #scorer-ranking .cy-rk-silver{background:rgba(148,163,184,0.22) !important;color:#e2e8f0}'
+    ':root:not([data-theme="light"]) #scorer-ranking .cy-rk-bronze{background:rgba(251,146,60,0.22) !important;color:#fdba74}}'
+    '@media (max-width:600px){#scorer-ranking .cy-rk-table{font-size:0.86rem}#scorer-ranking .cy-rk-table th,#scorer-ranking .cy-rk-table td{padding:6px 8px}}'
+    '</style>'
+)
 ROW = re.compile(r'(<tr><td>(\d+)</td><td>[^<]*</td><td>[^<]*</td>)(<td>.*?</td>)'
                  r'(?:<td class="cy-score">.*?</td>)?(<td>.*?</td>)(<td>第\d+試合へ</td></tr>)')
 norm = jy._norm_team
@@ -98,18 +126,24 @@ def parse_scorer_line(text):
     return tuple("" if p.strip() in ("", "-", "－", "—", "なし") else p.strip() for p in parts)
 
 
-def count_goals(side):
-    """'椎葉匠海×3、成田響輝' のような得点者文字列の合計得点数を数える。"""
+def iter_scorer_items(side):
+    """'椎葉匠海×3、成田響輝' を (選手名, 得点数) の列に分解する。"""
     if not side:
-        return 0
-    total = 0
+        return
     for item in re.split(r"[、,]", side):
         item = item.strip()
         if not item:
             continue
         mm = re.search(r"[×x](\d+)$", item)
-        total += int(mm.group(1)) if mm else 1
-    return total
+        if mm:
+            yield item[:mm.start()].strip(), int(mm.group(1))
+        else:
+            yield item, 1
+
+
+def count_goals(side):
+    """'椎葉匠海×3、成田響輝' のような得点者文字列の合計得点数を数える。"""
+    return sum(g for _, g in iter_scorer_items(side))
 
 
 def short_name(team):
@@ -195,12 +229,13 @@ def load(page):
             key = frozenset((norm(a), norm(b))) if a and b else None
             res = results.pop(key, None) if key else None
             raw_sc = scorers.pop(key, None) if key else None
-            m = {"round": ri, "no": no, "a": a, "b": b, "score": None, "winner": None, "scorers": None}
+            m = {"round": ri, "no": no, "a": a, "b": b, "score": None, "goals": None, "winner": None, "scorers": None}
             if res:
                 ra, ga, gb, pk, _rb = res
                 swapped = norm(ra) != norm(a)
                 if swapped:
                     ga, gb, pk = gb, ga, pk and (pk[1], pk[0])
+                m["goals"] = (ga, gb)
                 if (ga == gb) != bool(pk) or (pk and pk[0] == pk[1]):
                     errs.append(f"{rnd}：{a} {ga}-{gb} {b} のPK戦の書き方が合っていません（同点のときだけ、勝敗のつくPKを書く）")
                 else:
@@ -307,13 +342,110 @@ def render_bracket(sections):
     return "        " + svg.replace("勝ち残っている学校", "勝ち残っているチーム")
 
 
+def team_cell_link(cell, team):
+    """1回戦の表セルから地域注記を外し、チームリンク（無ければチーム名のみ）を返す。"""
+    if not cell:
+        return escape(team)
+    inner = re.sub(r"^<td>|</td>$", "", cell)
+    inner = re.sub(r'<span class="ih-note">.*?</span>', "", inner).strip()
+    return inner or escape(team)
+
+
+def render_scorer_ranking(sections, matches, cells, min_goals=2):
+    """data の得点者行から2得点以上の得点ランキングセクションを自動集計して返す。"""
+    team_order = {}
+    for m in matches:
+        if m["round"] == 0:
+            for t in (m["a"], m["b"]):
+                if t and t not in team_order:
+                    team_order[t] = len(team_order)
+
+    counts = Counter()
+    missing = 0
+    for m in matches:
+        if not m["score"]:
+            continue
+        ga, gb = m["goals"] or (0, 0)
+        sc = m.get("scorers")
+        if sc:
+            for team, side in ((m["a"], sc[0]), (m["b"], sc[1])):
+                for name, g in iter_scorer_items(side):
+                    if name == "オウンゴール":
+                        continue
+                    counts[(name, team)] += g
+        elif ga + gb > 0:
+            missing += 1
+
+    ranked = sorted(
+        ((name, team, g) for (name, team), g in counts.items() if g >= min_goals),
+        key=lambda x: (-x[2], team_order.get(x[1], 999), x[0]),
+    )
+    if not ranked:
+        return ""
+
+    done = [m for m in matches if m["score"]]
+    if matches[-1]["winner"]:
+        status = "大会終了・最終結果"
+    else:
+        ri = done[-1]["round"]
+        rgames = [m for m in matches if m["round"] == ri]
+        rdone = sum(1 for m in rgames if m["score"])
+        status = f"{ROUNDS[ri]}終了時点" if rdone == len(rgames) else f"{ROUNDS[ri]}途中（{len(done)}試合集計）"
+
+    rows = []
+    prev_g, rank = None, 0
+    for i, (name, team, g) in enumerate(ranked, 1):
+        if g != prev_g:
+            rank, prev_g = i, g
+        cls = " cy-rk-gold" if rank == 1 else (" cy-rk-silver" if rank == 2 else (" cy-rk-bronze" if rank == 3 else ""))
+        tm_html = team_cell_link(cells.get(norm(team), ""), team)
+        rows.append(
+            f'              <tr><td class="cy-rk-pos{cls}">{rank}</td>'
+            f'<td class="cy-rk-name">{escape(name)}</td>'
+            f'<td class="cy-rk-team">{tm_html}</td>'
+            f'<td class="cy-rk-goals">{g}</td></tr>'
+        )
+
+    miss_note = f"※得点者未入力の試合が{missing}試合あります。" if missing else ""
+    nl = "\n"
+    return (
+        '      <section class="lp-section" id="scorer-ranking">\n'
+        f'        {SCORER_RANKING_CSS}\n'
+        '        <h2><i class="fas fa-futbol"></i> 得点ランキング</h2>\n'
+        f'        <p class="cy-rk-meta">最終更新 {escape(viewed(sections))}（{status}）　出典：JFA公式「'
+        f'<a href="{RESULT_URL}" target="_blank" rel="noopener">第50回 日本クラブユースサッカー選手権（U-18）大会 日程・結果</a>」</p>\n'
+        f'        <p class="cy-rk-note">{min_goals}得点以上の選手を掲載。得点はJFA公式の各試合記録の集計です（オウンゴール・PK戦のキックは含みません）。{miss_note}</p>\n'
+        '        <div class="cy-rk-wrap">\n'
+        '          <table class="cy-rk-table">\n'
+        '            <thead><tr><th class="cy-rk-pos">順</th><th>選手</th><th>チーム</th><th class="cy-rk-goals">得点</th></tr></thead>\n'
+        '            <tbody>\n'
+        f'{nl.join(rows)}\n'
+        '            </tbody>\n'
+        '          </table>\n'
+        '        </div>\n'
+        '      </section>'
+    )
+
+
+def upsert_scorers_block(page, content):
+    start, end = "<!-- CY_SCORERS:START -->", "<!-- CY_SCORERS:END -->"
+    if start in page and end in page:
+        return replace_block(page, "SCORERS", lambda _o: content)
+    anchor = "<!-- CY_BRACKET:END -->\n      </section>"
+    if page.count(anchor) != 1:
+        raise SystemExit("❌ ページに目印（CY_BRACKET:END の直後の </section>）が見つかりません")
+    block = f"\n\n      {start}\n{content}\n      {end}" if content else ""
+    return page.replace(anchor, anchor + block, 1)
+
+
 def replace_block(page, name, make):
     start, end = f"<!-- CY_{name}:START -->", f"<!-- CY_{name}:END -->"
     if page.count(start) != 1 or page.count(end) != 1:
         raise SystemExit(f"❌ ページに目印（CY_{name}:START/END）がちょうど1組ありません")
     head, rest = page.split(start)
     old, tail = rest.split(end)
-    return f"{head}{start}\n{make(old)}\n        {end}{tail}"
+    indent = "      " if name == "SCORERS" else "        "
+    return f"{head}{start}\n{make(old)}\n{indent}{end}{tail}"
 
 
 def main():
@@ -330,6 +462,7 @@ def main():
     new = replace_block(page, "LEDE", lambda _o: "        " + render_lede(matches))
     new = replace_block(new, "RESULTS", lambda o: render_results(o, sections, matches, cells))
     new = replace_block(new, "BRACKET", lambda _o: render_bracket(sections))
+    new = upsert_scorers_block(new, render_scorer_ranking(sections, matches, cells))
     if new == page:
         print("— 変更なし")
         return 0
