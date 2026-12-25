@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""試合結果の公開だけを安全に行う道具（2026-12-20 新設）。手順は tools/試合結果の公開手順.md。
+"""試合結果と、内定・代表ニュースの公開だけを安全に行う道具（2026-12-20 新設）。手順は tools/試合結果の公開手順.md。
 
   python3 tools/publish_results.py check   <種類> --source URL --expect "文字"
   python3 tools/publish_results.py publish <種類> --source URL --expect "文字" --message "日本語の説明"
 
-種類: takamado-u15 ／ prince-playoff ／ senshuken ／ club-youth
+種類: takamado-u15 ／ prince-playoff ／ senshuken ／ club-youth ／ news（内定・代表ニュース）
 --source は値の出典（複数可）。--expect は公開ページに新しく出るはずの文字（複数可）。
+news だけは --source "氏名=URL" の形も使い、--expect は省ける（足した氏名を自動で確かめる）。
 
 check   … 公開はしない。リポジトリの外に作ったコピーで生成し、変わった点を出す。
 publish … check をやり直し、Kei の画面に承認の窓を出す。「公開する」が押されたときだけ
@@ -36,6 +37,9 @@ except ModuleNotFoundError:
         sys.exit("[中止] yaml の入った python3 が見つかりません。Claude Code に回してください")
     os.execv(PYTHON, [PYTHON, *sys.argv])
 
+sys.dont_write_bytecode = True
+import news_rules  # noqa: E402  内定・代表ニュースの点検（同じ tools/ の中）
+
 ROOT = Path(__file__).resolve().parent.parent
 WAIT_DEPLOY = ROOT / ".claude" / "skills" / "kokai" / "wait_deploy.py"
 SITE = "https://u18-soccer.com/"
@@ -44,6 +48,7 @@ MAX_LINES = 80  # 1回の結果反映でこれより多く変わるのはおか�
 # data    … AIツールが直すファイル。これ以外のデータはコミットしない
 # scripts … コピーの中で動かす生成スクリプト
 # pages   … 生成で変わってよいページ（確認もこのページで行う）
+# prefixes… 生成で変わってよいページの場所（どのチームのページが変わるかは選手しだいのとき）
 # commit_pages … GitHub の自動処理では作り直されないので、一緒にコミットするページ
 KINDS = {
     "takamado-u15": {
@@ -73,6 +78,16 @@ KINDS = {
         "scripts": ["build_club_youth_bracket.py"],
         "pages": ["tournaments/club-youth-2026/index.html"],
         "commit_pages": ["tournaments/club-youth-2026/index.html"],
+    },
+    "news": {
+        "label": "内定・代表ニュース",
+        "data": news_rules.DATA,
+        # GitHub の自動処理と同じ順番
+        "scripts": ["generate_team_pages.py", "generate_national_team_page.py", "generate_pro_signings_page.py",
+                    "generate_university_signings.py", "generate_en_pages.py"],
+        "pages": ["national-team/index.html", "pro-signings/index.html"],
+        "prefixes": ("teams/", "en/", "university/pro-signings-"),
+        "commit_pages": [],
     },
 }
 REGIONS = {"tohoku": "東北", "kanto": "関東", "hokushinetsu": "北信越", "tokai": "東海",
@@ -108,7 +123,8 @@ def changed_files(kind):
     changed = [f for f in files if f in kind["data"]]
     others = [f for f in files if f not in kind["data"]]
     # sitemap.xml＝リポジトリの中で生成した印。この大会のページと道具そのものも、手で変えてはいけない
-    bad = [f for f in others if f == "sitemap.xml" or f in kind["pages"] or f.startswith("tools/")]
+    bad = [f for f in others if f == "sitemap.xml" or f in kind["pages"] or f.startswith("tools/")
+           or f.startswith(kind.get("prefixes", ("tools/",)))]
     if bad:
         raise Stop("この作業で変わるはずのないファイルが変わっています（元に戻さずに報告）：" + "、".join(bad))
     if not changed:
@@ -169,7 +185,6 @@ def build(kind, changed, copy):
     # 変わったファイルを調べるため、一時コピーの中だけで git を使う（本物のリポジトリとは無関係）
     subprocess.run(["git", "init", "-q"], cwd=copy, check=True)
     subprocess.run(["git", "add", "-A"], cwd=copy, check=True)
-    before = {p: (copy / p).read_text(encoding="utf-8") for p in kind["pages"]}
 
     for f in changed:
         shutil.copyfile(ROOT / f, copy / f)
@@ -182,10 +197,15 @@ def build(kind, changed, copy):
                          cwd=copy, capture_output=True, text=True, check=True).stdout.splitlines()
     # 1文字目は add 済みの印（一時コピーでは全部 A）、2文字目が今回の生成での変化
     touched = [ln[3:].strip('"') for ln in got if ln[1] != " " and "__pycache__" not in ln]
-    extra = [f for f in touched if f not in changed + kind["pages"] + ["sitemap.xml"]]
+    extra = [f for f in touched if f not in changed + kind["pages"] + ["sitemap.xml"]
+             and not (f.startswith(kind.get("prefixes", ())) and f.endswith("index.html"))]
     if extra:
         raise Stop("予定外のファイルが変わりました：" + "、".join(extra))
-    after = {p: (copy / p).read_text(encoding="utf-8") for p in kind["pages"]}
+    pages = kind["pages"] + [f for f in touched if f.endswith("index.html") and f not in kind["pages"]]
+    # 変更前のページは、add しておいた一時コピーから取り出す（無ければ新しいページ）
+    before = {p: subprocess.run(["git", "show", f":{p}"], cwd=copy, capture_output=True).stdout.decode("utf-8")
+              for p in pages}
+    after = {p: (copy / p).read_text(encoding="utf-8") for p in pages}
     if before == after:
         raise Stop("データを直したのに、ページが変わりませんでした（書き方が違うかも）")
     return before, after
@@ -193,8 +213,9 @@ def build(kind, changed, copy):
 
 def check(name, sources, expects):
     kind = KINDS[name]
+    news = kind is KINDS["news"]
     for s in sources:
-        if not re.match(r"https?://\S+$", s):
+        if not news and not re.match(r"https?://\S+$", s):
             raise Stop(f"出典がURLではありません：{s}")
     prepare_git()
     changed = changed_files(kind)
@@ -203,6 +224,21 @@ def check(name, sources, expects):
     lines = [ln for ln in diff.splitlines() if re.match(r"[+-]", ln) and not re.match(r"(\+\+\+|---) ", ln)]
     if len(lines) > MAX_LINES:
         raise Stop(f"変更が{len(lines)}行あります。結果の反映にしては多すぎます")
+    shown, warn = None, []
+    if news:
+        try:
+            n = news_rules.inspect(changed, {f: git("show", f"HEAD:{f}").stdout for f in kind["data"]},
+                                   {f: (ROOT / f).read_text(encoding="utf-8") for f in kind["data"]},
+                                   sources, news_rules.team_finder(ROOT))
+        except news_rules.Bad as err:
+            raise Stop(str(err)) from None
+        shown, warn, sources = n["lines"], n["warn"], n["sources"]
+        # 人の目に見えない「# 説明」の行の変更も出す
+        shown += [f"（説明の行）{ln[:90]}" for ln in lines if re.match(r"[+-]\s*#", ln)]
+        expects = list(dict.fromkeys(expects + n["expects"]))
+        if not expects:
+            raise Stop("足した選手がいないので、公開後に確かめる文字を --expect で付けてください"
+                       "（書き換えたあとの言葉など、ページに新しく出るもの）")
     with tempfile.TemporaryDirectory(prefix="u18-kekka-") as d:
         before, after = build(kind, changed, Path(d))
 
@@ -212,26 +248,74 @@ def check(name, sources, expects):
         n0, n1 = (sum(t.count(e) for t in x.values()) for x in (text_b, text_a))
         if n1 <= n0:
             raise Stop(f"「{e}」がページに増えていません（前{n0}か所→後{n1}か所）")
-        counts[e] = {p: t.count(e) for p, t in text_a.items()}
+        # ニュースはどのページにも出る名前があるので、増えたページだけを公開後に確かめる
+        counts[e] = {p: t.count(e) for p, t in text_a.items() if not news or t.count(e) > text_b[p].count(e)}
         print(f"✅ 「{e}」 {n0}か所 → {n1}か所")
 
     files = changed + [p for p in kind["commit_pages"] if before[p] != after[p]]
     print(f"\n■ {kind['label']}：データの変更（{len(lines)}行）\n" + "\n".join("  " + ln for ln in lines))
+    if news:
+        print("\n■ 選手ごとの変更\n" + "\n".join("  " + ln for ln in shown))
+        print("\n■ 気をつける点\n" + "\n".join("  ⚠️ " + w for w in warn or ["なし"]))
+        print("\n■ 変わるページ\n" + "\n".join("  " + p for p in after if before[p] != after[p]))
     print("\n■ コミットするファイル\n" + "\n".join("  " + f for f in files))
     print("\n■ 出典\n" + "\n".join("  " + s for s in sources))
-    return {"kind": kind, "changed": changed, "files": files, "lines": lines,
+    return {"kind": kind, "changed": changed, "files": files, "lines": lines, "shown": shown, "warn": warn, "sources": sources,
             "after": after, "counts": counts, "data": data}
 
 
 def ask_kei(text):
     """Kei の画面に窓を出す。「公開する」を押したときだけ True。10分で自動的に閉じる。"""
     script = ('on run argv\n'
-              'set r to display dialog (item 1 of argv) with title "u18-soccer.com 試合結果の公開" '
+              'set r to display dialog (item 1 of argv) with title "u18-soccer.com の公開" '
               'buttons {"やめる", "公開する"} default button "やめる" with icon caution giving up after 600\n'
               'if gave up of r then return "時間切れ"\n'
               'return button returned of r\n'
               'end run')
     r = subprocess.run(["osascript", "-e", script, text], capture_output=True, text=True)
+    if r.returncode:
+        raise Stop(f"承認の窓を出せませんでした：{r.stderr.strip()}")
+    return r.stdout.strip() == "公開する"
+
+
+# ニュースは文が長く、普通の窓だと画面からはみ出すので、中身をスクロールできる窓にする
+SCROLL_WINDOW = r"""
+ObjC.import('Cocoa');
+function build(text) {
+  $.NSApplication.sharedApplication.setActivationPolicy($.NSApplicationActivationPolicyAccessory);
+  const a = $.NSAlert.alloc.init;
+  a.messageText = 'u18-soccer.com の公開';
+  a.informativeText = '下の内容を最後まで見てから選んでください（10分で自動的に閉じます）。';
+  a.addButtonWithTitle('やめる');
+  a.addButtonWithTitle('公開する');
+  const box = $.NSMakeRect(0, 0, 620, 420);
+  const sc = $.NSScrollView.alloc.initWithFrame(box);
+  sc.hasVerticalScroller = true;
+  sc.borderType = $.NSBezelBorder;
+  const tv = $.NSTextView.alloc.initWithFrame(box);
+  tv.editable = false;
+  tv.font = $.NSFont.systemFontOfSize(13);
+  tv.string = text;
+  sc.documentView = tv;
+  a.accessoryView = sc;
+  a.layout;
+  return a;
+}
+function run(argv) {
+  const a = build(argv[0]);
+  $.NSApp.activateIgnoringOtherApps(true);
+  $.NSApp.performSelectorWithObjectAfterDelayInModes('abortModal', $(), Number(argv[1]),
+    $.NSArray.arrayWithObject($.NSModalPanelRunLoopMode));
+  const r = a.runModal;
+  return r == 1001 ? '公開する' : r == 1000 ? 'やめる' : '時間切れ';
+}
+"""
+
+
+def ask_kei_long(text, wait=600):
+    """長い内容用の承認の窓。「公開する」を押したときだけ True。"""
+    r = subprocess.run(["osascript", "-l", "JavaScript", "-e", SCROLL_WINDOW, text, str(wait)],
+                       capture_output=True, text=True)
     if r.returncode:
         raise Stop(f"承認の窓を出せませんでした：{r.stderr.strip()}")
     return r.stdout.strip() == "公開する"
@@ -258,11 +342,14 @@ def check_live(page, want):
 def publish(name, sources, expects, message):
     c = check(name, sources, expects)
     # スコアは行の後ろの方にあるので、長い行は真ん中を省く
-    shown = [ln if len(ln) <= 150 else f"{ln[:50]} … {ln[-95:]}" for ln in c["lines"]]
-    if len(shown) > 24:
+    sources = c["sources"]
+    shown = c["shown"] or [ln if len(ln) <= 150 else f"{ln[:50]} … {ln[-95:]}" for ln in c["lines"]]
+    if not c["shown"] and len(shown) > 24:
         shown = shown[:24] + [f"（ほか{len(c['lines']) - 24}行）"]
     print("\nKei の画面に承認の窓を出しました。押されるのを待っています…", flush=True)
-    if not ask_kei(f"{message}\n\n【変更】\n" + "\n".join(shown) + "\n\n【出典】\n" + "\n".join(sources)):
+    note = "【⚠️ 気をつける点】\n" + "\n".join(c["warn"]) + "\n\n" if c["warn"] else ""
+    ask = ask_kei_long if c["shown"] else ask_kei
+    if not ask(f"{message}\n\n{note}【変更】\n" + "\n".join(shown) + "\n\n【出典】\n" + "\n".join(sources)):
         raise Stop("Kei の承認がありませんでした。何も公開していません")
     if any((ROOT / f).read_bytes() != v for f, v in c["data"].items()):
         raise Stop("承認を待つ間にファイルが変わりました。check からやり直してください")
@@ -296,8 +383,8 @@ def publish(name, sources, expects, message):
 
     print(f"✅ push しました（コミット {sha[:9]}）。GitHub の処理を待ちます（数分）…", flush=True)
     wait_deploy(sha)
-    for p in c["kind"]["pages"]:
-        want = {e: n[p] for e, n in c["counts"].items() if n[p]}
+    for p in c["after"]:
+        want = {e: n[p] for e, n in c["counts"].items() if n.get(p)}
         try:
             ok = not want or check_live(p, want)
         except OSError as err:
@@ -310,15 +397,17 @@ def publish(name, sources, expects, message):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="試合結果の公開（手順は tools/試合結果の公開手順.md）")
+    ap = argparse.ArgumentParser(description="試合結果・ニュースの公開（手順は tools/試合結果の公開手順.md）")
     ap.add_argument("command", choices=["check", "publish"])
     ap.add_argument("kind", choices=list(KINDS))
-    ap.add_argument("--source", action="append", required=True, help="値の出典URL（複数可）")
-    ap.add_argument("--expect", action="append", required=True, help="ページに新しく出るはずの文字（複数可）")
+    ap.add_argument("--source", action="append", default=[], help="値の出典URL（複数可。news は 氏名=URL）")
+    ap.add_argument("--expect", action="append", default=[], help="ページに新しく出るはずの文字（複数可）")
     ap.add_argument("--message", help="公開の説明（publish のとき必須）")
     a = ap.parse_args()
     if a.command == "publish" and not a.message:
         ap.error("publish には --message が要ります")
+    if a.kind != "news" and not (a.source and a.expect):
+        ap.error("--source と --expect が要ります")
     try:
         if a.command == "check":
             check(a.kind, a.source, a.expect)
