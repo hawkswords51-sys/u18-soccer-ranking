@@ -28,6 +28,12 @@ home_pickup.py（紺の帯）から呼ばれ、帯の中の上段に差し込む
     準決勝を所属リーグに関係なく全部出し、勝者に「代表決定」を付ける（決勝には付けない）。
     どの県が2校かは interhigh-final-<年>.md の slots: 行（「〇〇は2チーム」）から読む。
   - 「47都道府県の〜」リンクは特設ページ（/tournaments/<大会>-<年>/）が実在するときだけ出す。
+
+[2026-12-28] 選手権の本大会を予選より上に足した（Kei依頼「選手権の結果をメインページの上のほうに」）。
+  - 中身：結果が入っている「いちばん新しい試合日」の結果。MAX_CARDS に足りないぶんは、両校が決まっている
+    次の試合（日付が近い順）で埋める。多い日は所属リーグが上の組を優先し、残りは特設ページへ誘導する。
+  - 読むのは特設ページと同じ senshuken-final-<年>.md（結果行を1行入れれば特設ページとトップの両方に出る）。
+  - 出す期間：開幕の FINAL_LEAD_DAYS 日前〜決勝の FINAL_KEEP_DAYS 日後。日程が読めない年は出さない。
 """
 import re
 from datetime import date, timedelta
@@ -47,6 +53,8 @@ DEFAULT_TWO_SLOT = {"tokyo", "kanagawa", "osaka"}   # インハイで代表2校�
 BACK_DAYS = 4          # 結果を残す日数（日曜の結果を木曜まで）
 AHEAD_DAYS = 7         # 予告する日数
 MAX_CARDS = 8
+FINAL_LEAD_DAYS = 7    # 本大会：開幕の何日前から出すか
+FINAL_KEEP_DAYS = 7    # 本大会：決勝の何日後まで出すか
 
 _WD = ("月", "火", "水", "木", "金", "土", "日")
 _HEAD_RE = re.compile(r"^##\s+(?P<key>[^（(]+?)\s*(?:[（(](?P<dates>[^）)]*)[）)])?\s*$")
@@ -261,13 +269,122 @@ def _fmt_days(days):
         else "・".join(f"{d.month}/{d.day}" for d in ds)
 
 
+def collect_final(today):
+    """選手権本大会のカード用 dict のリスト（結果→これからの試合の順）。出す時期でない・日程が読めないときは []。"""
+    season = today.year if today.month >= 4 else today.year - 1   # 1月の試合は前の年度の大会
+    path = _TDIR / f"senshuken-final-{season}.md"
+    if not path.exists():
+        return []
+    # 特設ページと同じ読み方を使う（読み込みが重いので、出すときだけ import）
+    import senshuken_schedule as ss
+    from generate_interhigh_page import _norm_team, collect_results
+    from generate_senshuken_page import _rep_prefs, parse_sections
+    sections = parse_sections(path)
+    key = next((k for k in sections if k.startswith("トーナメント表")), None)
+    rows = [ln for ln in sections.get(key, []) if ln.strip().startswith("- ")] if key else []
+    if len(rows) != 32:
+        return []
+    sched, _probs = ss.load(sections, rows)   # 食い違いの [要確認] は特設ページ側で出る
+    if not sched:
+        return []
+    days = {no: _to_date(tuple(int(x) for x in m["day"].split("/")), season) for no, m in sched.items()}
+    if not min(days.values()) - timedelta(days=FINAL_LEAD_DAYS) <= today \
+            <= max(days.values()) + timedelta(days=FINAL_KEEP_DAYS):
+        return []
+    drows = ss.draw_rows()
+    names = {}
+    for n, r in drows.items():
+        cell = [x.strip() for x in re.split(r"\s+vs\s+", rows[r].strip()[2:].strip())]
+        names[n] = cell[sorted(k for k, v in drows.items() if v == r).index(n)]
+    prefs = _rep_prefs(sections.get("各県代表", []))
+    results = collect_results(sections)
+    winners, cards = {}, []
+    for no in sorted(sched):   # 番号順＝前の回戦の勝者が先に決まる
+        m = sched[no]
+        a, b = (names[n] if kind == "draw" else winners.get(n) for kind, n in m["sides"])
+        if not a or not b:
+            continue   # 相手が未確定
+        r = results.get(frozenset((_norm_team(a), _norm_team(b))))
+        sa = sb = pk = win = None
+        if r:
+            ra, sa, sb, pk, _rb = r
+            if _norm_team(ra) != _norm_team(a):
+                sa, sb, pk = sb, sa, (pk[1], pk[0]) if pk else None
+            x, y = (sa, sb) if sa != sb else (pk or (0, 0))
+            if x != y:
+                win = "a" if x > y else "b"
+                winners[no] = a if win == "a" else b
+        la, lb = _league(a), _league(b)
+        cards.append({"no": no, "day": days[no], "round": m["round"], "time": m["time"], "venue": m["venue"],
+                      "a": a, "b": b, "pa": prefs.get(a, ""), "pb": prefs.get(b, ""), "la": la, "lb": lb,
+                      "played": bool(r), "sa": sa, "sb": sb, "pk": pk, "win": win,
+                      "tier": min(_tier(la), _tier(lb)) * 3 + max(_tier(la), _tier(lb))})
+    played = [c for c in cards if c["played"]]
+    latest = max((c["day"] for c in played), default=None)
+    done = sorted((c for c in played if c["day"] == latest), key=lambda c: (c["tier"], c["no"]))[:MAX_CARDS]
+    nxt = sorted((c for c in cards if not c["played"] and c["day"] >= today),
+                 key=lambda c: (c["day"], c["tier"], c["no"]))[:MAX_CARDS - len(done)]
+    return sorted(done, key=lambda c: c["no"]) + sorted(nxt, key=lambda c: (c["day"], c["time"], c["no"]))
+
+
+def _render_final(today):
+    cards = collect_final(today)
+    if not cards:
+        return ""
+    season = today.year if today.month >= 4 else today.year - 1
+    url = f"/tournaments/senshuken-{season}/"
+    out = []
+    for c in cards:
+        d = f'{c["day"].month}/{c["day"].day}({_WD[c["day"].weekday()]})'
+        if c["played"]:
+            pk = f'<small class="hp-pk">PK{c["pk"][0]}-{c["pk"][1]}</small>' if c["pk"] else ""
+            mid = f'<span class="hp-sc">{c["sa"]}<i>-</i>{c["sb"]}{pk}</span>'
+        else:
+            d += f' {c["time"]} {c["venue"]}'
+            mid = '<span class="hp-sc hp-vs">vs</span>'
+        tag = '<span class="hp-day hp-rep">優勝決定</span>' if c["round"] == "決勝" and c["win"] else ""
+
+        def side(cls, k):
+            pref, lg = c["p" + k], c["l" + k]
+            # 「東京・県1部」とならないよう、県リーグは「東京1部」の形にする
+            sub = pref + lg[1:] if pref and lg.startswith("県") else "・".join(x for x in (pref, lg) if x)
+            nm = re.sub(r"高校$", "", c[k])
+            w = " hp-win" if c["win"] == k else ""
+            return f'<span class="hp-tm {cls}{w}"><span class="hp-rk">{_esc(sub) or "&nbsp;"}</span>{_esc(nm)}</span>'
+        out.append(
+            f'    <a class="hp-card" href="{url}">'
+            f'<span class="hp-badge">{_esc(c["round"])}<span class="hp-day">{_esc(d)}</span>{tag}</span>'
+            f'<span class="hp-row">{side("hp-h", "a")}{mid}{side("hp-a", "b")}</span></a>'
+        )
+    span = []
+    for flag, word in ((True, "結果"), (False, "試合予定")):
+        ds = sorted({c["day"] for c in cards if c["played"] is flag})
+        if ds:
+            span.append("・".join(f"{x.month}/{x.day}" for x in ds) + f"の{word}")
+    return (
+        '  <div class="hp-head"><h2>全国高校サッカー選手権</h2>'
+        f'<span class="hp-date">{"と".join(span)}から</span></div>\n'
+        '  <div class="hp-grid">\n' + "\n".join(out) + "\n  </div>\n"
+        f'  <p class="hp-more"><a href="{url}">トーナメント表と全試合の結果・日程</a></p>\n'
+    )
+
+
+def _safe_final(today):
+    """本大会の欄が作れなくても、予選・リーグの欄は出す。"""
+    try:
+        return _render_final(today)
+    except Exception as e:
+        print(f"[要確認] トップの選手権本大会の欄を作れませんでした: {type(e).__name__}: {e}")
+        return ""
+
+
 def render_block(today=None):
-    """帯の上段に入れる HTML（インハイ予選・選手権予選のうち、出す試合がある大会だけ）。
+    """帯の上段に入れる HTML（選手権の本大会、インハイ予選・選手権予選のうち、出す試合がある大会だけ）。
     どちらも無ければ ''（＝帯は従来どおりリーグだけ）。"""
     if today is None:
         from jst import today as _t
         today = _t()
-    return "".join(_render_one(t, today) for t in TOURNAMENTS)
+    return _safe_final(today) + "".join(_render_one(t, today) for t in TOURNAMENTS)
 
 
 def _render_one(t, today):
