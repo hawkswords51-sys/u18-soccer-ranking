@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-29T08:44:10+09:00",
+  "updatedAt": "2026-12-29T14:09:14+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -310,8 +310,8 @@
       "last_updated": "2026-12-29"
     },
     "fukuoka": {
-      "result": "ok",
-      "result_note": "消化89試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://fukuoka-fa-u18.com/order/1/2026/all の取得に失敗 (HTTPSConnectionPool(host='fukuoka-fa-u18.com', port=443): Max retries exceeded with url: /order/1/2026/all (Caused by ConnectTimeoutError(<HTTPSConnection(host='fukuoka-fa-u18.com', port=443) at 0x7f6e4620f050>, 'Connection to fukuoka-fa-u18.com timed out. (connect timeout=25)'))))",
       "result_date": "2026-12-29",
       "season": "2026",
       "complete": false,
@@ -347,8 +347,8 @@
       "result_streak": 0,
       "status": "ok",
       "last_updated": "2026-12-29",
-      "result": "ok",
-      "result_note": "消化90試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://fukushima-fa.com/match/c_match/ffa02/ の取得に失敗 (HTTPSConnectionPool(host='fukushima-fa.com', port=443): Max retries exceeded with url: /match/c_match/ffa02/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='fukushima-fa.com', port=443) at 0x7f6e43eb25d0>, 'Connection to fukushima-fa.com timed out. (connect timeout=25)'))))",
       "result_date": "2026-12-29"
     },
     "gifu": {
@@ -367,14 +367,14 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "result": "ok",
-      "result_note": "公式消化55 < 現在90（公式側が遅れている。退行防止）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://www.gifu-fa.com/type2-category/g1/ の取得に失敗 (HTTPSConnectionPool(host='www.gifu-fa.com', port=443): Max retries exceeded with url: /type2-category/g1/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gifu-fa.com', port=443) at 0x7f6e43d0dc10>, 'Connection to www.gifu-fa.com timed out. (connect timeout=25)'))))",
       "result_date": "2026-12-29",
       "last_updated": "2026-12-14"
     },
     "gunma": {
-      "result": "ok",
-      "result_note": "消化90試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://management.gunma-fa.com/api/table/173 の取得に失敗 (HTTPSConnectionPool(host='management.gunma-fa.com', port=443): Max retries exceeded with url: /api/table/173 (Caused by ConnectTimeoutError(<HTTPSConnection(host='management.gunma-fa.com', port=443) at 0x7f6e44f3b310>, 'Connection to management.gunma-fa.com timed out. (connect timeout=25)'))))",
       "result_date": "2026-12-29",
       "season": "2026",
       "complete": true,
@@ -593,8 +593,8 @@
       "result_streak": 0,
       "status": "ok",
       "last_updated": "2026-12-29",
-      "result": "ok",
-      "result_note": "消化56試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://www.kochi-fa.com/class02/class02sch/entry-305.html の取得に失敗 (HTTPSConnectionPool(host='www.kochi-fa.com', port=443): Max retries exceeded with url: /class02/class02sch/entry-305.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kochi-fa.com', port=443) at 0x7f6e45089a50>, 'Connection to www.kochi-fa.com timed out. (connect timeout=25)'))))",
       "result_date": "2026-12-29"
     },
     "kumamoto": {
@@ -679,8 +679,8 @@
       "last_updated": "2026-12-13"
     },
     "miyazaki": {
-      "result": "ok",
-      "result_note": "消化90試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://miyazaki-fa-u18.net/schedule/2026/U-18-1.htm の取得に失敗 (HTTPSConnectionPool(host='miyazaki-fa-u18.net', port=443): Max retries exceeded with url: /schedule/2026/U-18-1.htm (Caused by ConnectTimeoutError(<HTTPSConnection(host='miyazaki-fa-u18.net', port=443) at 0x7f6e40d31a90>, 'Connection to miyazaki-fa-u18.net timed out. (connect timeout=25)'))))",
       "result_date": "2026-12-29",
       "season": "2026",
       "complete": true,
@@ -799,8 +799,8 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "result": "ok",
-      "result_note": "消化90試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://www.ofa.or.jp/news/tournaments/high-school/ の取得に失敗 (HTTPSConnectionPool(host='www.ofa.or.jp', port=443): Max retries exceeded with url: /news/tournaments/high-school/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ofa.or.jp', port=443) at 0x7f6e44a347d0>, 'Connection to www.ofa.or.jp timed out. (connect timeout=25)'))))",
       "result_date": "2026-12-29",
       "last_updated": "2026-12-29"
     },
@@ -931,8 +931,8 @@
       "result_date": "2026-12-29"
     },
     "saga": {
-      "result": "ok",
-      "result_note": "消化56試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://saga-fa-u18.com/order/1/2026/all の取得に失敗 (HTTPSConnectionPool(host='saga-fa-u18.com', port=443): Max retries exceeded with url: /order/1/2026/all (Caused by ConnectTimeoutError(<HTTPSConnection(host='saga-fa-u18.com', port=443) at 0x7f6e450b0b90>, 'Connection to saga-fa-u18.com timed out. (connect timeout=25)'))))",
       "result_date": "2026-12-29",
       "season": "2026",
       "complete": true,
@@ -968,13 +968,13 @@
       "result_streak": 0,
       "status": "ok",
       "last_updated": "2026-12-29",
-      "result": "ok",
-      "result_note": "消化90試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://www.sfa2.jp/2449/ の取得に失敗 (HTTPSConnectionPool(host='www.sfa2.jp', port=443): Max retries exceeded with url: /2449/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.sfa2.jp', port=443) at 0x7f6e45003650>, 'Connection to www.sfa2.jp timed out. (connect timeout=25)'))))",
       "result_date": "2026-12-29"
     },
     "shiga": {
-      "result": "ok",
-      "result_note": "消化90試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://shiga-fa-u18.com/order/1/2026/all の取得に失敗 (HTTPSConnectionPool(host='shiga-fa-u18.com', port=443): Max retries exceeded with url: /order/1/2026/all (Caused by ConnectTimeoutError(<HTTPSConnection(host='shiga-fa-u18.com', port=443) at 0x7f6e45010050>, 'Connection to shiga-fa-u18.com timed out. (connect timeout=25)'))))",
       "result_date": "2026-12-29",
       "season": "2026",
       "complete": true,
@@ -1069,8 +1069,8 @@
       "result_since": "",
       "result_streak": 0,
       "status": "ok",
-      "result": "ok",
-      "result_note": "消化90試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://tokushima-fa.jp/post-414/ の取得に失敗 (HTTPSConnectionPool(host='tokushima-fa.jp', port=443): Max retries exceeded with url: /post-414/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='tokushima-fa.jp', port=443) at 0x7f6e44f42050>, 'Connection to tokushima-fa.jp timed out. (connect timeout=25)'))))",
       "result_date": "2026-12-29",
       "last_updated": "2026-12-29"
     },
@@ -1159,8 +1159,8 @@
       "result_date": "2026-12-29"
     },
     "yamagata": {
-      "result": "ok",
-      "result_note": "消化90試合に更新（検算一致）",
+      "result": "fetch_error",
+      "result_note": "取得失敗 (https://www.yfa.jp/archives/4320 の取得に失敗 (HTTPSConnectionPool(host='www.yfa.jp', port=443): Max retries exceeded with url: /archives/4320 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yfa.jp', port=443) at 0x7f6e4620f5d0>, 'Connection to www.yfa.jp timed out. (connect timeout=25)'))))",
       "result_date": "2026-12-29",
       "season": "2026",
       "complete": true,
