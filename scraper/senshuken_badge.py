@@ -13,6 +13,11 @@
   32行の並び＝上から2行ずつが2回戦の1試合（1行目と2行目、3行目と4行目…）。「A vs B」の行＝1回戦、1校だけの行＝シード。
 - [2026-11-17] 「## 日程と会場（マッチナンバー）」が表と食い違わず読めるときだけ、日付の括弧を
   「12/29（火）12:05・とどろき」のように時刻・会場入りにする（senshuken_schedule.py）。読めなければ従来の日付だけ。
+- [2026-12-29] 試合が終わった学校は2行目を結果に切り替える（決勝まで自動）。
+    勝ち：「本大会の結果：1回戦（12/29）興南高校に10-0で勝利 → 次は2回戦（12/31…） vs ◯◯」
+    負け：「本大会の結果：1回戦（12/29）静岡学園高校に0-10で敗退」
+  結果は senshuken-final-2026.md の「## 1回戦」以降の行（特設ページ・トップの帯と同じ正本・同じ読み方）。
+  日程（47試合）が読めないとき・同点でPKの記載が無いときは、結果に切り替えない。
 """
 import re
 from html import escape as _esc
@@ -74,6 +79,46 @@ def _tid_of(name, TEAM_MAP, _short_label):
     return tid
 
 
+def _team_paths(matches, rows, results, norm):
+    """{校名: {"done": [終わった試合], "next": 次の試合 or None}}。1試合以上終わった学校だけ。
+    done の1件＝{"mt": 日程の試合, "opp": 相手校, "own": 自校の得点, "their": 相手の得点, "pk": (自,相手) or None, "win": bool}
+    next＝{"mt": 日程の試合, "opp": [相手の候補の校名]}（候補が3校以上＝まだ絞れないときは []）"""
+    import senshuken_schedule as ss
+    cells = [[x.strip() for x in re.split(r"\s+vs\s+", ln.strip()[2:].strip()) if x.strip()] for ln in rows]
+    drows = ss.draw_rows()
+    names = {}
+    for n, r in drows.items():
+        same_row = sorted(k for k, v in drows.items() if v == r)
+        names[n] = cells[r][same_row.index(n)]
+    paths, cands = {}, {}   # cands: 試合番号 → 勝ち上がる可能性のある校名
+    for no in sorted(matches):   # 番号順＝前の回戦の勝者が先に決まる
+        mt = matches[no]
+        A, B = ([names[n]] if kind == "draw" else cands[n] for kind, n in mt["sides"])
+        cands[no] = A + B
+        if len(A) == 1 and len(B) == 1:
+            a, b = A[0], B[0]
+            res = results.get(frozenset((norm(a), norm(b))))
+            if res:
+                ra, sa, sb, pk, _rb = res
+                if norm(ra) != norm(a):
+                    sa, sb, pk = sb, sa, (pk[1], pk[0]) if pk else None
+                x, y = (sa, sb) if sa != sb else (pk or (0, 0))
+                if x == y:
+                    print(f"[要確認] 選手権2026 【{no}】{a} {sa}-{sb} {b}: 勝者が決まらない（PKの記載なし）。チームページは結果に切り替えない。")
+                else:
+                    for me, opp, own, their, p, win in ((a, b, sa, sb, pk, x > y),
+                                                        (b, a, sb, sa, (pk[1], pk[0]) if pk else None, y > x)):
+                        e = paths.setdefault(me, {"done": [], "next": None})
+                        e["next"] = None
+                        e["done"].append({"mt": mt, "opp": opp, "own": own, "their": their, "pk": p, "win": win})
+                    cands[no] = [a if x > y else b]
+                    continue
+        for me, other in ((A, B), (B, A)):
+            if len(me) == 1 and me[0] in paths:
+                paths[me[0]]["next"] = {"mt": mt, "opp": other if len(other) <= 2 else []}
+    return paths
+
+
 def _attach_draw(out, sp, TEAM_MAP, _short_label):
     """組み合わせ決定後だけ、out[team_id]["draw"] に本大会の対戦相手を入れる。"""
     got = sp.drawn_bracket()
@@ -90,12 +135,18 @@ def _attach_draw(out, sp, TEAM_MAP, _short_label):
     def side(names):
         return [(n, prefs.get(n, ""), _tid_of(n, TEAM_MAP, _short_label)) for n in names]
 
-    first_by_row, second_by_row = {}, {}
+    first_by_row, second_by_row, paths = {}, {}, {}
     try:
         import senshuken_schedule as ss
         matches, probs = ss.load(sections, rows)
         if matches:
             first_by_row, second_by_row = ss.by_row(matches, rows)
+            from generate_interhigh_page import _norm_team, collect_results
+
+            def key(n):   # 結果行が略称（「札幌大谷」等）でも同じ学校とわかるよう、チームページの id で照らす
+                return _tid_of(n, TEAM_MAP, _short_label) or _norm_team(n)
+            results = {frozenset((key(v[0]), key(v[4]))): v for v in collect_results(sections).values()}
+            paths = _team_paths(matches, rows, results, key)
     except Exception as e:
         print(f"[要確認] 選手権2026 日程と会場（チームページのバッジ）で例外 {type(e).__name__}: {e}。日付だけで出す。")
     no_page, n_set = [], 0
@@ -114,6 +165,10 @@ def _attach_draw(out, sp, TEAM_MAP, _short_label):
                      "next": partner}
             else:
                 d = {"kind": "seed", "opp": partner}
+            if n in paths:
+                p = paths[n]
+                d["done"] = [dict(g, opp=side([g["opp"]])) for g in p["done"]]
+                d["nextgame"] = dict(p["next"], opp=side(p["next"]["opp"])) if p["next"] else None
             if i in first_by_row:
                 d["when1"] = ss.when(first_by_row[i])
             if i in second_by_row:
@@ -138,7 +193,30 @@ def _sides_html(sides):
     return parts[0] if len(parts) == 1 else "／".join(parts) + " の勝者"
 
 
+def _result_html(d):
+    """試合が終わった学校の2行目（結果 → 次の試合）。"""
+    import senshuken_schedule as ss
+    link = ('<a href="/tournaments/senshuken-2026/#bracket" style="color:#7f1d1d;font-weight:700;'
+            'text-decoration:underline">本大会の結果</a>')
+
+    def rnd(mt):
+        return "開幕戦" if mt["round"].startswith("開幕戦") else mt["round"]
+    parts = []
+    for g in d["done"]:
+        pk = f"（PK{g['pk'][0]}-{g['pk'][1]}）" if g["pk"] else ""
+        end = ("で優勝" if g["mt"]["round"] == "決勝" else "で勝利") if g["win"] else \
+              ("で準優勝" if g["mt"]["round"] == "決勝" else "で敗退")
+        parts.append(f"{rnd(g['mt'])}（{g['mt']['day']}） {_sides_html(g['opp'])}に{g['own']}-{g['their']}{pk}{end}")
+    nx = d.get("nextgame")
+    if nx:
+        opp = f" vs {_sides_html(nx['opp'])}" if nx["opp"] else "（対戦相手は未定）"
+        parts.append(f"次は{rnd(nx['mt'])}（{_esc(ss.when(nx['mt']))}）{opp}")
+    return f"{link}：" + " → ".join(parts)
+
+
 def _draw_html(d):
+    if d.get("done"):
+        return _result_html(d)
     link = ('<a href="/tournaments/senshuken-2026/#bracket" style="color:#7f1d1d;font-weight:700;'
             'text-decoration:underline">本大会の組み合わせ</a>')
     w2 = _esc(d.get("when2") or SECOND_ROUND_DAY)
