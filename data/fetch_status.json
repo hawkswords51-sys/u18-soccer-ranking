@@ -181,7 +181,7 @@
       "fallbackDays": 0
     }
   },
-  "updatedAt": "2026-12-29T22:08:21+09:00",
+  "updatedAt": "2026-12-30T06:09:57+09:00",
   "pref_leagues": {
     "aichi": {
       "result": "ok",
@@ -222,7 +222,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "last_updated": "2026-12-29"
     },
     "aomori": {
@@ -243,7 +243,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化72試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "last_updated": "2026-12-29"
     },
     "chiba": {
@@ -286,7 +286,7 @@
       "last_updated": "2026-12-29",
       "result": "ok",
       "result_note": "消化89試合に更新（検算一致）",
-      "result_date": "2026-12-29"
+      "result_date": "2026-12-30"
     },
     "fukui": {
       "season": "2026",
@@ -306,13 +306,13 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "last_updated": "2026-12-29"
     },
     "fukuoka": {
-      "result": "fetch_error",
-      "result_note": "取得失敗 (https://fukuoka-fa-u18.com/order/1/2026/all の取得に失敗 (HTTPSConnectionPool(host='fukuoka-fa-u18.com', port=443): Max retries exceeded with url: /order/1/2026/all (Caused by ConnectTimeoutError(<HTTPSConnection(host='fukuoka-fa-u18.com', port=443) at 0x7f6e4620f050>, 'Connection to fukuoka-fa-u18.com timed out. (connect timeout=25)'))))",
-      "result_date": "2026-12-29",
+      "result": "ok",
+      "result_note": "消化89試合に更新（検算一致）",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -347,9 +347,9 @@
       "result_streak": 1,
       "status": "warn",
       "last_updated": "2026-12-29",
-      "result": "fetch_error",
-      "result_note": "取得失敗 (https://fukushima-fa.com/match/c_match/ffa02/ の取得に失敗 (HTTPSConnectionPool(host='fukushima-fa.com', port=443): Max retries exceeded with url: /match/c_match/ffa02/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='fukushima-fa.com', port=443) at 0x7f6e43eb25d0>, 'Connection to fukushima-fa.com timed out. (connect timeout=25)'))))",
-      "result_date": "2026-12-29"
+      "result": "ok",
+      "result_note": "消化90試合に更新（検算一致）",
+      "result_date": "2026-12-30"
     },
     "gifu": {
       "season": "2026",
@@ -367,15 +367,15 @@
       "result_since": "2026-12-29",
       "result_streak": 1,
       "status": "warn",
-      "result": "fetch_error",
-      "result_note": "取得失敗 (https://www.gifu-fa.com/type2-category/g1/ の取得に失敗 (HTTPSConnectionPool(host='www.gifu-fa.com', port=443): Max retries exceeded with url: /type2-category/g1/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gifu-fa.com', port=443) at 0x7f6e43d0dc10>, 'Connection to www.gifu-fa.com timed out. (connect timeout=25)'))))",
-      "result_date": "2026-12-29",
+      "result": "ok",
+      "result_note": "公式消化55 < 現在90（公式側が遅れている。退行防止）",
+      "result_date": "2026-12-30",
       "last_updated": "2026-12-14"
     },
     "gunma": {
-      "result": "fetch_error",
-      "result_note": "取得失敗 (https://management.gunma-fa.com/api/table/173 の取得に失敗 (HTTPSConnectionPool(host='management.gunma-fa.com', port=443): Max retries exceeded with url: /api/table/173 (Caused by ConnectTimeoutError(<HTTPSConnection(host='management.gunma-fa.com', port=443) at 0x7f6e44f3b310>, 'Connection to management.gunma-fa.com timed out. (connect timeout=25)'))))",
-      "result_date": "2026-12-29",
+      "result": "ok",
+      "result_note": "消化90試合に更新（検算一致）",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -396,7 +396,7 @@
     "hiroshima": {
       "result": "fetch_error",
       "result_note": "取得失敗 (https://www.sportsonline.jp/reportv2/PublisherFull/viewdata.aspx?parentid=RX_ZZ&rallyid=U%5E%5BU%5E の取得に失敗 (403 Client Error: Forbidden for url: https://www.sportsonline.jp/reportv2/PublisherFull/viewdata.aspx?parentid=RX_ZZ&rallyid=U%5E%5BU%5E))",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -417,7 +417,7 @@
     "hokkaido": {
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -453,13 +453,13 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "last_updated": "2026-12-29"
     },
     "ibaraki": {
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -558,7 +558,7 @@
     "kanagawa": {
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -593,9 +593,9 @@
       "result_streak": 1,
       "status": "warn",
       "last_updated": "2026-12-29",
-      "result": "fetch_error",
-      "result_note": "取得失敗 (https://www.kochi-fa.com/class02/class02sch/entry-305.html の取得に失敗 (HTTPSConnectionPool(host='www.kochi-fa.com', port=443): Max retries exceeded with url: /class02/class02sch/entry-305.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kochi-fa.com', port=443) at 0x7f6e45089a50>, 'Connection to www.kochi-fa.com timed out. (connect timeout=25)'))))",
-      "result_date": "2026-12-29"
+      "result": "ok",
+      "result_note": "消化56試合に更新（検算一致）",
+      "result_date": "2026-12-30"
     },
     "kumamoto": {
       "result": "fetch_error",
@@ -637,7 +637,7 @@
       "last_updated": "2026-12-29",
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-29"
+      "result_date": "2026-12-30"
     },
     "mie": {
       "season": "2026",
@@ -657,7 +657,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "last_updated": "2026-12-29"
     },
     "miyagi": {
@@ -679,9 +679,9 @@
       "last_updated": "2026-12-13"
     },
     "miyazaki": {
-      "result": "fetch_error",
-      "result_note": "取得失敗 (https://miyazaki-fa-u18.net/schedule/2026/U-18-1.htm の取得に失敗 (HTTPSConnectionPool(host='miyazaki-fa-u18.net', port=443): Max retries exceeded with url: /schedule/2026/U-18-1.htm (Caused by ConnectTimeoutError(<HTTPSConnection(host='miyazaki-fa-u18.net', port=443) at 0x7f6e40d31a90>, 'Connection to miyazaki-fa-u18.net timed out. (connect timeout=25)'))))",
-      "result_date": "2026-12-29",
+      "result": "ok",
+      "result_note": "消化90試合に更新（検算一致）",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -717,7 +717,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "last_updated": "2026-12-29"
     },
     "nagasaki": {
@@ -760,7 +760,7 @@
       "last_updated": "2026-12-14",
       "result": "fetch_error",
       "result_note": "取得失敗 (版の日付ずれの例外：星取表と日程表が一致しないので読まない: 橿原（星取表 {'pts': 14, 'gf': 17, 'ga': 49, 'rank': 8} ≠ 日程表から {'pts': 14, 'gf': 17, 'ga': 49, 'rank': 9}）)",
-      "result_date": "2026-12-29"
+      "result_date": "2026-12-30"
     },
     "niigata": {
       "season": "2026",
@@ -780,7 +780,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "last_updated": "2026-12-29"
     },
     "oita": {
@@ -799,15 +799,15 @@
       "result_since": "2026-12-29",
       "result_streak": 1,
       "status": "warn",
-      "result": "fetch_error",
-      "result_note": "取得失敗 (https://www.ofa.or.jp/news/tournaments/high-school/ の取得に失敗 (HTTPSConnectionPool(host='www.ofa.or.jp', port=443): Max retries exceeded with url: /news/tournaments/high-school/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ofa.or.jp', port=443) at 0x7f6e44a347d0>, 'Connection to www.ofa.or.jp timed out. (connect timeout=25)'))))",
-      "result_date": "2026-12-29",
+      "result": "ok",
+      "result_note": "消化90試合に更新（検算一致）",
+      "result_date": "2026-12-30",
       "last_updated": "2026-12-29"
     },
     "okayama": {
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -828,7 +828,7 @@
     "okinawa": {
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -865,7 +865,7 @@
       "last_updated": "2026-12-29",
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-29"
+      "result_date": "2026-12-30"
     },
     "osaka-2a": {
       "season": "2026",
@@ -886,7 +886,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-29"
+      "result_date": "2026-12-30"
     },
     "osaka-2b": {
       "season": "2026",
@@ -907,7 +907,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-29"
+      "result_date": "2026-12-30"
     },
     "osaka-2c": {
       "season": "2026",
@@ -928,12 +928,12 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-29"
+      "result_date": "2026-12-30"
     },
     "saga": {
-      "result": "fetch_error",
-      "result_note": "取得失敗 (https://saga-fa-u18.com/order/1/2026/all の取得に失敗 (HTTPSConnectionPool(host='saga-fa-u18.com', port=443): Max retries exceeded with url: /order/1/2026/all (Caused by ConnectTimeoutError(<HTTPSConnection(host='saga-fa-u18.com', port=443) at 0x7f6e450b0b90>, 'Connection to saga-fa-u18.com timed out. (connect timeout=25)'))))",
-      "result_date": "2026-12-29",
+      "result": "ok",
+      "result_note": "消化56試合に更新（検算一致）",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -968,14 +968,14 @@
       "result_streak": 1,
       "status": "warn",
       "last_updated": "2026-12-29",
-      "result": "fetch_error",
-      "result_note": "取得失敗 (https://www.sfa2.jp/2449/ の取得に失敗 (HTTPSConnectionPool(host='www.sfa2.jp', port=443): Max retries exceeded with url: /2449/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.sfa2.jp', port=443) at 0x7f6e45003650>, 'Connection to www.sfa2.jp timed out. (connect timeout=25)'))))",
-      "result_date": "2026-12-29"
+      "result": "ok",
+      "result_note": "消化90試合に更新（検算一致）",
+      "result_date": "2026-12-30"
     },
     "shiga": {
-      "result": "fetch_error",
-      "result_note": "取得失敗 (https://shiga-fa-u18.com/order/1/2026/all の取得に失敗 (HTTPSConnectionPool(host='shiga-fa-u18.com', port=443): Max retries exceeded with url: /order/1/2026/all (Caused by ConnectTimeoutError(<HTTPSConnection(host='shiga-fa-u18.com', port=443) at 0x7f6e45010050>, 'Connection to shiga-fa-u18.com timed out. (connect timeout=25)'))))",
-      "result_date": "2026-12-29",
+      "result": "ok",
+      "result_note": "消化90試合に更新（検算一致）",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -996,7 +996,7 @@
     "shimane": {
       "result": "fetch_error",
       "result_note": "取得失敗 (https://www.sportsonline.jp/reportv2/PublisherFull/viewdata.aspx?parentid=RX%5ER%5B&rallyid=U%5EYQ%5E の取得に失敗 (403 Client Error: Forbidden for url: https://www.sportsonline.jp/reportv2/PublisherFull/viewdata.aspx?parentid=RX%5ER%5B&rallyid=U%5EYQ%5E))",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -1035,7 +1035,7 @@
     "tochigi": {
       "result": "ok",
       "result_note": "消化89試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": false,
       "single_round": false,
@@ -1069,15 +1069,15 @@
       "result_since": "2026-12-29",
       "result_streak": 1,
       "status": "warn",
-      "result": "fetch_error",
-      "result_note": "取得失敗 (https://tokushima-fa.jp/post-414/ の取得に失敗 (HTTPSConnectionPool(host='tokushima-fa.jp', port=443): Max retries exceeded with url: /post-414/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='tokushima-fa.jp', port=443) at 0x7f6e44f42050>, 'Connection to tokushima-fa.jp timed out. (connect timeout=25)'))))",
-      "result_date": "2026-12-29",
+      "result": "ok",
+      "result_note": "消化90試合に更新（検算一致）",
+      "result_date": "2026-12-30",
       "last_updated": "2026-12-29"
     },
     "tokyo": {
       "result": "ok",
       "result_note": "消化90試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -1119,7 +1119,7 @@
     "toyama": {
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -1156,12 +1156,12 @@
       "last_updated": "2026-12-22",
       "result": "fetch_error",
       "result_note": "取得失敗 (順位表 新宮 の失点が数値（130）に戻っている。WAKAYAMA_HOSHITORI_FIXES と TEMP_EXCEPTIONS['wakayama'] を外すこと)",
-      "result_date": "2026-12-29"
+      "result_date": "2026-12-30"
     },
     "yamagata": {
-      "result": "fetch_error",
-      "result_note": "取得失敗 (https://www.yfa.jp/archives/4320 の取得に失敗 (HTTPSConnectionPool(host='www.yfa.jp', port=443): Max retries exceeded with url: /archives/4320 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yfa.jp', port=443) at 0x7f6e4620f5d0>, 'Connection to www.yfa.jp timed out. (connect timeout=25)'))))",
-      "result_date": "2026-12-29",
+      "result": "ok",
+      "result_note": "消化90試合に更新（検算一致）",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -1182,7 +1182,7 @@
     "yamaguchi": {
       "result": "fetch_error",
       "result_note": "取得失敗 (https://www.sportsonline.jp/reportv2/PublisherFull/viewdata.aspx?parentid=RX%5eS%5d&rallyid=U%5eZ%5b%5b の取得に失敗 (403 Client Error: Forbidden for url: https://www.sportsonline.jp/reportv2/PublisherFull/viewdata.aspx?parentid=RX%5ES%5D&rallyid=U%5EZ%5B%5B))",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "season": "2026",
       "complete": true,
       "single_round": false,
@@ -1218,7 +1218,7 @@
       "status": "ok",
       "result": "ok",
       "result_note": "消化56試合に更新（検算一致）",
-      "result_date": "2026-12-29",
+      "result_date": "2026-12-30",
       "last_updated": "2026-12-29"
     },
     "_meta": {
@@ -1233,259 +1233,259 @@
     "sync_teams_from_leagues": {
       "result": "ok",
       "note": "",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "sync_teams_from_pref": {
       "result": "ok",
       "note": "",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "build_tournaments": {
       "result": "ok",
       "note": "",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:aomori-yamada": {
       "result": "ok",
       "note": "試合22・選手30（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:avispa-fukuoka-u18": {
       "result": "ok",
       "note": "試合22・選手31（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:fagiano-okayama-u18": {
       "result": "ok",
       "note": "試合22・選手38（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:fc-tokyo-u18": {
       "result": "ok",
       "note": "試合22・選手45（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:gamba-osaka-youth": {
       "result": "ok",
       "note": "試合22・選手45（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:higashiyama": {
       "result": "ok",
       "note": "試合22・選手31（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:jubilo-iwata-u18": {
       "result": "ok",
       "note": "試合22・選手34（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:kamimura-gakuen": {
       "result": "ok",
       "note": "試合22・選手30（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:kashima-youth": {
       "result": "ok",
       "note": "試合22・選手31（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:kashiwa-reysol-u18": {
       "result": "ok",
       "note": "試合22・選手30（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:kawasaki-frontale-u18": {
       "result": "ok",
       "note": "試合22・選手33（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:maebashi-ikuei": {
       "result": "ok",
       "note": "試合22・選手30（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:nagoya-grampus-u18": {
       "result": "ok",
       "note": "試合22・選手45（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:ohtsu": {
       "result": "ok",
       "note": "試合22・選手32（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:ryukei-kashiwa": {
       "result": "ok",
       "note": "試合22・選手30（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:sagan-tosu-u18": {
       "result": "ok",
       "note": "試合22・選手30（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:sanfrecce-hiroshima-youth": {
       "result": "ok",
       "note": "試合22・選手32（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:shohei": {
       "result": "ok",
       "note": "試合22・選手32（新規取得0）／選手一覧を据え置き（出場試合数が合わない 1件：12 白須 裕基: 一覧17 ≠ 出場記録16）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:teikyo-nagaoka": {
       "result": "ok",
       "note": "試合22・選手37（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:tokyo-verdy-youth": {
       "result": "ok",
       "note": "試合22・選手32（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:vegalta-sendai-youth": {
       "result": "ok",
       "note": "試合22・選手37（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:vissel-kobe-u18": {
       "result": "ok",
       "note": "試合22・選手33（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:yokohama-fc-youth": {
       "result": "ok",
       "note": "試合22・選手30（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "team_season:yonago-kita": {
       "result": "ok",
       "note": "試合22・選手30（新規取得0）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "prince_scorers:prince-hokkaido": {
       "result": "ok",
       "note": "試合56・partial0・none0・スコア不一致0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "prince_scorers:prince-tohoku": {
       "result": "ok",
       "note": "試合90・partial0・none0・スコア不一致0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "prince_scorers:prince-kanto-1": {
       "result": "ok",
       "note": "試合90・partial1・none8・スコア不一致0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "prince_scorers:prince-kanto-2": {
       "result": "ok",
       "note": "試合90・partial0・none0・スコア不一致0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "prince_scorers:prince-hokushinetsu-1": {
       "result": "ok",
       "note": "試合90・partial0・none0・スコア不一致0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "prince_scorers:prince-hokushinetsu-2": {
       "result": "ok",
       "note": "試合56・partial0・none0・スコア不一致0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "prince_scorers:prince-tokai": {
       "result": "ok",
       "note": "試合90・partial2・none2・スコア不一致0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "prince_scorers:prince-kansai-1": {
       "result": "ok",
       "note": "試合90・partial0・none0・スコア不一致0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "prince_scorers:prince-kansai-2": {
       "result": "ok",
       "note": "試合90・partial1・none3・スコア不一致0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "prince_scorers:prince-chugoku": {
       "result": "ok",
       "note": "試合90・partial1・none4・スコア不一致0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "prince_scorers:prince-shikoku": {
       "result": "ok",
       "note": "試合90・partial0・none1・スコア不一致0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "prince_scorers:prince-kyushu-1": {
       "result": "ok",
       "note": "試合90・partial0・none6・スコア不一致0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "prince_scorers:prince-kyushu-2": {
       "result": "ok",
       "note": "試合86・partial0・none15・スコア不一致0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "u15_hub_page": {
       "result": "ok",
       "note": "",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "u15_pref_pages": {
       "result": "ok",
       "note": "",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     },
     "pref_div2:tokyo": {
       "result": "ok",
       "note": "東京都U-18サッカーリーグ 公式・10チーム・消化90試合",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "since": ""
     }
   }
