@@ -46,6 +46,8 @@
 - [2026-11-17] 「2回戦から登場（シード16校）」の一覧を「2回戦の組み合わせ（12月31日）」16カードに置き換え（日程が読めるとき）。
   シード同士は今すぐ比較表つき。1回戦の勝者待ちは「A／Bの勝者」で、「## 1回戦」に結果行が入ると自動で差し替わる。
   日程が読めないときは従来どおりシード16校の一覧。
+- [2026-12-29 Kei依頼] 1回戦・2回戦のカードは、結果行が入ったら「vs」をスコアに替え、下に得点者を出す。
+  得点者は試合行の直下の「  得点：左 ／ 右」（クラブユースU-18と同じ書き方）。人数がスコアと合わなければ出さず [要確認]。
 """
 import re
 import sys
@@ -782,6 +784,67 @@ def _load_schedule(sections, rows):
     return matches
 
 
+def _find_result(a, b, prefs, results):
+    """a vs b の結果行（a を左にそろえた (a点, b点, PK, 左右を入れ替えたか, 元の行のキー)）の一覧。校名は短縮名でもよい。"""
+    import senshuken_matchup as mu  # noqa: E402
+    ka = mu.keys_of(a, PREF_SLUG_BY_NAME.get(prefs.get(a, "")))
+    kb = mu.keys_of(b, PREF_SLUG_BY_NAME.get(prefs.get(b, "")))
+    hits = []
+    for key, (ra, ga, gb, pk, rb) in results.items():
+        if mu.same(ra, ka) and mu.same(rb, kb):
+            hits.append((ga, gb, pk, False, key))
+        elif mu.same(ra, kb) and mu.same(rb, ka):
+            hits.append((gb, ga, (pk[1], pk[0]) if pk else None, True, key))
+    return hits
+
+
+def _load_scorers(sections):
+    """{結果行のキー（collect_results と同じ）: "左 ／ 右"}。試合行の直下の「得点：」行だけを拾う。"""
+    from generate_interhigh_page import collect_results  # noqa: E402
+    out = {}
+    for name, lines in sections.items():
+        last = None
+        for ln in lines:
+            m = re.match(r"^\s*得点(?:者)?[：:]\s*(.+?)\s*$", ln)
+            if m:
+                if last is None:
+                    warnings.append(f"得点者: 「{name}」で試合行の直下にない行がある: {ln.strip()}")
+                else:
+                    out[last] = m.group(1)
+                last = None
+            elif ln.strip():
+                last = next(iter(collect_results({name: [ln]})), None)
+    return out
+
+
+VS_HTML = '<span style="color:#888;">vs</span>'
+
+
+def _result_parts(a, b, prefs, results, scorers):
+    """(真ん中のHTML, 得点者の行のHTML)。結果が無ければ ("vs", "")。"""
+    from generate_interhigh_page import _short_label  # noqa: E402
+    hits = _find_result(a, b, prefs, results) if a and b else []
+    if len(hits) != 1:
+        return VS_HTML, ""
+    ga, gb, pk, swapped, key = hits[0]
+    pk_html = f'<span style="font-size:0.82em;">（PK{pk[0]}-{pk[1]}）</span>' if pk else ""
+    mid = f'<strong style="white-space:nowrap;margin:0 4px;">{ga}-{gb}{pk_html}</strong>'
+    if key not in scorers:
+        return mid, ""
+    from build_club_youth_bracket import count_goals, parse_scorer_line  # noqa: E402
+    sc = parse_scorer_line(scorers[key])
+    if sc and swapped:
+        sc = (sc[1], sc[0])
+    if not sc or (count_goals(sc[0]), count_goals(sc[1])) != (ga, gb):
+        warnings.append(f"得点者: {a} {ga}-{gb} {b} の得点者の人数か書き方がスコアと合わない → 得点者は出さない")
+        return mid, ""
+    parts = [f'<strong>{esc(_short_label(nm))}</strong> {esc(x)}' for nm, x in ((a, sc[0]), (b, sc[1])) if x]
+    if not parts:
+        return mid, ""
+    return mid, ('<div style="margin-top:4px;font-size:0.86em;line-height:1.7;color:var(--text-light,#64748b);">'
+                 f'得点：{" ／ ".join(parts)}</div>')
+
+
 def render_first_round(rows, reps_lines, sched=None):
     prefs = _rep_prefs(reps_lines)
     opening = _opening_pair()
@@ -800,8 +863,11 @@ def render_first_round(rows, reps_lines, sched=None):
     if sched:
         import senshuken_schedule as ss  # noqa: E402
         first_by_row, second_by_row = ss.by_row(sched, rows)
+    from generate_interhigh_page import collect_results  # noqa: E402
+    sections = parse_sections(FINAL_MD)
+    results, scorers = collect_results(sections), _load_scorers(sections)
     seeds = []
-    n_cards = 0
+    n_cards = n_done = n_scorers = 0
     for bi, blk in enumerate(BLOCKS):
         items = []
         for ri, ln in enumerate(rows[bi * 8:(bi + 1) * 8], start=bi * 8):
@@ -814,15 +880,19 @@ def render_first_round(rows, reps_lines, sched=None):
                     if mark:  # 開幕戦は日時・会場を印に出すので、開幕戦の札は「開幕戦」だけにする
                         mark = tag.replace(esc(OPENING_LABEL), "開幕戦")
                     mark += CHIP.format(esc(f"【{mt['no']}】{ss.when(mt)}"))
+                mid, goals = _result_parts(a, b, prefs, results, scorers)
+                n_done += mid != VS_HTML
+                n_scorers += bool(goals)
                 items.append(f'<li style="{li_style}">{_school_html(a, prefs, no_league)} '
-                             f'<span style="color:#888;">vs</span> {_school_html(b, prefs, no_league)}{mark}'
-                             f'{_matchup_html(a, b, prefs)}</li>')
+                             f'{mid} {_school_html(b, prefs, no_league)}{mark}'
+                             f'{goals}{_matchup_html(a, b, prefs)}</li>')
                 n_cards += 1
             else:
                 mt = second_by_row.get(ri)
                 seeds.append((blk, sides[0], CHIP.format(esc(f"【{mt['no']}】{ss.when(mt)}")) if mt else ""))
         out.append(f'        <h4 style="margin:18px 0 4px;">{blk}ブロック</h4>'
                    f'<ul style="list-style:none;padding:0;margin:0;">{"".join(items)}</ul>\n')
+    print(f"選手権2026本大会: 1回戦のカード 結果あり {n_done}・得点者あり {n_scorers}")
     # [2026-11-17] 日程（マッチナンバー）が読めるときは「2回戦の組み合わせ」16カード（シード同士は今すぐ比較表、
     #   1回戦の勝者待ちの枠は結果が入ると自動で校名＋比較表に差し替え）。読めないときは従来のシード16校一覧。
     seeds_done = False
@@ -850,20 +920,12 @@ def render_first_round(rows, reps_lines, sched=None):
 def first_round_winner(a, b, prefs, results):
     """[2026-11-17] 1回戦 a vs b の勝者（結果行が無ければ None）。結果行の校名は短縮名でもよい
     （「日大藤沢 2-1 生駒高校」）。名寄せは senshuken_matchup の keys_of（チームページ・teams.json の別名）。"""
-    import senshuken_matchup as mu  # noqa: E402
-    ka = mu.keys_of(a, PREF_SLUG_BY_NAME.get(prefs.get(a, "")))
-    kb = mu.keys_of(b, PREF_SLUG_BY_NAME.get(prefs.get(b, "")))
-    hits = []
-    for ra, ga, gb, pk, rb in results.values():
-        if mu.same(ra, ka) and mu.same(rb, kb):
-            hits.append((ga, gb, pk))
-        elif mu.same(ra, kb) and mu.same(rb, ka):
-            hits.append((gb, ga, (pk[1], pk[0]) if pk else None))
+    hits = _find_result(a, b, prefs, results)
     if len(hits) != 1:
         if len(hits) > 1:
             warnings.append(f"2回戦の組み合わせ: 1回戦 {a} vs {b} の結果行が{len(hits)}本ある → 勝者は出さない")
         return None
-    ga, gb, pk = hits[0]
+    ga, gb, pk = hits[0][:3]
     if ga != gb:
         return a if ga > gb else b
     if pk and pk[0] != pk[1]:
@@ -880,7 +942,8 @@ def render_second_round(rows, sched, prefs, no_league):
     - 並びは各ブロックの上から（トーナメント表と同じ順）。左右もトーナメント表の上側を左に。"""
     import senshuken_schedule as ss  # noqa: E402
     from generate_interhigh_page import collect_results  # noqa: E402
-    results = collect_results(parse_sections(FINAL_MD))
+    sections = parse_sections(FINAL_MD)
+    results, scorers = collect_results(sections), _load_scorers(sections)
     cells = [[x.strip() for x in re.split(r"\s+vs\s+", ln.strip()[2:].strip()) if x.strip()] for ln in rows]
     drows = ss.draw_rows()
     same_row = {}
@@ -923,8 +986,9 @@ def render_second_round(rows, sched, prefs, no_league):
             a, b = sides[0][1], sides[1][1]
             table = _matchup_html(a, b, prefs) if a and b else ""
             n_full += bool(table)
-            items.append(f'<li style="{li_style}">{html_sides[0]} <span style="color:#888;">vs</span> '
-                         f'{html_sides[1]}{chip}{table}</li>')
+            mid, goals = _result_parts(a, b, prefs, results, scorers)
+            items.append(f'<li style="{li_style}">{html_sides[0]} {mid} '
+                         f'{html_sides[1]}{chip}{goals}{table}</li>')
         out.append(f'        <h4 style="margin:18px 0 4px;">{blk}ブロック</h4>'
                    f'<ul style="list-style:none;padding:0;margin:0;">{"".join(items)}</ul>\n')
     print(f"選手権2026本大会: 2回戦の組み合わせ 16試合（両校そろって比較表あり {n_full}）")
