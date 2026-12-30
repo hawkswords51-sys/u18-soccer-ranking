@@ -463,17 +463,25 @@ def build_provisional(S, seasons, errors):
 def build_next(S, leagues, errors):
     """予想を含む leagues（prev / joined）を、確定した年の yml と同じ形で組み立てる。
     → ①〜④は確定した年とまったく同じ部品で表示できる。まだ確かめられていない移動には guess: True を付ける。
-    プレミアへの昇格は東西の振り分けが未発表なので、to は「プレミア」、行き先側は leagues の open（空き枠の数）で持つ。
+    プレミアへ昇格したチームの東西は forecast.premier（予想）に従い、side_guess: True を付ける（昇格そのものは決定）。
+    forecast.premier に無いチームは to を「プレミア」、行き先側は leagues の open（空き枠の数）で持つ。
     人数が合わないときは errors に入れて止める。"""
     sid = S.get("id", "?")
     res, prem_up = [], []
+    side = (S.get("forecast") or {}).get("premier") or {}          # {チーム名: プレミアEAST|プレミアWEST}
+    winners = {r["team"]: x["name"] for x in leagues for r in x["prev"] if r.get("po_status") == "win"}
+    prem_names = {x["name"] for x in leagues if x.get("tier") == "premier"}
+    for t, dst in side.items():
+        if t not in winners or dst not in prem_names:
+            errors.append(f"[{sid}] forecast.premier：{t}→{dst} が、参入戦で昇格したチームかプレミアのリーグ名と合わない")
     for x in leagues:
         prev, above, below = [], [], []
         for r in x["prev"]:
             t = {"team": r["team"]}
             if r.get("po_status") == "win":
-                t.update(to="プレミア", how="playoff_win")
-                prem_up.append({"team": r["team"], "from": x["name"]})
+                t.update(to=side.get(r["team"], "プレミア"), how="playoff_win")
+                if r["team"] not in side:
+                    prem_up.append({"team": r["team"], "from": x["name"]})
             elif r.get("to"):
                 t["to"] = r["to"]
                 if r["certainty"] != "confirmed":
@@ -489,11 +497,15 @@ def build_next(S, leagues, errors):
             for r in y["prev"]:
                 if r.get("to") == x["name"] and r["team"] not in have:
                     (below if r["zone"] == "up" else above).append({"team": r["team"], "from": y["name"], "guess": True})
+        below += [{"team": t, "from": winners.get(t, ""), "how": "playoff_win", "side_guess": True}
+                  for t, dst in side.items() if dst == x["name"]]
         n = {"name": x["name"], "slug": x["slug"], "prev": prev, "joined": above + below}
         n.update({"tier": "premier"} if x.get("tier") == "premier" else {"region": x.get("region")})
         size = sum(1 for t in prev if not t.get("to")) + len(n["joined"])
         if x.get("tier") == "premier":
             n["open"] = len(prev) - size
+            if n["open"] < 0:
+                errors.append(f"[{sid}] 予想：{x['name']} が {size} チーム（今年は {len(prev)}）")
         elif size != len(prev):
             errors.append(f"[{sid}] 予想：{x['name']} が {size} チーム（今年は {len(prev)}）")
         res.append(n)
@@ -521,6 +533,11 @@ def tag(kind, text):
 def gtag(t):
     """まだ確かめられていない移動（guess）に付ける「予想」の札。確定した年には付かない"""
     return "<span class='prh-tg prh-gs'>予想</span>" if t.get("guess") else ""
+
+
+def stag(t):
+    """昇格は決定・EAST/WESTの振り分けだけが予想（side_guess）のチームに付ける札"""
+    return "<span class='prh-tg prh-gs'>東西は予想</span>" if t.get("side_guess") else ""
 
 
 def short(n):
@@ -598,8 +615,11 @@ def sec_premier(c, out):
     w(f"</div><div class='prh-card prh-up'><h4>プレミアへ昇格（{len(up)}チーム）</h4>")
     for t, x in up:
         dst = c.league(x["name"], short(x["name"])) if x else "プレミア"
-        w(f"<div class='prh-row'><span>{team(t['team'])}</span>"
+        w(f"<div class='prh-row'><span>{team(t['team'])}{stag(t)}</span>"
           f"<span class='prh-sub'>{c.league(t['from'])} → {dst}</span></div>")
+    if any(t.get("side_guess") for t, _ in up):
+        w("<p class='prh-note'>4チームの昇格は決まっています。EASTとWESTのどちらに入るかは未発表のため、当サイトの予想です。</p>"
+          .replace("4チーム", f"{len(up)}チーム"))
     if c.S.get("premier_up"):
         w("<p class='prh-note'>EASTとWESTのどちらに入るかは未発表です。</p>")
     w("</div></div>")
@@ -1143,7 +1163,7 @@ def sec_rosters(c, out, prev_year, this_year, relative=True):
                 k, lb = "u", "2部から"
             else:
                 k, lb = "d", "1部から"
-            w(f"<li><b>{team(t['team'])}</b>{tag(k, lb)}{gtag(t)}</li>")
+            w(f"<li><b>{team(t['team'])}</b>{tag(k, lb)}{gtag(t)}{stag(t)}</li>")
         if x.get("open"):
             w(f"<li class='prh-gone'>昇格4チームのうち{x['open']}チーム（振り分けは未発表）</li>".replace("昇格4", f"昇格{len(c.S.get('premier_up') or [])}"))
         w("</ul></div></div></div>")
