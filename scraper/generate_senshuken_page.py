@@ -50,6 +50,7 @@
   得点者は試合行の直下の「  得点：左 ／ 右」（クラブユースU-18と同じ書き方）。人数がスコアと合わなければ出さず [要確認]。
 """
 import re
+import unicodedata
 import sys
 from pathlib import Path
 
@@ -1064,6 +1065,111 @@ def render_schedule(sched, sections, rows):
     return "".join(out)
 
 
+# ---- [2026-12-30 Kei依頼] 得点ランキング ----
+# 結果行の直下の「得点：」行から毎回数え直す（順位は手で書かない）。2回戦の結果が1試合でも入ったら出す。
+# 1回戦から決勝までの得点を合計。オウンゴールとPK戦のキックは数えない。得点者が無い・人数が合わない試合は
+# 数えずに、その試合数を表の注記に出す。見た目はクラブユースU-18の得点ランキングと同じ部品。
+RANKING_MIN_GOALS = 2
+RANKING_ROUNDS = [("1回戦", 16), ("2回戦", 16), ("3回戦", 8), ("準々決勝", 4), ("準決勝", 2), ("決勝", 1)]
+RANKING_SOURCE = "https://www.jfa.jp/match/alljapan_highschool_2026/"
+
+
+def _player_key(name):
+    """同じ選手の書き方の揺れ（空白・﨑/崎・髙/高）をそろえる。表示には最初に出てきた書き方を使う。"""
+    s = re.sub(r"\s+", "", unicodedata.normalize("NFKC", name))
+    return s.replace("﨑", "崎").replace("髙", "高")
+
+
+def tally_scorers(sections):
+    """{ranked: [(順位, 選手, 校名, 得点)]（全員）, done: {回戦: 試合数}, missing: 得点者を数えられない試合数}"""
+    import senshuken_matchup as mu  # noqa: E402
+    from generate_interhigh_page import collect_results  # noqa: E402
+    from build_club_youth_bracket import count_goals, iter_scorer_items, parse_scorer_line  # noqa: E402
+    prefs = _rep_prefs(sections.get("各県代表", []))
+    keys = {nm: mu.keys_of(nm, PREF_SLUG_BY_NAME.get(pf)) for nm, pf in prefs.items()}
+
+    def rep_name(nm):
+        """結果行の校名（短縮名でもよい）→ 各県代表の校名。1校に決まらなければ None。"""
+        if nm in keys:
+            return nm
+        hits = [k for k, v in keys.items() if mu.same(nm, v)]
+        return hits[0] if len(hits) == 1 else None
+
+    goals, shown, done, missing = {}, {}, {}, 0
+    for sec, lines in sections.items():
+        rnd = next((r for r, _ in RANKING_ROUNDS if sec.startswith(r)), None)
+        if not rnd:
+            continue
+        results, scorers = collect_results({sec: lines}), _load_scorers({sec: lines})
+        for key, (a, ga, gb, _pk, b) in results.items():
+            done[rnd] = done.get(rnd, 0) + 1
+            if ga + gb == 0:
+                continue
+            sc = parse_scorer_line(scorers[key]) if key in scorers else None
+            teams = (rep_name(a), rep_name(b))
+            if not sc or (count_goals(sc[0]), count_goals(sc[1])) != (ga, gb) or None in teams:
+                why = "校名が各県代表と合わない" if sc and None in teams else "得点者が無いか、人数がスコアと合わない"
+                warnings.append(f"得点ランキング: {rnd} {a} {ga}-{gb} {b} は{why} → この試合は数えない")
+                missing += 1
+                continue
+            for team, side in zip(teams, sc):
+                for name, g in iter_scorer_items(side):
+                    if name.startswith("オウンゴール"):
+                        continue
+                    k = (_player_key(name), team)
+                    shown.setdefault(k, name)
+                    goals[k] = goals.get(k, 0) + g
+    order = {nm: i for i, nm in enumerate(prefs)}  # 同点は各県代表の並び（北から）
+    ranked = []
+    for k, g in sorted(goals.items(), key=lambda x: (-x[1], order[x[0][1]], x[0][0])):
+        rank = ranked[-1][0] if ranked and ranked[-1][3] == g else len(ranked) + 1
+        ranked.append((rank, shown[k], k[1], g))
+    return {"ranked": ranked, "done": done, "missing": missing}
+
+
+def render_scorer_ranking(sections):
+    """得点ランキングの1区画。2回戦の結果がまだ無い・該当者がいないときは空文字。"""
+    from build_club_youth_bracket import SCORER_RANKING_CSS  # noqa: E402
+    from generate_interhigh_page import team_link  # noqa: E402
+    t = tally_scorers(sections)
+    played = [(r, n) for r, n in RANKING_ROUNDS if t["done"].get(r)]
+    top = [x for x in t["ranked"] if x[3] >= RANKING_MIN_GOALS]
+    print(f"選手権2026本大会: 得点ランキング {sum(t['done'].values())}試合・{RANKING_MIN_GOALS}得点以上{len(top)}人"
+          f"・数えられない試合{t['missing']}")
+    if not any(r != "1回戦" for r, _ in played) or not top:
+        return ""
+    prefs = _rep_prefs(sections.get("各県代表", []))
+    rnd, full = played[-1]
+    total = sum(t["done"].values()) - t["missing"]
+    if t["done"][rnd] < full:
+        status = f"{rnd}の途中・{total}試合を集計"
+    else:
+        status = "大会終了・最終結果" if rnd == "決勝" else f"{rnd}終了時点・{total}試合を集計"
+    medal = {1: " cy-rk-gold", 2: " cy-rk-silver", 3: " cy-rk-bronze"}
+    rows = "\n".join(
+        f'              <tr><td class="cy-rk-pos{medal.get(rank, "")}">{rank}</td>'
+        f'<td class="cy-rk-name">{esc(name)}</td>'
+        f'<td class="cy-rk-team">{team_link(team)}（{esc(prefs[team])}）</td>'
+        f'<td class="cy-rk-goals">{g}</td></tr>' for rank, name, team, g in top)
+    miss = f'※得点者をまだ集計できていない試合が{t["missing"]}試合あります。' if t["missing"] else ""
+    return (
+        '\n      <section class="lp-section" id="scorer-ranking">\n'
+        f'        {SCORER_RANKING_CSS}\n'
+        '        <h2><i class="fas fa-futbol"></i> 得点ランキング</h2>\n'
+        f'        <p class="cy-rk-meta">{esc(status)}　出典：<a href="{RANKING_SOURCE}" target="_blank" rel="noopener">'
+        'JFA公式の試合記録</a></p>\n'
+        f'        <p class="cy-rk-note">1回戦からの合計で{RANKING_MIN_GOALS}得点以上の選手を掲載'
+        f'（オウンゴール・PK戦のキックは含みません）。{miss}</p>\n'
+        '        <div class="cy-rk-wrap">\n          <table class="cy-rk-table">\n'
+        '            <thead><tr><th class="cy-rk-pos">順</th><th>選手</th><th>チーム</th>'
+        '<th class="cy-rk-goals">得点</th></tr></thead>\n'
+        f'            <tbody>\n{rows}\n            </tbody>\n          </table>\n        </div>\n      </section>')
+
+
+RANKING_JUMP = ('      <p style="margin:4px 0 16px;"><a href="#scorer-ranking">'
+                '<i class="fas fa-futbol"></i> 得点ランキングを見る</a></p>\n')
+
+
 def update_prefs(html, drawn=False):
     """要約・47県一覧の2区間を書き換えた html を返す。安全装置で止めるときは None。
     drawn＝トーナメント表が描けた（抽選後）。要約を組み合わせ決定後の文にする。"""
@@ -1114,6 +1220,13 @@ def main():
     except Exception as e:  # 表の不具合で毎日の更新全体を止めない
         print(f"[要確認] 選手権2026本大会: トーナメント表の生成で例外 {type(e).__name__}: {e}。表は出さない。")
         bracket, complete = "", False
+    if bracket and complete:  # 得点ランキングはトーナメント表の区画のすぐ後ろ（表の上に飛び先のリンク）
+        try:
+            ranking = render_scorer_ranking(parse_sections(FINAL_MD))
+            if ranking:
+                bracket = RANKING_JUMP + bracket + ranking
+        except Exception as e:  # ランキングの不具合で表まで止めない
+            warnings.append(f"得点ランキング: 例外 {type(e).__name__}: {e} → 得点ランキングは出さない")
     b = replace_between(new, B_START, B_END, bracket)
     if b is None:
         print("[要確認] 選手権2026: トーナメント表のマーカーが1組ずつ見つからない。表の区間は書き換えない。")
