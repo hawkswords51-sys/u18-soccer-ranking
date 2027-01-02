@@ -48,6 +48,7 @@
   日程が読めないときは従来どおりシード16校の一覧。
 - [2026-12-29 Kei依頼] 1回戦・2回戦のカードは、結果行が入ったら「vs」をスコアに替え、下に得点者を出す。
   得点者は試合行の直下の「  得点：左 ／ 右」（クラブユースU-18と同じ書き方）。人数がスコアと合わなければ出さず [要確認]。
+- [2027-01-02 Kei依頼] 3回戦〜決勝はカードが無いので、「試合日程と会場」の一覧のスコアの下に得点者を出す（書き方・確認は同じ）。
 """
 import re
 import unicodedata
@@ -1002,7 +1003,7 @@ def render_schedule(sched, sections, rows):
     import senshuken_schedule as ss  # noqa: E402
     from generate_interhigh_page import team_link, collect_results, _norm_team  # noqa: E402
     prefs = _rep_prefs(sections.get("各県代表", []))
-    results = collect_results(sections)
+    results, scorers = collect_results(sections), _load_scorers(sections)
     names = {}
     for n, r in ss.draw_rows().items():
         cell = [x.strip() for x in re.split(r"\s+vs\s+", rows[r].strip()[2:].strip()) if x.strip()]
@@ -1057,9 +1058,11 @@ def render_schedule(sched, sections, rows):
         for mt in sorted(ms, key=lambda m: m["no"]):
             a, b, sc = score(mt)
             mid = f'<strong>{esc(sc)}</strong>' if sc else '<span style="color:#888;">vs</span>'
+            # 1・2回戦の得点者は上のカードに出ている
+            goals = _result_parts(a, b, prefs, results, scorers)[1] if sc and rnd not in ("1回戦", "2回戦") else ""
             items.append(f'<li style="{li_style}"><span style="display:inline-block;min-width:11em;color:var(--accent-color,#2563eb);'
                          f'font-weight:600;">【{mt["no"]}】{esc(mt["time"])} {esc(mt["venue"])}</span> '
-                         f'{label(mt["sides"][0], a)} {mid} {label(mt["sides"][1], b)}</li>')
+                         f'{label(mt["sides"][0], a)} {mid} {label(mt["sides"][1], b)}{goals}</li>')
         out.append(f'        <h4 style="margin:18px 0 4px;">{esc(day)}（{esc(wday)}）{esc(rnd)}</h4>'
                    f'<ul style="list-style:none;padding:0;margin:0;">{"".join(items)}</ul>\n')
     return "".join(out)
